@@ -1,4 +1,4 @@
-# MTX Studio 2.0 — Google Antigravity Entry (v2.1.1)
+# MTX Studio 2.0 — Google Antigravity Entry (v2.1.2)
 
 তুমি এই workspace-এ **MTX Studio 2.0** দিয়ে premium Bangla motion-graphics
 video বানাবে। কাজ শুরুর আগে পুরো নিয়ম পড়ো:
@@ -78,5 +78,6 @@ Antigravity-তে এই নিয়মটাই চলবে: **voice generat
   সাজিয়ে পুরো video ready রাখো; শেষে এক লাইনে বলো voiceover বসানো বাকি।
 - Background music হালকা (~27) ducked রাখা যাবে; voice থাকলে তার নিচে।
 
-- **v2.1.1 final:** main voice LOCKED শুধু MTX বাংলা ভয়েস premium;
+- **v2.1.2 final:** main voice LOCKED শুধু MTX বাংলা ভয়েস premium;
   voice+video+text+caption+logo+number full sync; premium quality QC।
+- **Speed 1x (user 2026-12-29):** video speed আর voice speed দুটোই 1x, speed বাড়ানো যাবে না; শান্ত pacing, text পড়ার মতো hold, smooth motion।

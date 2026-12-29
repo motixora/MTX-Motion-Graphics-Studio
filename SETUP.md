@@ -8,5 +8,6 @@
 - মানুষের জন্য সহজ guide: [HOW-TO-USE.md](HOW-TO-USE.md)
 - AI-কে দেওয়ার ছোট instruction: [instruction.txt](instruction.txt)
 - নিজে install: `python3 scripts/install_apps.py`
-- বর্তমান version: **v2.1.1** (2026-12-29) — storyboard-first check,
+- বর্তমান version: **v2.1.2** (2026-12-29) — storyboard-first check,
   word-timing tighten, final render self-check যোগ হয়েছে (বিস্তারিত SKILL.md-তে)
+- **Speed 1x (user 2026-12-29):** video speed আর voice speed দুটোই 1x, speed বাড়ানো যাবে না; শান্ত pacing, text পড়ার মতো hold, smooth motion।

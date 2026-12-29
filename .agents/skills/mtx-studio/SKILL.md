@@ -1,7 +1,7 @@
 ---
 name: mtx-studio
 description: MTX Studio 2.0 — PC motion-graphics full setup. 10 open-source apps + own Bangla Shorts style system. Give this file (or the repo link) to any AI and it installs everything and starts making premium Bangla motion-graphics Shorts.
-version: 2.1.1
+version: 2.1.2
 ---
 
 > **Antigravity note:** এই skill workspace root-এর `GEMINI.md` rules-এর
@@ -231,7 +231,7 @@ render না করে আগে ঠিক করো — render-এর পর �
   ("use this skill") — automatic setup/topic/script/storyboard/render/QC/
   thumbnail/title/description/hashtags, pre-question ছাড়া। Voiceover
   generation বাদ — voice বাইরে তৈরি হবে, দেওয়া file-এর সাথে sync শুধু।
-- **v2.1.1 (2026-12-29):** MTX বাংলা ভয়েস premium locked main voice,
+- **v2.1.2 (2026-12-29):** MTX বাংলা ভয়েস premium locked main voice,
   voice+video+text+caption+logo+number full sync (একটা কথা = একটা
   text/visual), premium quality + frame-by-frame sync QC বাধ্যতামূলক।
 - **v2.1.0 (2026-12-29):** storyboard-first still check, word-timing gap
@@ -246,7 +246,7 @@ render না করে আগে ঠিক করো — render-এর পর �
 
 <sub>App source: getartcraft.com · github.com/storytold — app-গুলো তাদের নিজ নিজ licence-এর অধীনে, binary এই repo-তে নেই।</sub>
 
-### 🔒 Final update v2.1.1 (user, 2026-12-29) — Voice + Sync + Premium quality
+### 🔒 Final update v2.1.2 (user, 2026-12-29) — Voice + Sync + Premium quality
 
 - **Main voice LOCKED:** শুধু **MTX বাংলা ভয়েস** (MTX Studio Voice =
   Fish Audio "TAMIM VOICE ORGINAL", id
@@ -265,3 +265,4 @@ render না করে আগে ঠিক করো — render-এর পর �
   human-made-feeling video বানাতে হবে — শক্ত hook, পরিষ্কার বড় text
   একটা করে, smooth motion, clickable thumbnail, frame-by-frame QC
   (sync সহ); ভুল থাকলে নিজে ঠিক করে আবার render, তারপর deliver/upload।
+- **Speed 1x (user 2026-12-29):** video speed আর voice speed দুটোই 1x, speed বাড়ানো যাবে না; শান্ত pacing, text পড়ার মতো hold, smooth motion।
