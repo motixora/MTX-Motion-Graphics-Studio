@@ -1,5 +1,5 @@
 ---
-name: mtx-studio
+name: mtx-motion-graphics-studio
 description: MTX Motion Graphics Studio — PC motion-graphics full setup. 10 open-source apps + own Bangla Shorts style system. Give this file (or the repo link) to any AI and it installs everything and starts making premium Bangla motion-graphics Shorts.
 version: 3.0.0
 ---
