@@ -1,4 +1,4 @@
-# MTX Studio 2.0 — Google Antigravity Entry (v2.1.2)
+# MTX Studio 2.0 — Google Antigravity Entry (v2.1.3)
 
 তুমি এই workspace-এ **MTX Studio 2.0** দিয়ে premium Bangla motion-graphics
 video বানাবে। কাজ শুরুর আগে পুরো নিয়ম পড়ো:
@@ -78,6 +78,17 @@ Antigravity-তে এই নিয়মটাই চলবে: **voice generat
   সাজিয়ে পুরো video ready রাখো; শেষে এক লাইনে বলো voiceover বসানো বাকি।
 - Background music হালকা (~27) ducked রাখা যাবে; voice থাকলে তার নিচে।
 
-- **v2.1.2 final:** main voice LOCKED শুধু MTX বাংলা ভয়েস premium;
+- **v2.1.3 final:** main voice LOCKED শুধু MTX বাংলা ভয়েস premium;
   voice+video+text+caption+logo+number full sync; premium quality QC।
 - **Speed 1x (user 2026-12-29):** video speed আর voice speed দুটোই 1x, speed বাড়ানো যাবে না; শান্ত pacing, text পড়ার মতো hold, smooth motion।
+
+## v2.1.3 (2026-12-29)
+HyperFrames (Apache-2.0) optional HTML→MP4 render route: plan → scene →
+lint → preview frame check → render; deterministic frame = sync মেলানো সহজ।
+Six-question formula production-এর আগে: কার জন্য / hook / format / style /
+exact text-number-logo / শেষে কী। Technique: plan (storyboard still আগে),
+thread (এক visual thread scene জুড়ে), numbers (বড় number ঠিক বলার
+মুহূর্তে land)। Highest effort, iterate করে premium। ভুল নয়: plan ছাড়া
+বানানো, preview/QC ছাড়া render, copy/speed-up/caption box/ভুল voice।
+আগের সব MTX নিয়ম অপরিবর্তিত: locked MTX বাংলা ভয়েস, full sync, 1x,
+caption NONE, like/subscribe CTA, description-এ download link নয়।

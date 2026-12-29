@@ -1,7 +1,7 @@
 ---
 name: mtx-studio-2.0
 description: MTX Studio 2.0 — PC motion-graphics full setup. 10 open-source apps + own Bangla Shorts style system. Give this file (or the repo link) to any AI and it installs everything and starts making premium Bangla motion-graphics Shorts.
-version: 2.1.2
+version: 2.1.3
 ---
 
 # MTX Studio 2.0
@@ -265,3 +265,58 @@ render না করে আগে ঠিক করো — render-এর পর �
 
 <sub>App source: getartcraft.com · github.com/storytold — app-গুলো তাদের নিজ নিজ licence-এর অধীনে, binary এই repo-তে নেই।</sub>
 - **Speed 1x (user 2026-12-29):** video speed আর voice speed দুটোই 1x, speed বাড়ানো যাবে না; শান্ত pacing, text পড়ার মতো hold, smooth motion।
+
+## v2.1.3 update (2026-12-29) — HyperFrames route + prompt formula + plan/thread/number
+
+Technique শেখা হয়েছে Bangla motion-graphics tutorial আর open-source
+HyperFrames (HeyGen, Apache-2.0) থেকে; MTX-এর নিজের style-এ remake,
+কারো কথা/branding/layout/asset copy নয়। আগের সব নিয়ম আগের মতোই:
+locked MTX বাংলা ভয়েস premium, full sync, speed 1x, caption background
+NONE, শুধু like/subscribe CTA, description-এ download link নয়,
+sky-blue+white stage, thumbnail+title+hashtags, frame-by-frame QC,
+Shorts-এর design long video-র level-এ।
+
+### HyperFrames — optional motion render route
+- HTML/CSS/JS দিয়ে scene বানিয়ে seekable animation থেকে deterministic
+  MP4 render — একই frame বারবার ঠিক একইভাবে আসে, তাই voice sync
+  frame ধরে মেলানো সহজ।
+- দরকার Node.js 22+ আর FFmpeg; official source থেকে নিতে হবে
+  (link ফাইলের একদম শেষে ছোট করে)। Licence Apache-2.0 — credit/licence
+  মেনে ব্যবহার, অন্যের asset/template হুবহু নয়।
+- Production loop: plan → scene code → lint/check → browser preview-তে
+  frame ধরে দেখা → ঠিক করা → তারপরই final render। Preview না দেখে
+  সরাসরি render নয়।
+- Bangla যুক্তাক্ষর shaping preview-তে চোখে যাচাই বাধ্যতামূলক; ভাঙলে
+  সঠিক shaping route (PIL/font) দিয়ে headline/caption বসাও।
+- এই route optional — ArtCraft/code অন্য route-ও চলবে; route যেটাই হোক
+  MTX নিয়ম (voice/sync/1x/caption NONE/QC) বদলাবে না।
+
+### Six-question prompt formula (production শুরুর আগে নিজে উত্তর দাও)
+1. কার জন্য? (দর্শক কে, তার সমস্যা কী)
+2. Hook কী? (প্রথম ২ সেকেন্ডে কোন প্রশ্ন/ঝুঁকি/সংখ্যা)
+3. Format কত? (Shorts 1080×1920 নাকি long 1920×1080, কত সেকেন্ড)
+4. Style কেমন? (sky-blue+white, কোন accent colour কোন scene-এ)
+5. Exact কী কী আসবে? (কোন text, কোন number, কোন আসল logo, কখন)
+6. শেষে কী? (payoff + like/subscribe, পরের video-র দিকে ইশারা)
+ছয়টার উত্তর পরিষ্কার না হলে script/render শুরু নয়।
+
+### তিন technique
+- **Plan:** storyboard/beat map আগে — প্রতিটা scene-এর still frame
+  বানিয়ে নিজে check, তারপর motion। Plan ছাড়া render নয়।
+- **Thread:** একটা visual thread (একটা line/object/colour/character)
+  scene থেকে scene-এ বয়ে যাবে, যাতে video একটানা মনে হয়, ছেঁড়া
+  slide-এর মতো নয়।
+- **Numbers:** বড় পরিষ্কার number, counter ঠিক বলা সংখ্যায় এসে থামবে
+  ঠিক সেই মুহূর্তে; এক scene-এ একটাই প্রধান number।
+
+### Effort / quality
+- সবসময় highest effort/quality setting-এ কাজ; একবারে render দিয়ে
+  শেষ নয় — preview frame দেখে iterate করো, premium না হলে আবার।
+- Name intro/reels ধরনের scene-এও একই নিয়ম: এক scene এক idea,
+  text পড়ার মতো hold, smooth motion, speed 1x।
+
+### সাবধানতা — ৩টা ভুল করা যাবে না
+1. Vague prompt/plan ছাড়া বানানো — ছয় প্রশ্নের উত্তর আগে।
+2. Preview/QC ছাড়া render/upload — frame ধরে sync+design check বাধ্যতামূলক।
+3. অন্যের style/layout/asset copy, speed বাড়ানো, caption-এ background
+   box, বা ভুল voice — MTX নিয়ম ভাঙা যাবে না।

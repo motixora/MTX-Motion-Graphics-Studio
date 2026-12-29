@@ -68,8 +68,19 @@ python3 scripts/install_apps.py
   আসবে, আগে নয় দেরিতেও নয়। App-এর নাম নিলে logo-ও sync করে আসবে।
 - মাঝে মাঝে headline/chip-এ English word ব্যবহার করা যাবে।
 
-> **v2.1.2 final (2026-12-29):** Main voice LOCKED — শুধু MTX বাংলা ভয়েস
+> **v2.1.3 final (2026-12-29):** Main voice LOCKED — শুধু MTX বাংলা ভয়েস
 > premium treatment সহ (Shorts + long)। Voice-এর সাথে video, text,
 > caption, logo, number সব full sync (একটা কথা = একটা text/visual ঠিক
 > সেই মুহূর্তে)। Premium quality + frame-by-frame sync QC বাধ্যতামূলক।
 - **Speed 1x (user 2026-12-29):** video speed আর voice speed দুটোই 1x, speed বাড়ানো যাবে না; শান্ত pacing, text পড়ার মতো hold, smooth motion।
+
+## v2.1.3 (2026-12-29)
+HyperFrames (Apache-2.0) optional HTML→MP4 render route: plan → scene →
+lint → preview frame check → render; deterministic frame = sync মেলানো সহজ।
+Six-question formula production-এর আগে: কার জন্য / hook / format / style /
+exact text-number-logo / শেষে কী। Technique: plan (storyboard still আগে),
+thread (এক visual thread scene জুড়ে), numbers (বড় number ঠিক বলার
+মুহূর্তে land)। Highest effort, iterate করে premium। ভুল নয়: plan ছাড়া
+বানানো, preview/QC ছাড়া render, copy/speed-up/caption box/ভুল voice।
+আগের সব MTX নিয়ম অপরিবর্তিত: locked MTX বাংলা ভয়েস, full sync, 1x,
+caption NONE, like/subscribe CTA, description-এ download link নয়।
