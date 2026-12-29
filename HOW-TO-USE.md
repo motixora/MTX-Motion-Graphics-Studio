@@ -1,3 +1,12 @@
+## 🔗 শুধু এই link-টা AI-কে দিন, বাকি সব auto
+
+# https://github.com/motixora/MTX-Studio-2.0
+
+**ZIP download না করলেও হবে** — শুধু এই GitHub link-টা যেকোনো AI-কে দিলেই AI সব app install করে video বানানো শুরু করবে।
+ZIP file চাইলে সেটাও আছে: **`MTX Studio 2.0.zip`** — শুধু ওই একটা file AI-কে দিলেও হবে।
+
+---
+
 # MTX Studio 2.0 — কীভাবে ব্যবহার করবেন
 
 **এক লাইনে:** শুধু **`MTX Studio 2.0.zip`** file-টা যেকোনো AI-কে দিন — সম্পূর্ণ setup ওই এক ZIP-এর ভেতরে, বাকি সব AI নিজে করবে। GitHub link দিলেও হবে।
