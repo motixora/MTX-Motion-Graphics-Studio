@@ -1,7 +1,7 @@
 ---
 name: mtx-studio-2.0
 description: MTX Studio 2.0 — PC motion-graphics full setup. 10 open-source apps + own Bangla Shorts style system. Give this file (or the repo link) to any AI and it installs everything and starts making premium Bangla motion-graphics Shorts.
-version: 2.0.1
+version: 2.1.1
 ---
 
 # MTX Studio 2.0
@@ -120,22 +120,87 @@ text/logo/visual ঠিক সেই মুহূর্তেই screen-এ আ�
   (যেমন Settings, Storage, Free, New) — যেখানে English-এ বেশি পরিষ্কার/
   আকর্ষণীয় লাগে। মূল ভাষা Bangla-ই থাকবে।
 
+### 🔒 Final update v2.1.1 (user, 2026-12-29) — Voice + Sync + Premium quality
+
+- **Main voice LOCKED:** শুধু **MTX বাংলা ভয়েস** (MTX Studio Voice =
+  Fish Audio "TAMIM VOICE ORGINAL", id
+  `f7f7027f9a1a472086c1d9dfe22e5aa7`, model `s3-pro-free` fixed)।
+  Premium sample: `voice-mtx-bangla-premium-sample-2.mp3`। Shorts + long
+  সব video-তে শুধু এই voice, অন্য কোনো voice নয়। Premium treatment:
+  natural pause/punctuation, gentle highpass/light compression/loudness
+  normalize, পরিষ্কার loud, clipping নয়, music voice-এর নিচে ducked।
+- **FULL SYNC সবকিছুতে:** voice-এর সাথে video, text, caption, logo,
+  number, scene, SFX — সব sync খাবে। একটা করে কথা বলবে, একটা করে
+  text/visual আসবে ঠিক সেই মুহূর্তে; আগে নয়, দেরিতেও নয়। Caption
+  word-by-word voice-এর সাথে মিলবে, background NONE। App/company-র
+  নাম বললেই তার আসল logo ঠিক সেই মুহূর্তে আসবে। আসল word timing
+  (forced alignment/Whisper) বাধ্যতামূলক, proportional অনুমান নয়।
+- **Premium quality:** Shorts হোক বা long, আরও কাজ করে premium,
+  human-made-feeling video বানাতে হবে — শক্ত hook, পরিষ্কার বড় text
+  একটা করে, smooth motion, clickable thumbnail, frame-by-frame QC
+  (sync সহ); ভুল থাকলে নিজে ঠিক করে আবার render, তারপর deliver/upload।
+
 ## 5. ধাপ ৪ — Voice নিয়ম
 
-- **Natural Bangla voice** — বানানোর আগে নিজে শুনে check করো, প্রতিটা শব্দ
-  (OTP-সহ) পরিষ্কার বোঝা যাচ্ছে কিনা। একটা voice পরিষ্কার না হলে আরেকটা try করো।
-- খারাপ/robotic voice একদম নয়। AI voice-কে কখনো human বলে দাবি করা যাবে না।
+- **শুধু "MTX Studio Voice" পুরো video জুড়ে** (Shorts + long দুটোতেই,
+  user final 2026-12-29), মাঝখানে voice/provider বদলানো যাবে না।
+  - MTX Studio Voice = Fish Audio "TAMIM VOICE ORGINAL"
+    (voice id `f7f7027f9a1a472086c1d9dfe22e5aa7`, model `s3-pro-free`
+    fixed, paid model নয়; approved sample
+    `~/workspace/your_files/voice-mtx-bangla-premium-sample-2.mp3`)।
+    Cartesia/ElevenLabs credit লাগে না।
+  - Fish fail হলে থামিয়ে user-কে জানাও — অন্য voice-এ switch নয়।
+  - বাদ, কখনো নয়: Cartesia Arindam, ElevenLabs, Fish Romel, Narration,
+    BanglaBox, Speechify, Murf, Sarvam, Smallest AI, bn-BD Pradeep,
+    Piper, Kian, Rupam, Linux/self-hosted voice।
+- বানানোর আগে নিজে শুনে check করো, প্রতিটা শব্দ (OTP-সহ) পরিষ্কার বোঝা
+  যাচ্ছে কিনা। খারাপ/robotic voice একদম নয়।
+  AI voice-কে কখনো human বলে দাবি করা যাবে না।
 - Voice loud/clear, background music হালকা (~27) ducked, key moment-এ SFX।
+- **Voice LOCKED (user 2026-12-29):** premium sample শুনে user এটাকেই
+  main voice হিসেবে lock করেছেন। Premium treatment: natural pause/
+  punctuation, gentle highpass/light compression/loudness normalize,
+  পরিষ্কার loud, clipping নয়। Shorts + long সব video-তে শুধু এই voice।
 - একবার বানানো voice reuse করো, অকারণে বারবার generate কোরো না।
+
+### Voice timing + tighten (v2.1.0)
+
+- Voice তৈরি হলে **word-by-word timing** বের করো (forced alignment /
+  Whisper word timestamps)। Transcript-এ বড় gap (>৪ সেকেন্ড) বা audio-র
+  চেয়ে অনেক আগে transcript শেষ হলে সন্দেহ করো — ওই অংশ আলাদা করে আবার
+  transcribe করে timestamp মিলিয়ে নাও, কোনো কথা বাদ যাবে না।
+- লম্বা pause/breath কেটে ছোট করো (ইচ্ছাকৃত dramatic pause রাখা যাবে),
+  cut-এ ছোট fade দাও যাতে click শব্দ না হয়, loudness সমান করো
+  (YouTube-এর জন্য প্রায় **-14 LUFS**)। Timing বদলালে word timing আবার বের করো।
+- Pace check: MTX Studio Voice-এর স্বাভাবিক pace ধরে রাখো; জোর করে
+  speed বাড়িয়ে voice খারাপ করা যাবে না।
 
 ## 6. ধাপ ৫ — Script, SEO, delivery
 
 - Script: hook → সমস্যা → ৩টা point (chapter card) → recap → CTA।
+  Script visual beat ধরে লেখো: ছোট sentence, এক breath-এ এক idea,
+  প্রতিটা line-এর পাশে কী visual আসবে তা আগে ঠিক করো (line → visual plan)।
+  On-screen text script-এর আসল শব্দই হবে, paraphrase নয়।
+  সব section একই ছাঁচে নয় — pace/ধাঁচে variation রাখো, সবচেয়ে শক্ত
+  point আগে, একটা শক্ত point শেষের জন্য রেখে আগেই hint দাও।
 - প্রতিটা video-র সাথে: **video + thumbnail + SEO title + description + hashtags**।
-- Description-এর শেষ লাইন সবসময়:
-  "আমার মতো মোশন গ্রাফিক্স ভিডিও বানাতে হলে MTX ফাইল লাগলে কমেন্ট করুন।"
-- Description-এ কোনো skill/GitHub download link নয়।
+- **CTA শুধু like/subscribe** — video শেষে বা description-এ skill file-এর
+  জন্য "স্কিল লিখে comment করো" ধরনের লাইন নয়।
+- Description/video-তে কোনো skill/GitHub/download link নয়।
+- Caption export: দরকার হলে word timing থেকে **.srt + .ass** caption ফাইলও
+  বানিয়ে রাখো (YouTube caption / অন্য editor-এর জন্য); video-র ভেতরের
+  caption-এ তবু background NONE-ই থাকবে।
 - Upload হলে AI disclosure সৎভাবে দাও, "not made for kids" ঠিকমতো বসাও।
+
+### Storyboard-first workflow (v2.1.0)
+
+Render-এর আগে প্রতিটা shot/scene-এর **একটা করে still frame (storyboard)**
+বানিয়ে নিজে check করো: headline fit, logo জায়গা, overlap, safe zone,
+প্রথম frame thumbnail হিসেবে clickable কিনা। Storyboard-এ সমস্যা থাকলে
+render না করে আগে ঠিক করো — render-এর পর ভুল ধরা মানে সময় নষ্ট।
+প্রতি ১.৫–৩ সেকেন্ডে নতুন visual, একই graphic/layout বারবার repeat নয়
+(step/progress বোঝাতে দরকার হলে ছাড়া), একসাথে একটার বেশি element
+ঢুকবে না, flashy spin/glitch transition নয়।
 
 ## 7. ধাপ ৬ — Drive folder system
 
@@ -162,8 +227,39 @@ text/logo/visual ঠিক সেই মুহূর্তেই screen-এ আ�
   number/scene ঠিক কথা বলার মুহূর্তে আসছে কিনা — আগে/দেরিতে এলে timing
   ঠিক করে re-render করো। Sync না মিললে deliver করা যাবে না।
 - Thumbnail ছোট size-এ পড়া যায় কিনা দেখো।
-- সমস্যা থাকলে ঠিক করে আবার check — তারপরই deliver/upload।
+- **Final render self-check (v2.1.0):**
+  - Scene detection দিয়ে দেখো plan-এর বাইরে কোনো cut ঢুকেছে কিনা।
+  - প্রতিটা cut/scene বদলের ঠিক আগে-পরে frame ধরে দেখো — সাদা frame,
+    pop-up, taskbar/browser chrome, অর্ধেক ঢোকা text আছে কিনা।
+  - প্রতিটা boxed text/label/highlight-এর frame দেখো — overlap নেই,
+    text box-এর ভেতরে fit, highlight ঠিক জায়গায়।
+  - Render-এর নিজের audio আবার transcribe করে script-এর সাথে মেলাও —
+    music/SFX কোনো শব্দ ঢেকে দিলে বা কথা বাদ গেলে ঠিক করে re-render।
+    Loudness প্রায় -14 LUFS কিনা মাপো।
+  - Render file overwrite নয় — নতুন version (v02, v03) হিসেবে রাখো।
+- **QC LOOP:** সমস্যা থাকলে ঠিক করে আবার তৈরি + আবার check — ভালো না
+  হওয়া পর্যন্ত preview/upload নয়। User-কে দিয়ে ভুল ধরানো যাবে না।
+- User কোনো correction দিলে সেটা **তারিখসহ নিয়ম হিসেবে লিখে রাখো**
+  (NOTES/style guide-এ), যাতে পরের video-তে একই ভুল না হয়।
 - কাজ শেষ না হলে "হয়ে গেছে" বলা যাবে না; আটকালে সৎভাবে বলো কোথায় আটকেছে।
+
+---
+
+## Changelog
+
+- **Voice final (2026-12-29):** সব Shorts + long video-তে শুধু
+  **"MTX Studio Voice"** (Fish Audio TAMIM VOICE ORGINAL,
+  s3-pro-free)। Arindam/ElevenLabs/Romel/Narration/BanglaBox বাদ।
+- **v2.1.1 (2026-12-29):** MTX বাংলা ভয়েস premium locked main voice,
+  voice+video+text+caption+logo+number full sync (একটা কথা = একটা
+  text/visual), premium quality + frame-by-frame sync QC বাধ্যতামূলক।
+- **v2.1.0 (2026-12-29):** storyboard-first still check, word-timing gap
+  check + pause tighten + -14 LUFS, caption .srt/.ass export, final render
+  self-check (scene detection, cut-edge frames, re-transcribe মেলানো),
+  correction তারিখসহ নিয়ম হিসেবে রাখা। Voice নিয়ম Arindam/Romel অনুযায়ী
+  update, CTA শুধু like/subscribe (skill-comment লাইন বাদ)।
+  Technique শেখা হয়েছে open-source edit workflow থেকে, নিজের style-এ
+  remake করা — অন্যের branding/text/layout copy নয়।
 
 ---
 

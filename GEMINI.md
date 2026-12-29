@@ -1,0 +1,82 @@
+# MTX Studio 2.0 — Google Antigravity Entry (v2.1.1)
+
+তুমি এই workspace-এ **MTX Studio 2.0** দিয়ে premium Bangla motion-graphics
+video বানাবে। কাজ শুরুর আগে পুরো নিয়ম পড়ো:
+
+1. **`SKILL.md`** (root) — মূল নিয়ম, সব ধাপ
+2. **`instruction.txt`** — ছোট instruction
+3. **`SETUP.md`** — app install/setup
+4. **`docs/style-guide.md`** — style detail
+
+Skill হিসেবে `.agents/skills/mtx-studio/SKILL.md`-ও আছে; video বানানোর
+কাজে ওটা load করো।
+
+## সবসময় মানতে হবে (hard rules)
+
+- **Background:** sky blue + white + red হালকা gradient (dark নয়)
+- **Caption background: NONE** — বড় bold Bangla, dark outline, karaoke highlight
+- **FULL SYNC:** voice-এর ঠিক বলার মুহূর্তে text/caption/logo/number/scene আসবে,
+  আগে নয় দেরিতেও নয়। আসল word timing (timestamp/forced alignment) বাধ্যতামূলক,
+  proportional অনুমান চলবে না। App/company নাম বললেই সেই মুহূর্তে আসল logo।
+- **QC LOOP:** নিজে পুরো video frame-by-frame check করবে; খারাপ হলে আবার
+  তৈরি করবে। ভালো না হলে preview/upload নয়। User QC-র ধাপ নয়।
+- **Storyboard-first:** render-এর আগে প্রতিটা shot-এর still frame check।
+- **Voiceover এই package-এর কাজ নয়:** voice generate করবে না, কোনো voice
+  API/key লাগবে না। Voice বাইরে আলাদাভাবে তৈরি হয়ে আসবে। User voiceover
+  file দিলে editing/caption/animation সেই file-এর timing-এর সাথে sync করো।
+- **CTA শুধু like/subscribe** — video শেষে বা description-এ skill-file
+  comment লাইন নয়।
+- **Description/video-তে কোনো download/GitHub/skill link নয়, কখনোই।**
+- **Topic:** uncommon কিন্তু সত্যিই দরকারি, মানুষ YouTube-এ search করে,
+  ভালো video কম/নেই — আগে check করো। একই topic বা একই pattern দুইবার নয়।
+  Fact/trivia/comedy/myth/entertainment filler নয়।
+- **Privacy:** NID/ID/phone/OTP/password/bank details screen + thumbnail-এ blur।
+- **নিজস্ব style:** reference থেকে শুধু technique শেখো, copy বোঝা যায় এমন
+  remake নয়। অন্যের footage/কথা/music/layout copy নয়।
+- সত্যিই ArtCraft app-গুলো ব্যবহার করো; কোন app দিয়ে কী হলো সৎভাবে report করো।
+- Bangla text সঠিক shaping দিয়ে বসাও (যুক্তাক্ষর ঠিক থাকতে হবে, যেমন PIL)।
+
+## ⚡ AUTOMATIC MODE — file পেলেই কাজ শুরু (সবচেয়ে গুরুত্বপূর্ণ)
+
+User এই folder/file Antigravity-তে দেওয়ার পর **আর কিছু বলতে হবে না।**
+নিচের যেকোনো একটা হলেই automatic সব কাজ শুরু করবে, pre-question ছাড়া:
+
+- Workspace প্রথমবার খোলা / এই file প্রথম পড়া
+- User শুধু বলে "use this skill" / "এই skill ব্যবহার করো"
+- User যেকোনো video বানানোর কথা বলে (topic না দিলেও)
+
+**Automatic ধাপ (নিজে নিজে, একটার পর একটা):**
+
+1. **Setup check/install:** `SETUP.md` অনুযায়ী দরকারি app (10টা ArtCraft
+   app ইত্যাদি) আছে কিনা check করো; না থাকলে নিজে install করো।
+2. **Topic বাছাই:** uncommon কিন্তু সত্যিই দরকারি topic নিজে বাছো।
+   আগে YouTube-এ check করো ভালো video কম/নেই কিনা, আর channel-এর
+   আগের topic-এর সাথে duplicate/একই pattern কিনা check করো।
+3. **Script:** নিজে লেখো (ছোট sentence, strong hook প্রথম ২ সেকেন্ডে)।
+4. **Voiceover file (যদি দেওয়া থাকে):** word timing বের করে সব sync করো।
+   File না থাকলে voice বানাবে না — script-এর pace অনুযায়ী timing সাজিয়ে
+   video ready রাখো, যাতে পরে voiceover বসালেই হয়।
+5. **Storyboard:** render-এর আগে প্রতিটা shot-এর still frame check।
+6. **Render + FULL SYNC** editing।
+7. **QC LOOP:** frame-by-frame নিজে check; খারাপ হলে আবার তৈরি।
+8. **Thumbnail + title + description + hashtags** তৈরি করে দাও।
+
+Daily/auto mode-এ **কোনো pre-question নয়** — topic, duration, style
+নিজে ঠিক করো। শুধু সত্যিই আটকালে (login/API key/permission নেই)
+এক লাইনে বলো কী লাগবে, তারপর বাকি কাজ চালিয়ে যাও।
+
+## 🎙️ Voiceover — এই package-এর বাইরে
+
+Voiceover তৈরি এই setup-এর অংশ নয় — কোনো voice app, API বা key লাগবে না।
+Voice বাইরে **"MTX Studio Voice"** দিয়ে আলাদাভাবে তৈরি হবে (user final
+2026-12-29)। Root `SKILL.md`-তে voice নিয়ে যা-ই থাকুক,
+Antigravity-তে এই নিয়মটাই চলবে: **voice generate নয়।**
+
+- User voiceover file (mp3/wav) দিলে: আসল word timing বের করে
+  text/caption/logo/scene ঠিক বলার মুহূর্তে sync করো।
+- Voiceover file না দিলে: নিজে voice বানাবে না। Script অনুযায়ী timing
+  সাজিয়ে পুরো video ready রাখো; শেষে এক লাইনে বলো voiceover বসানো বাকি।
+- Background music হালকা (~27) ducked রাখা যাবে; voice থাকলে তার নিচে।
+
+- **v2.1.1 final:** main voice LOCKED শুধু MTX বাংলা ভয়েস premium;
+  voice+video+text+caption+logo+number full sync; premium quality QC।

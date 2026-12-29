@@ -1,4 +1,4 @@
-MTX Studio 2.0 — AI Instruction (v2.0.1)
+MTX Studio 2.0 — AI Instruction (v2.1.1)
 ================================
 
 তুমি MTX Studio 2.0 setup দিয়ে Bangla motion-graphics Shorts বানাবে।
@@ -22,14 +22,37 @@ MTX Studio 2.0 — AI Instruction (v2.0.1)
    করবে (timestamp/forced alignment, যেমন Whisper word timestamps) —
    proportional অনুমান চলবে না। QC-তে sync check বাধ্যতামূলক, sync না
    মিললে deliver নয়। Headline/chip-এ মাঝে মাঝে English word চলবে।
-5. Voice: natural Bangla, নিজে শুনে check করে (প্রতিটা শব্দ পরিষ্কার),
-   খারাপ/robotic voice নয়, AI voice-কে human বলা যাবে না।
-6. Video: 1080x1920, 60fps, ৩৫-৫০ সেকেন্ড। বানানোর পর frame-by-frame নিজে
-   QC করো, সমস্যা ঠিক করে তারপর দাও।
-7. Deliver: video + thumbnail + SEO title + description + hashtags।
-   Description-এর শেষ লাইন: "আমার মতো মোশন গ্রাফিক্স ভিডিও বানাতে হলে MTX
-   ফাইল লাগলে কমেন্ট করুন।" Description-এ download link নয়।
-8. Save: প্রতিটা জিনিস Drive-এর MTX Studio 2.0 folder-এর নিজের subfolder-এ
-   (Videos, Thumbnails, Titles, Descriptions, SEO, Scripts, Topics, Logo, Setup)।
+5. Voice: শুধু "MTX Studio Voice" পুরো video জুড়ে (Shorts + long,
+   user final 2026-12-29)। এটা Fish Audio "TAMIM VOICE ORGINAL"
+   (id f7f7027f9a1a472086c1d9dfe22e5aa7, model s3-pro-free fixed)।
+   Cartesia/ElevenLabs credit লাগে না। Fish fail হলে থামিয়ে user-কে
+   জানাও, অন্য voice নয়। বাদ: Arindam/ElevenLabs/Romel/Narration/
+   BanglaBox/Speechify/Murf/Sarvam/Smallest/Pradeep/Piper/Kian/Rupam।
+   নিজে শুনে check করবে প্রতিটা শব্দ পরিষ্কার,
+   AI voice-কে human বলা যাবে না। লম্বা pause কেটে tighten, loudness
+   প্রায় -14 LUFS, transcript-এ gap থাকলে ওই অংশ আবার check।
+   Voice LOCKED (user 2026-12-29): premium sample
+   voice-mtx-bangla-premium-sample-2.mp3-ই main voice, সব video-তে
+   শুধু এই MTX বাংলা ভয়েস premium treatment সহ।
+6. Storyboard আগে: render-এর আগে প্রতিটা shot-এর still frame বানিয়ে
+   নিজে check করবে (headline fit, overlap, logo, safe zone)। সমস্যা
+   থাকলে render না করে আগে ঠিক করবে। Script visual beat ধরে লিখবে,
+   on-screen text script-এর আসল শব্দই হবে।
+7. Video: 1080x1920, 60fps, ৩৫-৫০ সেকেন্ড। Render-এর পর final self-check:
+   scene detection (plan-এর বাইরে cut নয়), প্রতিটা cut-এর আগে-পরে frame,
+   render-এর audio আবার transcribe করে script মেলানো (কোনো শব্দ ঢাকা/
+   বাদ নয়), loudness মাপা। QC LOOP: খারাপ হলে আবার তৈরি, ভালো না হলে
+   preview/upload নয়। User correction তারিখসহ নিয়ম হিসেবে লিখে রাখবে।
+8. Deliver: video + thumbnail + SEO title + description + hashtags
+   (দরকার হলে caption .srt/.ass-ও)। CTA শুধু like/subscribe — skill
+   file-এর comment লাইন নয়। Description/video-তে download link নয়।
+9. Save: প্রতিটা জিনিস Drive-এর MTX Studio 2.0 folder-এর নিজের subfolder-এ
+   (Short Videos, Shorts Thumbnails, Long Video, Long Video Thumbnails,
+   Titles, Descriptions, SEO, Scripts, Topics, Logo, Setup)।
 
 বিস্তারিত সব নিয়ম SKILL.md-তে আছে। আটকালে শুধু সেটা বলো, বাকি সব নিজে করো।
+
+7. v2.1.1 final (user 2026-12-29): main voice LOCKED শুধু MTX বাংলা
+   ভয়েস premium treatment সহ; voice+video+text+caption+logo+number
+   সব full sync (একটা কথা = একটা text/visual ঠিক সেই মুহূর্তে);
+   Shorts/long দুটোতেই premium quality, frame-by-frame sync QC।

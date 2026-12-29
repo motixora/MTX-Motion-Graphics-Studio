@@ -1,0 +1,267 @@
+---
+name: mtx-studio
+description: MTX Studio 2.0 — PC motion-graphics full setup. 10 open-source apps + own Bangla Shorts style system. Give this file (or the repo link) to any AI and it installs everything and starts making premium Bangla motion-graphics Shorts.
+version: 2.1.1
+---
+
+> **Antigravity note:** এই skill workspace root-এর `GEMINI.md` rules-এর
+> সাথে চলে। Root-এর `SKILL.md`/`instruction.txt`/`SETUP.md`-ই মূল source;
+> এই file তার Antigravity skill copy।
+>
+> **⚡ AUTOMATIC:** User folder/file দিলে, "use this skill" বললে, বা যেকোনো
+> video-র কথা বললেই — আর কিছু জিজ্ঞেস না করে automatic শুরু করো:
+> app check/install → topic বাছাই (YouTube + channel duplicate check) →
+> script → storyboard → render → QC loop → thumbnail/title/description/
+> hashtags। Daily/auto mode-এ pre-question নয়।
+>
+> **🎙️ Voiceover এই package বানায় না** — voice বাইরে **"MTX Studio Voice"** দিয়ে তৈরি হবে,
+> কোনো voice API/key লাগবে না। Voiceover file দেওয়া থাকলে তার timing-এর
+> সাথে সব sync করো; না থাকলে script pace অনুযায়ী timing সাজিয়ে video
+> ready রাখো।
+
+# MTX Studio 2.0
+
+**PC দিয়ে প্রিমিয়াম বাংলা মোশন-গ্রাফিক্স শর্টস বানানোর ফুল সেটআপ**
+
+> **যেকোনো AI-এর জন্য নির্দেশ:** এই repo-র link বা এই ফাইল পেলে প্রথমে পুরোটা পড়ো।
+> তারপর নিজে থেকে সব করো — app install, topic বাছাই, script, editing,
+> thumbnail, title, description, hashtags, QC। User-কে বারবার জিজ্ঞেস কোরো না;
+> শুধু যেখানে সত্যিই আটকাবে (login/permission) সেখানে বলো।
+
+## 1. এই Studio কী
+
+PC দিয়ে premium Bangla motion-graphics Shorts বানানোর পুরো setup:
+10টা open-source app + নিজস্ব style system + caption/topic/SEO/QC নিয়ম।
+সব একসাথে থাকলে যেকোনো AI এই setup দিয়ে সরাসরি video বানাতে পারবে।
+
+- Video: **1080×1920, 60fps**, সাধারণত ৩৫–৫০ সেকেন্ড
+- Background: **sky blue + white + red হালকা gradient** (মাঝখানে সাদা/হালকা,
+  একদিকে হালকা sky-blue glow, অন্যদিকে হালকা red glow, নরমভাবে মেশানো; dark নয়)
+- Caption: **background NONE** — বড় bold Bangla, dark outline/shadow, karaoke highlight
+- নিজস্ব style: অন্যের video থেকে শুধু technique শেখা যাবে, এমনভাবে remake করতে
+  হবে যাতে copy বোঝা না যায়। অন্যের footage/কথা/music/topic/layout copy নয়।
+
+## 2. ধাপ ১ — 10টা app install (automatically)
+
+Repo-র installer চালালেই 10টা app official release থেকে download, SHA-256 verify
+আর extract হয়ে যাবে (`apps/` folder-এ):
+
+```bash
+python3 scripts/install_apps.py
+```
+
+Script না থাকলে নিজে একই কাজ করো: প্রতিটা app-এর latest Linux x86_64 release
+download করো, checksum মিলিয়ে extract করো। App-এর binary এই repo-তে নেই —
+সবসময় official source থেকে নিতে হবে (link এই ফাইলের একদম শেষে)।
+
+| # | App | কাজ |
+|---|-----|-----|
+| 1 | **EffectCraft** | Motion graphics / VFX — keyframe animation |
+| 2 | **FilmCraft** | Video editing / timeline |
+| 3 | **PhotoCraft** | Image, thumbnail, asset — layer কাজ |
+| 4 | **VectorCraft** | Logo / vector graphics |
+| 5 | **AniCraft** | 2D vector animation |
+| 6 | **SoundCraft** | Audio / music edit |
+| 7 | **FigCraft** | Phone/app UI mockup scene |
+| 8 | **MaterialCraft** | Tileable pattern/noise — background texture |
+| 9 | **DesignCraft** | Poster / layout design |
+| 10 | **LightCraft** | Photo colour / masking |
+
+বাদ: PdfCraft, TextureCraft (video কাজে লাগে না)।
+
+> সতর্কতা: app-গুলো এখনো young/alpha — powerful, কিন্তু bug থাকতে পারে।
+> কোনো app-এ আটকালে অন্য app/code দিয়ে কাজ শেষ করো, video থামিয়ে রেখো না।
+> EffectCraft-এ কিছু Bangla যুক্তাক্ষর ভুল render হয় — Bangla headline/caption
+> সঠিক shaping (যেমন PIL) দিয়ে বসাও, EffectCraft দিয়ে animated plate/element বানাও।
+> সত্যিই app-গুলো ব্যবহার করো; কোন app দিয়ে কী হলো সৎভাবে report করো।
+
+## 3. ধাপ ২ — Topic নিয়ম
+
+- **Uncommon কিন্তু সত্যিই দরকারি** topic: মানুষ YouTube-এ search করে, কিন্তু
+  ভালো video কম/নেই। আগে check করো, common topic বাদ।
+- **একই topic দুইবার নয়। একই pattern-ও নয়** — যেমন WhatsApp password-এর পর
+  Facebook password একই হয়ে গেল, চলবে না।
+- যেই ধরনের topic-এ views আসে না, সেটা বাদ; যেই topic-এ ভালো views আসে,
+  সেই ধাঁচের নতুন topic বাছো।
+- Fact/trivia, comedy, myth, entertainment filler নয়।
+- Personal-risk self-check + নির্দিষ্ট সংখ্যা/সময় (যেমন "৩টা সেটিং", "৩০ সেকেন্ডে")
+  ধাঁচের topic সাধারণত ভালো করে।
+
+## 4. ধাপ ৩ — Style rules (সব video-তে মানতে হবে)
+
+1. **Strong hook প্রথম ২ সেকেন্ডে** — intro/logo sting নয়, প্রথম frame-এই promise:
+   বড় headline + hero visual + সংখ্যা।
+2. **Background:** sky blue + white + red হালকা gradient, video + thumbnail-এ একই।
+3. **Caption background NONE** — বড় bold Bangla, ১–৩ শব্দ করে, voice-এর সাথে
+   karaoke highlight, safe zone-এর ভেতরে। কোনো pill/box নয়।
+4. **Headline** word-by-word pop-in, একটা শব্দে highlight/underline,
+   auto-fit — কখনো frame-এর বাইরে যাবে না।
+5. **Chapter system:** বড় 01/02/03 number card, প্রতি section-এ একটা accent colour,
+   progress dots/bar। Background-এ অদ্ভুত ghost box/সংখ্যা রাখা যাবে না।
+6. **Visual প্রতি ১.৫–৩ সেকেন্ডে বদল**, voice-এর beat-এ। Card/mockup-এ shadow,
+   হালকা tilt/parallax — flat static slide নয়।
+7. **আসল logo:** কোনো app/company-র নাম বললেই সেই মুহূর্তে তার আসল logo বড় করে
+   দেখাতে হবে। আঁকা substitute চলবে না; logo না দেখালে নামটা হালকা blur করো।
+8. **Privacy:** NID/ID/phone/OTP/password/bank details screen + thumbnail-এ সবসময় blur।
+9. **Watermark:** MTX logo ছোট করে top-right, পুরো video জুড়ে।
+10. **Mockup:** phone/computer mockup-এর সব লেখা/logo bezel/card-এর ভেতরে থাকবে।
+11. **শেষে:** cheat-sheet recap (সব point একসাথে) + save/share/subscribe CTA,
+    তারপর hook frame-এ loop।
+12. **Thumbnail:** প্রথম frame-ই clickable thumbnail — বড় ২–৪ শব্দের headline,
+    title আর thumbnail একে অপরকে complete করবে, ছোট size-এও পড়া যাবে,
+    fake clickbait নয়, honest payoff থাকবে।
+
+
+### ⚠️ FULL SYNC নিয়ম (সবচেয়ে গুরুত্বপূর্ণ, v2.0.1)
+
+**Voice-এর সাথে সবকিছু fully sync হতে হবে** — video text, caption, headline,
+logo, number, scene change, SFX, সব। কথা যেই মুহূর্তে বলা হবে, সেই শব্দের
+text/logo/visual ঠিক সেই মুহূর্তেই screen-এ আসবে — **আগে নয়, দেরিতেও নয়।**
+
+- App/company-র নাম voice-এ বলার ঠিক সেই মুহূর্তে তার আসল logo আসবে
+  (আগে থেকে screen-এ থাকবে না, নাম বলার পরে দেরি করেও আসবে না)।
+- Number বললে number card/counter ঠিক সেই মুহূর্তে আসবে/land করবে।
+- Caption karaoke highlight প্রতিটা শব্দের আসল timing অনুযায়ী চলবে।
+- **আসল word timing ব্যবহার বাধ্যতামূলক:** দেওয়া voiceover file থেকে
+  timestamp / forced alignment (যেমন Whisper word timestamps) দিয়ে প্রতিটা শব্দের আসল
+  start/end time বের করে সেই অনুযায়ী text/logo/scene বসাও।
+  **Proportional অনুমান (মোট duration ভাগ করে timing আন্দাজ) চলবে না।**
+- Animation শব্দ শুরুর সামান্য আগে শুরু হতে পারে যাতে শব্দ বলার মুহূর্তে
+  element পুরোপুরি settle হয়ে থাকে, কিন্তু দর্শকের চোখে text/logo আসাটা
+  কথার সাথেই মিলতে হবে।
+- QC-তে sync check বাধ্যতামূলক (নিচে ধাপ ৭ দেখো): sync না মিললে video
+  deliver/upload করা যাবে না, timing ঠিক করে আবার render করতে হবে।
+- Headline/chip/label-এ মাঝে মাঝে **English word ব্যবহার করা যাবে**
+  (যেমন Settings, Storage, Free, New) — যেখানে English-এ বেশি পরিষ্কার/
+  আকর্ষণীয় লাগে। মূল ভাষা Bangla-ই থাকবে।
+
+## 5. ধাপ ৪ — Voiceover (বাইরে তৈরি, এই package বানায় না)
+
+- **Voice generate করবে না।** কোনো voice app/API/key এই setup-এ লাগবে না।
+  Voiceover বাইরে আলাদাভাবে তৈরি হয়ে আসবে।
+- User voiceover file (mp3/wav) দিলে সেটাই ব্যবহার করো: আসল word timing
+  বের করে text/caption/logo/scene ঠিক বলার মুহূর্তে sync করো (FULL SYNC)।
+- Voiceover file না থাকলে কাজ থামাবে না: script-এর স্বাভাবিক pace
+  (~150 wpm) অনুযায়ী timing সাজিয়ে পুরো video ready রাখো, শেষে এক লাইনে
+  বলো voiceover বসানো বাকি।
+- Background music হালকা (~27) ducked, key moment-এ SFX। Voice থাকলে
+  music তার নিচে থাকবে, কথা ঢাকবে না।
+
+### Voiceover timing (file থাকলে)
+
+- **Word-by-word timing** বের করো (forced alignment / Whisper word
+  timestamps)। Transcript-এ বড় gap (>৪ সেকেন্ড) হলে ওই অংশ আবার
+  transcribe করে মেলাও, কোনো কথা বাদ যাবে না।
+- Voiceover file নিজে বদলাবে না (pause কাটা/speed বদল নয়) — শুধু timing
+  পড়ে editing sync করো।
+
+## 6. ধাপ ৫ — Script, SEO, delivery
+
+- Script: hook → সমস্যা → ৩টা point (chapter card) → recap → CTA।
+  Script visual beat ধরে লেখো: ছোট sentence, এক breath-এ এক idea,
+  প্রতিটা line-এর পাশে কী visual আসবে তা আগে ঠিক করো (line → visual plan)।
+  On-screen text script-এর আসল শব্দই হবে, paraphrase নয়।
+  সব section একই ছাঁচে নয় — pace/ধাঁচে variation রাখো, সবচেয়ে শক্ত
+  point আগে, একটা শক্ত point শেষের জন্য রেখে আগেই hint দাও।
+- প্রতিটা video-র সাথে: **video + thumbnail + SEO title + description + hashtags**।
+- **CTA শুধু like/subscribe** — video শেষে বা description-এ skill file-এর
+  জন্য "স্কিল লিখে comment করো" ধরনের লাইন নয়।
+- Description/video-তে কোনো skill/GitHub/download link নয়।
+- Caption export: দরকার হলে word timing থেকে **.srt + .ass** caption ফাইলও
+  বানিয়ে রাখো (YouTube caption / অন্য editor-এর জন্য); video-র ভেতরের
+  caption-এ তবু background NONE-ই থাকবে।
+- Upload হলে AI disclosure সৎভাবে দাও, "not made for kids" ঠিকমতো বসাও।
+
+### Storyboard-first workflow (v2.1.0)
+
+Render-এর আগে প্রতিটা shot/scene-এর **একটা করে still frame (storyboard)**
+বানিয়ে নিজে check করো: headline fit, logo জায়গা, overlap, safe zone,
+প্রথম frame thumbnail হিসেবে clickable কিনা। Storyboard-এ সমস্যা থাকলে
+render না করে আগে ঠিক করো — render-এর পর ভুল ধরা মানে সময় নষ্ট।
+প্রতি ১.৫–৩ সেকেন্ডে নতুন visual, একই graphic/layout বারবার repeat নয়
+(step/progress বোঝাতে দরকার হলে ছাড়া), একসাথে একটার বেশি element
+ঢুকবে না, flashy spin/glitch transition নয়।
+
+## 7. ধাপ ৬ — Drive folder system
+
+প্রতিটা video-র ফাইল আলাদা করে **MTX Studio 2.0** Drive folder-এ save হবে:
+
+| Folder | কী যাবে |
+|--------|---------|
+| `Videos/` | Video file |
+| `Thumbnails/` | Thumbnail |
+| `Titles/` | Title |
+| `Descriptions/` | Description |
+| `SEO/` | SEO (hashtags/tags/notes) |
+| `Scripts/` | Script |
+| `Topics/` | Topic list / used topics |
+| `Logo/` | Channel logo, banner, ব্যবহৃত আসল app logo |
+| `Setup/` | এই studio setup-এর ফাইল (SKILL.md, instruction.txt, guide) |
+
+## 8. ধাপ ৭ — QC (দেওয়ার আগে বাধ্যতামূলক)
+
+- Frame-by-frame নিজে চোখে check করো: headline overflow, caption overlap,
+  tofu box, অদ্ভুত ghost সংখ্যা/box, logo timing, mockup-এর বাইরে লেখা — সব ঠিক করো।
+- Voiceover file থাকলে শুনে check: প্রতিটা শব্দ পরিষ্কার কিনা, music কথা ঢাকছে না।
+- **Sync check বাধ্যতামূলক:** voice চালিয়ে দেখো প্রতিটা text/caption/logo/
+  number/scene ঠিক কথা বলার মুহূর্তে আসছে কিনা — আগে/দেরিতে এলে timing
+  ঠিক করে re-render করো। Sync না মিললে deliver করা যাবে না।
+- Thumbnail ছোট size-এ পড়া যায় কিনা দেখো।
+- **Final render self-check (v2.1.0):**
+  - Scene detection দিয়ে দেখো plan-এর বাইরে কোনো cut ঢুকেছে কিনা।
+  - প্রতিটা cut/scene বদলের ঠিক আগে-পরে frame ধরে দেখো — সাদা frame,
+    pop-up, taskbar/browser chrome, অর্ধেক ঢোকা text আছে কিনা।
+  - প্রতিটা boxed text/label/highlight-এর frame দেখো — overlap নেই,
+    text box-এর ভেতরে fit, highlight ঠিক জায়গায়।
+  - Render-এর নিজের audio আবার transcribe করে script-এর সাথে মেলাও —
+    music/SFX কোনো শব্দ ঢেকে দিলে বা কথা বাদ গেলে ঠিক করে re-render।
+    Loudness প্রায় -14 LUFS কিনা মাপো।
+  - Render file overwrite নয় — নতুন version (v02, v03) হিসেবে রাখো।
+- **QC LOOP:** সমস্যা থাকলে ঠিক করে আবার তৈরি + আবার check — ভালো না
+  হওয়া পর্যন্ত preview/upload নয়। User-কে দিয়ে ভুল ধরানো যাবে না।
+- User কোনো correction দিলে সেটা **তারিখসহ নিয়ম হিসেবে লিখে রাখো**
+  (NOTES/style guide-এ), যাতে পরের video-তে একই ভুল না হয়।
+- কাজ শেষ না হলে "হয়ে গেছে" বলা যাবে না; আটকালে সৎভাবে বলো কোথায় আটকেছে।
+
+---
+
+## Changelog
+
+- **Antigravity auto config (2026-12-29):** এক folder, এক prompt
+  ("use this skill") — automatic setup/topic/script/storyboard/render/QC/
+  thumbnail/title/description/hashtags, pre-question ছাড়া। Voiceover
+  generation বাদ — voice বাইরে তৈরি হবে, দেওয়া file-এর সাথে sync শুধু।
+- **v2.1.1 (2026-12-29):** MTX বাংলা ভয়েস premium locked main voice,
+  voice+video+text+caption+logo+number full sync (একটা কথা = একটা
+  text/visual), premium quality + frame-by-frame sync QC বাধ্যতামূলক।
+- **v2.1.0 (2026-12-29):** storyboard-first still check, word-timing gap
+  check, caption .srt/.ass export, final render
+  self-check (scene detection, cut-edge frames, re-transcribe মেলানো),
+  correction তারিখসহ নিয়ম হিসেবে রাখা। CTA শুধু like/subscribe
+  (skill-comment লাইন বাদ)।
+  Technique শেখা হয়েছে open-source edit workflow থেকে, নিজের style-এ
+  remake করা — অন্যের branding/text/layout copy নয়।
+
+---
+
+<sub>App source: getartcraft.com · github.com/storytold — app-গুলো তাদের নিজ নিজ licence-এর অধীনে, binary এই repo-তে নেই।</sub>
+
+### 🔒 Final update v2.1.1 (user, 2026-12-29) — Voice + Sync + Premium quality
+
+- **Main voice LOCKED:** শুধু **MTX বাংলা ভয়েস** (MTX Studio Voice =
+  Fish Audio "TAMIM VOICE ORGINAL", id
+  `f7f7027f9a1a472086c1d9dfe22e5aa7`, model `s3-pro-free` fixed)।
+  Premium sample: `voice-mtx-bangla-premium-sample-2.mp3`। Shorts + long
+  সব video-তে শুধু এই voice, অন্য কোনো voice নয়। Premium treatment:
+  natural pause/punctuation, gentle highpass/light compression/loudness
+  normalize, পরিষ্কার loud, clipping নয়, music voice-এর নিচে ducked।
+- **FULL SYNC সবকিছুতে:** voice-এর সাথে video, text, caption, logo,
+  number, scene, SFX — সব sync খাবে। একটা করে কথা বলবে, একটা করে
+  text/visual আসবে ঠিক সেই মুহূর্তে; আগে নয়, দেরিতেও নয়। Caption
+  word-by-word voice-এর সাথে মিলবে, background NONE। App/company-র
+  নাম বললেই তার আসল logo ঠিক সেই মুহূর্তে আসবে। আসল word timing
+  (forced alignment/Whisper) বাধ্যতামূলক, proportional অনুমান নয়।
+- **Premium quality:** Shorts হোক বা long, আরও কাজ করে premium,
+  human-made-feeling video বানাতে হবে — শক্ত hook, পরিষ্কার বড় text
+  একটা করে, smooth motion, clickable thumbnail, frame-by-frame QC
+  (sync সহ); ভুল থাকলে নিজে ঠিক করে আবার render, তারপর deliver/upload।

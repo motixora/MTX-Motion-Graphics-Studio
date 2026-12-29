@@ -1,0 +1,66 @@
+# MTX Studio 2.0 — Google Antigravity Setup (একদম সহজ)
+
+**এক folder, এক prompt — আর কিছু লাগবে না।**
+Voiceover এই setup-এর অংশ নয়; voice বাইরে আলাদাভাবে তৈরি হবে।
+কোনো voice app, API বা key লাগবে না।
+
+## ধাপ ১ — Folder নাও
+
+GitHub থেকে download করো: **https://github.com/motixora/MTX-Studio-2.0**
+
+- **Code → Download ZIP** চাপো (বা repo-র "MTX Studio 2.0.zip" file-টা নাও)।
+- ZIP extract করো — একটা folder পাবে। ব্যস, এটাই সব।
+
+## ধাপ ২ — Antigravity-তে folder খোলো
+
+1. **Google Antigravity** খোলো।
+2. **Open Folder** দিয়ে extract করা folder-টা খোলো।
+3. Folder-এর `GEMINI.md` আর `.agents/skills/` Antigravity নিজে থেকে পড়ে নেবে।
+   আলাদা config/install কিছু করতে হবে না।
+
+## ধাপ ৩ — একটাই prompt দাও
+
+Agent chat-এ শুধু এই এক লাইন দাও:
+
+```
+use this skill
+```
+
+এরপর আর কিছু বলতে হবে না। Automatic যা হবে:
+
+1. দরকারি app আছে কিনা check, না থাকলে নিজে install
+2. Uncommon কিন্তু দরকারি topic নিজে বাছাই (YouTube + channel duplicate check করে)
+3. Script নিজে লেখা
+4. Storyboard frame check
+5. Editing/render — caption background NONE, sky blue+white+red style
+6. নিজে QC check, খারাপ হলে আবার তৈরি
+7. Thumbnail + title + description + hashtags তৈরি
+
+নিজের topic চাইলে শুধু topic-টা লিখে দিলেই হবে, বাকি সব automatic।
+
+## Voiceover কীভাবে হবে?
+
+Voiceover এই package বানায় না — বাইরে আলাদাভাবে তৈরি হবে।
+
+- Voiceover file (mp3/wav) থাকলে folder-এ রেখে দাও — editing, caption
+  আর animation সেই voice-এর ঠিক বলার মুহূর্তের সাথে sync হয়ে যাবে।
+- Voiceover না থাকলেও video পুরো ready হবে, পরে voice বসালেই চলবে।
+
+## নিয়ম (automatic মানা হবে)
+
+- Background: sky blue + white + red হালকা gradient
+- Caption background: **NONE**
+- Text/logo/scene voice-এর সাথে **full sync**
+- নিজে QC check, খারাপ হলে আবার তৈরি
+- শেষে শুধু like/subscribe CTA; description-এ download link নয়
+- NID/ID/phone/OTP/password/bank details blur
+
+## সমস্যা হলে
+
+- **কাজ শুরু করছে না?** শুধু আবার লেখো: `use this skill`
+- **নিয়ম মানছে না?** বলো: "GEMINI.md আবার পড়ো, তারপর কাজ করো।"
+
+> **v2.1.1 final (2026-12-29):** Main voice LOCKED — শুধু MTX বাংলা ভয়েস
+> premium treatment সহ (Shorts + long)। Voice-এর সাথে video, text,
+> caption, logo, number সব full sync (একটা কথা = একটা text/visual ঠিক
+> সেই মুহূর্তে)। Premium quality + frame-by-frame sync QC বাধ্যতামূলক।

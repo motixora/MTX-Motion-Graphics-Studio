@@ -102,3 +102,8 @@ Made so any Bangla creator can produce premium, human-feeling motion-graphics vi
 ---
 
 <sub>Licence: this setup/guide/script is MIT ([LICENSE](LICENSE)); the apps belong to their own licences. App source: getartcraft.com · github.com/storytold</sub>
+
+> **v2.1.1 final (2026-12-29):** Main voice LOCKED — শুধু MTX বাংলা ভয়েস
+> premium treatment সহ (Shorts + long)। Voice-এর সাথে video, text,
+> caption, logo, number সব full sync (একটা কথা = একটা text/visual ঠিক
+> সেই মুহূর্তে)। Premium quality + frame-by-frame sync QC বাধ্যতামূলক।

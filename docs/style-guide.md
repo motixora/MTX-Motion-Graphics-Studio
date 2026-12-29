@@ -57,3 +57,8 @@ layout copy নয় — এমনভাবে remake যাতে copy বো�
 - [ ] Gradient হালকা, background-এ অদ্ভুত box/ghost নেই
 - [ ] Voice পরিষ্কার, music নিচে, শেষে CTA + recap আছে
 - [ ] 1080×1920, 60fps, thumbnail + title + description + hashtags তৈরি
+
+> **v2.1.1 final (2026-12-29):** Main voice LOCKED — শুধু MTX বাংলা ভয়েস
+> premium treatment সহ (Shorts + long)। Voice-এর সাথে video, text,
+> caption, logo, number সব full sync (একটা কথা = একটা text/visual ঠিক
+> সেই মুহূর্তে)। Premium quality + frame-by-frame sync QC বাধ্যতামূলক।
