@@ -1,10 +1,10 @@
 ---
 name: mtx-video-studio-2.0
-description: MTX Video Studio 2.0 — PC motion-graphics full setup. 10 open-source apps + own Bangla Shorts style system. Give this file (or the repo link) to any AI and it installs everything and starts making premium Bangla motion-graphics Shorts.
-version: 2.1.5
+description: MTX Motion Graphics Studio — PC motion-graphics full setup. 10 open-source apps + own Bangla Shorts style system. Give this file (or the repo link) to any AI and it installs everything and starts making premium Bangla motion-graphics Shorts.
+version: 3.0.0
 ---
 
-# MTX Video Studio 2.0
+# MTX Motion Graphics Studio
 
 **PC দিয়ে প্রিমিয়াম বাংলা মোশন-গ্রাফিক্স শর্টস বানানোর ফুল সেটআপ**
 
@@ -120,9 +120,9 @@ text/logo/visual ঠিক সেই মুহূর্তেই screen-এ আ�
   (যেমন Settings, Storage, Free, New) — যেখানে English-এ বেশি পরিষ্কার/
   আকর্ষণীয় লাগে। মূল ভাষা Bangla-ই থাকবে।
 
-### 🔒 Final update v2.1.2 (user, 2026-12-29) — Voice + Sync + Premium quality
+### 🔒 Final update v3.0.0 (user, 2026-12-29) — Voice + Sync + Premium quality
 
-- **Main voice LOCKED:** শুধু **MTX বাংলা ভয়েস** (MTX Video Studio Voice =
+- **Main voice LOCKED:** শুধু **MTX বাংলা ভয়েস** (MTX Motion Graphics Studio Voice =
   Fish Audio "TAMIM VOICE ORGINAL", id
   `f7f7027f9a1a472086c1d9dfe22e5aa7`, model `s3-pro-free` fixed)।
   Premium sample: `voice-mtx-bangla-premium-sample-2.mp3`। Shorts + long
@@ -142,9 +142,9 @@ text/logo/visual ঠিক সেই মুহূর্তেই screen-এ আ�
 
 ## 5. ধাপ ৪ — Voice নিয়ম
 
-- **শুধু "MTX Video Studio Voice" পুরো video জুড়ে** (Shorts + long দুটোতেই,
+- **শুধু "MTX Motion Graphics Studio Voice" পুরো video জুড়ে** (Shorts + long দুটোতেই,
   user final 2026-12-29), মাঝখানে voice/provider বদলানো যাবে না।
-  - MTX Video Studio Voice = Fish Audio "TAMIM VOICE ORGINAL"
+  - MTX Motion Graphics Studio Voice = Fish Audio "TAMIM VOICE ORGINAL"
     (voice id `f7f7027f9a1a472086c1d9dfe22e5aa7`, model `s3-pro-free`
     fixed, paid model নয়; approved sample
     `~/workspace/your_files/voice-mtx-bangla-premium-sample-2.mp3`)।
@@ -163,7 +163,7 @@ text/logo/visual ঠিক সেই মুহূর্তেই screen-এ আ�
   পরিষ্কার loud, clipping নয়। Shorts + long সব video-তে শুধু এই voice।
 - একবার বানানো voice reuse করো, অকারণে বারবার generate কোরো না।
 
-### Voice timing + tighten (v2.1.0)
+### Voice timing + tighten (v3.0.0)
 
 - Voice তৈরি হলে **word-by-word timing** বের করো (forced alignment /
   Whisper word timestamps)। Transcript-এ বড় gap (>৪ সেকেন্ড) বা audio-র
@@ -172,7 +172,7 @@ text/logo/visual ঠিক সেই মুহূর্তেই screen-এ আ�
 - লম্বা pause/breath কেটে ছোট করো (ইচ্ছাকৃত dramatic pause রাখা যাবে),
   cut-এ ছোট fade দাও যাতে click শব্দ না হয়, loudness সমান করো
   (YouTube-এর জন্য প্রায় **-14 LUFS**)। Timing বদলালে word timing আবার বের করো।
-- Pace check: MTX Video Studio Voice-এর স্বাভাবিক pace ধরে রাখো; জোর করে
+- Pace check: MTX Motion Graphics Studio Voice-এর স্বাভাবিক pace ধরে রাখো; জোর করে
   speed বাড়িয়ে voice খারাপ করা যাবে না।
 
 ## 6. ধাপ ৫ — Script, SEO, delivery
@@ -192,7 +192,7 @@ text/logo/visual ঠিক সেই মুহূর্তেই screen-এ আ�
   caption-এ তবু background NONE-ই থাকবে।
 - Upload হলে AI disclosure সৎভাবে দাও, "not made for kids" ঠিকমতো বসাও।
 
-### Storyboard-first workflow (v2.1.0)
+### Storyboard-first workflow (v3.0.0)
 
 Render-এর আগে প্রতিটা shot/scene-এর **একটা করে still frame (storyboard)**
 বানিয়ে নিজে check করো: headline fit, logo জায়গা, overlap, safe zone,
@@ -204,7 +204,7 @@ render না করে আগে ঠিক করো — render-এর পর �
 
 ## 7. ধাপ ৬ — Drive folder system
 
-প্রতিটা video-র ফাইল আলাদা করে **MTX Video Studio 2.0** Drive folder-এ save হবে:
+প্রতিটা video-র ফাইল আলাদা করে **MTX Motion Graphics Studio** Drive folder-এ save হবে:
 
 | Folder | কী যাবে |
 |--------|---------|
@@ -227,7 +227,7 @@ render না করে আগে ঠিক করো — render-এর পর �
   number/scene ঠিক কথা বলার মুহূর্তে আসছে কিনা — আগে/দেরিতে এলে timing
   ঠিক করে re-render করো। Sync না মিললে deliver করা যাবে না।
 - Thumbnail ছোট size-এ পড়া যায় কিনা দেখো।
-- **Final render self-check (v2.1.0):**
+- **Final render self-check (v3.0.0):**
   - Scene detection দিয়ে দেখো plan-এর বাইরে কোনো cut ঢুকেছে কিনা।
   - প্রতিটা cut/scene বদলের ঠিক আগে-পরে frame ধরে দেখো — সাদা frame,
     pop-up, taskbar/browser chrome, অর্ধেক ঢোকা text আছে কিনা।
@@ -248,12 +248,12 @@ render না করে আগে ঠিক করো — render-এর পর �
 ## Changelog
 
 - **Voice final (2026-12-29):** সব Shorts + long video-তে শুধু
-  **"MTX Video Studio Voice"** (Fish Audio TAMIM VOICE ORGINAL,
+  **"MTX Motion Graphics Studio Voice"** (Fish Audio TAMIM VOICE ORGINAL,
   s3-pro-free)। Arindam/ElevenLabs/Romel/Narration/BanglaBox বাদ।
-- **v2.1.2 (2026-12-29):** MTX বাংলা ভয়েস premium locked main voice,
+- **v3.0.0 (2026-12-29):** MTX বাংলা ভয়েস premium locked main voice,
   voice+video+text+caption+logo+number full sync (একটা কথা = একটা
   text/visual), premium quality + frame-by-frame sync QC বাধ্যতামূলক।
-- **v2.1.0 (2026-12-29):** storyboard-first still check, word-timing gap
+- **v3.0.0 (2026-12-29):** storyboard-first still check, word-timing gap
   check + pause tighten + -14 LUFS, caption .srt/.ass export, final render
   self-check (scene detection, cut-edge frames, re-transcribe মেলানো),
   correction তারিখসহ নিয়ম হিসেবে রাখা। Voice নিয়ম Arindam/Romel অনুযায়ী
@@ -266,7 +266,7 @@ render না করে আগে ঠিক করো — render-এর পর �
 <sub>App source: getartcraft.com · github.com/storytold — app-গুলো তাদের নিজ নিজ licence-এর অধীনে, binary এই repo-তে নেই।</sub>
 - **Speed 1x (user 2026-12-29):** video speed আর voice speed দুটোই 1x, speed বাড়ানো যাবে না; শান্ত pacing, text পড়ার মতো hold, smooth motion।
 
-## v2.1.5 update (2026-12-29) — HyperFrames route + prompt formula + plan/thread/number
+## v3.0.0 update (2026-12-29) — HyperFrames route + prompt formula + plan/thread/number
 
 Technique শেখা হয়েছে Bangla motion-graphics tutorial আর open-source
 HyperFrames (HeyGen, Apache-2.0) থেকে; MTX-এর নিজের style-এ remake,
@@ -320,13 +320,13 @@ Shorts-এর design long video-র level-এ।
 2. Preview/QC ছাড়া render/upload — frame ধরে sync+design check বাধ্যতামূলক।
 3. অন্যের style/layout/asset copy, speed বাড়ানো, caption-এ background
    box, বা ভুল voice — MTX নিয়ম ভাঙা যাবে না।
-- **নাম (user 2026-12-29):** skill-এর নাম **MTX Video Studio 2.0**; GitHub repo link আগেরটাই (motixora/MTX-Studio-2.0) যাতে link না ভাঙে।
+- **নাম (user 2026-12-29):** skill-এর নাম **MTX Motion Graphics Studio**; GitHub repo link আগেরটাই (motixora/MTX-Studio-2.0) যাতে link না ভাঙে।
 
-## v2.1.5 — YouTube CTA visuals + premium powerful engaging editing (user 2026-12-29)
+## v3.0.0 — YouTube CTA visuals + premium powerful engaging editing (user 2026-12-29)
 - **CTA visual rule:** "লাইক" বলার ঠিক মুহূর্তে YouTube-এর আসল Like button-এর look (thumbs-up icon + Like, press/pop animation, নীল/ভরা অবস্থা) দেখাতে হবে; "সাবস্ক্রাইব" বলার ঠিক মুহূর্তে YouTube-এর আসল Subscribe button (লাল Subscribe → click → Subscribed + bell icon বাজবে) + channel card (logo + MTX Motion Bangla) দেখাতে হবে। শুধু text chip নয়।
 - **Premium powerful engaging editing:** প্রথম 2 সেকেন্ডে stakes hook (বড় number/object + প্রশ্ন), প্রতি 2–3 সেকেন্ডে pattern interrupt/visual change, punch zoom, visual thread scene থেকে scene-এ, বড় number ঠিক বলা মুহূর্তে land, SFX voice-এর সাথে sync (pop/whoosh/stamp), dead/static scene একদম নয়, smooth premium motion, Shorts design long-video level-এ। Speed তবু 1x, full sync, caption background NONE, locked MTX বাংলা ভয়েস।
 
-## v2.1.5 — Realistic objects + sequential animation + high-level VFX/SFX (user 2026-12-29)
+## v3.0.0 — Realistic objects + sequential animation + high-level VFX/SFX (user 2026-12-29)
 - **GENERAL REALISTIC-OBJECT RULE (user 2026-12-29, সব video-তে সবসময়):** যে জিনিসের কথা বলা হবে, তার বাস্তব version থাকলে সেই জায়গায় **আসল/realistic জিনিসটাই** ব্যবহার করতে হবে — আসল NID card-এর look, আসল মোবাইল, আসল SIM, আসল logo/UI/card/object, সবকিছু realistic। Cartoon/flat substitute নয়। সাথে super highly engaging fan-level editing; video ভালো করতে যা যা লাগে যোগ করা যাবে (realistic dialer/SMS/UI, glow/VFX/SFX), তবে clutter নয় আর ব্যক্তিগত তথ্য সবসময় blurred/masked।
 - **Realistic object rule:** মোবাইল দেখালে আসল বাস্তব মোবাইলের মতো হতে হবে — detailed bezel/frame, punch-hole camera, status bar, screen glass reflection/light sweep, realistic soft shadow, হালকা 3D tilt/parallax float, সব inner text/logo bezel-এর ভিতরে। Flat cartoon phone নয়।
 - **Spoken noun = realistic visual:** যে জিনিসের নাম বলা হবে, ঠিক সেই মুহূর্তে সেই জিনিসের realistic visual আসবে — যেমন NID বললে অল্পক্ষণের জন্য NID/smart card (fake/sample card, photo placeholder, chip, নম্বর/ব্যক্তিগত তথ্য সবসময় blurred/masked), SIM বললে আসল SIM card (gold chip contacts, cut corner), ব্যাংক/app বললে আসল logo। নাম শেষ/পরের কথায় visual সুন্দরভাবে out।
@@ -334,3 +334,46 @@ Shorts-এর design long video-র level-এ।
 - **High-level VFX:** glow, particles/sparks, light sweep, depth/parallax background, punch zoom, flash ring, pattern interrupt প্রতি 2–3 সেকেন্ডে, hero reveal-এ energy burst — কিন্তু text পড়া যাবে, clutter নয়, speed 1x।
 - **Powerful synced SFX:** pop/whoosh/stamp/ding/click প্রতিটা reveal/digit/object/CTA মুহূর্তে voice-এর সাথে sync, music ducked, voice পরিষ্কার loud, clipping নয়।
 - **Fan-level engaging standard:** editing এমন হতে হবে যেন মানুষ fan হয়ে যায় — প্রথম 2 সেকেন্ডে stakes hook, এক scene এক idea, visual thread, বড় number land, dead scene নয়, frame-by-frame QC করে premium না হলে remake। আগের সব নিয়ম অপরিবর্তিত: locked MTX বাংলা ভয়েস, full sync, speed 1x, caption background NONE, YouTube Like/Subscribe button CTA, sky-blue+white।
+
+## v3.0.0 MASTER UPDATE — MTX Motion Graphics Studio (user 2026-12-29, FINAL)
+
+**নাম:** skill-এর নাম এখন exactly **MTX Motion Graphics Studio** (আগের MTX Video Studio নয়)। ZIP: `MTX Motion Graphics Studio.zip`। GitHub repo link আগেরটাই (motixora/MTX-Studio-2.0) যাতে link না ভাঙে।
+**MASTER RULE:** এখন থেকে প্রকাশিত প্রতিটা video-ই 100% এই master-update standard-এ হতে হবে — কোনো video-ই এর কমে release/upload নয়। Future uploads only with master update.
+
+### সব নিয়ম একসাথে (consolidated)
+1. **Locked voice:** শুধু **MTX বাংলা ভয়েস** (Fish Audio TAMIM VOICE ORGINAL, model s3-pro-free, premium treatment: natural pause, gentle EQ/compression, প্রায় -16 LUFS, music ducked)। অন্য কোনো voice নয়; Fish fail হলে থামো, জানাও — voice বদলাবে না। AI voice-কে human বলা যাবে না।
+2. **Full sync:** voice-এর সাথে video, scene, headline/text, caption, logo, number, SFX — সব ঠিক বলার মুহূর্তে, আগে/পরে নয়। একটা spoken piece = একটা text/visual piece। Real word timing (forced alignment), অনুমান নয়।
+3. **Speed 1x:** video speed আর voice speed দুটোই 1x, speed-up নয়; শান্ত pacing, text পড়ার মতো hold, smooth motion।
+4. **Caption background NONE:** karaoke word-by-word, frame-এর ভিতরে, readable।
+5. **Realistic objects:** যে জিনিসের বাস্তব version আছে, সেই জায়গায় আসল/realistic জিনিসটাই (আসল mobile, NID card, SIM, logo, UI) — cartoon/flat substitute নয়। Personal data (NID/phone/OTP/password/bank) সবসময় blurred/masked। Clean asset: text-এর উপর stray line/gloss streak/overlap কখনো নয়, text পুরো readable।
+6. **Sequential animation:** SIM/object একটা একটা করে আসবে-যাবে, count/word-এর সাথে sync।
+7. **Premium powerful engaging editing:** প্রথম 2s stakes hook, প্রতি 2–3s pattern interrupt/visual change, punch zoom, visual thread (plan/thread/numbers), বড় number ঠিক বলা সংখ্যায় land, high-level VFX (glow/particles/light sweep/parallax/flash ring), powerful synced SFX, dead scene নয়, long-video-level design Shorts-এও। Sky-blue+white stage, colour variety।
+8. **YouTube CTA visuals:** "লাইক" বললেই YouTube-এর আসল Like button look (press/pop, blue liked), "সাবস্ক্রাইব" বললেই আসল Subscribe button (red → Subscribed + bell) + channel card। শুধু like/subscribe CTA, skill-file comment CTA নয়, description-এ download/GitHub link নয়।
+9. **HyperFrames method:** HTML/CSS/JS scene → seekable deterministic render; loop: plan → scene → check → preview frame দেখা → ঠিক করা → render। **Six-question formula:** কার জন্য / hook কী / format কত / style কেমন / exact text-number-logo কী / শেষে কী — উত্তর পরিষ্কার না হলে production শুরু নয়। Plan (storyboard আগে), Thread (এক visual thread scene জুড়ে), Numbers (এক scene এক প্রধান number)।
+10. **1-second-click THUMBNAIL:** একটা huge realistic object/number + সর্বোচ্চ ৩টা huge Bangla words, curiosity gap যা title-কে complete করে (title repeat নয়), high contrast, tiny size-এও readable — ছোট size-এ test করে দেখতে হবে। First frame = thumbnail-level।
+11. **Attention HOOK:** প্রথম frame thumbnail-level, প্রথম 2s-এ stakes + question + big number, open loop যার payoff পরে আসবে; দর্শক মনোযোগ দিয়ে দেখতে বাধ্য হবে।
+12. **Double human-eye QC:** user-কে দেওয়ার আগে video দুইবার ভালো করে মানুষের চোখে check (contact sheet + full-res stills: SIM/NID/phone/CTA/thumbnail ছোট size-এও)। Flaw/খারাপ জায়গা পেলে সেই version delete করে remake/fix, তারপর আবার check। Zero flaw ছাড়া delivery নয়।
+13. **Topic rules:** uncommon কিন্তু সত্যিই দরকারি topic যা মানুষ YouTube-এ খোঁজে কিন্তু ভালো Bangla video কম; YouTube/channel আগে check, repeat topic/pattern নয়, fact/trivia/comedy/myth নয়; personal-risk/self-check + নির্দিষ্ট number/time angle সেরা।
+14. **Format/schedule:** Shorts 1080×1920 60fps ~35–50s, long 1920×1080 60fps ~3–6min chapters সহ। Daily: analysis 07:30, Shorts publish প্রায় 12:30/17:30/19:30/21:00, long প্রায় 15:30 (Asia/Dhaka), সব public auto-upload thumbnail/title/description/hashtags/tags সহ, AI disclosure Yes, not made for kids, Done report link সহ; fail হলে সৎ blocker, Done বলা যাবে না। Thumbnail upload gate আটকালে Studio edit page থেকে add করতে হবে।
+15. **Premium channel/homepage:** homepage-এ শুধু For you → Videos → Shorts; playlist শুধু Playlists tab-এ; logo/banner/name/handle বদলানো যাবে না (rename শুধু নির্ধারিত তারিখে); description premium Bangla hook + subscribe reason, download link নয়; contact email user পরে আলাদা খুললে বসবে।
+16. **Files:** প্রতিটা video-র file আলাদা করে Drive-এর নিজের subfolder-এ (long/short আলাদা, thumbnail/title/description/SEO/script নিজ নিজ জায়গায়), Setup folder-এ শুধু একটাই নতুন ZIP।
+17. **Quality/FPS (user 2026-12-29):** Shorts 1080×1920 **60fps**, long 1920×1080 **60fps**; high-quality encode — H.264 High profile, CRF 16–18 / high bitrate, AAC 192k+, কোনো quality drop নয়। Delivery-র আগে ffprobe দিয়ে resolution/fps/bitrate verify করতে হবে।
+
+## SELF-CONTAINED END-TO-END WORKFLOW (যেকোনো AI-এর জন্য, v3.0.0)
+এই file + SKILL.md পড়লেই পুরো কাজ করা যাবে, বাইরের কিছু জানার দরকার নেই।
+ধাপে ধাপে, কোনো ধাপ বাদ নয়:
+0. **Setup:** ZIP/repo থেকে SKILL.md + instruction.txt পুরো পড়ো। দরকার: FFmpeg, Python/PIL বা HyperFrames (Node 22+), Bangla font (Noto Sans Bengali), Fish Audio access (locked voice-এর জন্য; নিজের account/key ব্যবহার করো, অন্যের key নয়)। App install script থাকলে আগে পড়ে যাচাই করে চালাও।
+1. **Topic:** uncommon+দরকারি topic বাছো; YouTube-এ search করে দেখো ভালো Bangla video কম কিনা; channel-এর আগের topic list-এর সাথে মিলিয়ে repeat বাদ দাও। Personal-risk/self-check + number/time angle নাও।
+2. **Six-question plan:** কার জন্য/hook/format/style/exact text-number-logo/শেষে কী — লিখে ফেলো।
+3. **Script:** hook প্রথম লাইনে (stakes+question+big number, open loop), এক scene এক idea, visual beat ধরে লেখো, on-screen text = script-এর আসল শব্দ, শেষে payoff + like/subscribe CTA। Shorts ~90-120 শব্দ (35-50s), long ~700-1000 শব্দ (3-6min, chapter সহ)।
+4. **Thumbnail আগে:** huge realistic object/number + max ৩ huge Bangla words, curiosity gap, high contrast; 270px ছোট size-এ test — পড়া না গেলে remake। First frame এই thumbnail-level হবে।
+5. **Voice:** শুধু MTX বাংলা ভয়েস (Fish TAMIM id f7f7027f9a1a472086c1d9dfe22e5aa7, s3-pro-free), natural pause/punctuation, premium treatment (highpass ~70Hz, হালকা EQ/compression, loudnorm প্রায় -16 LUFS, TP -1.5, clipping নয়), music ducked নিচে। শুনে প্রতিটা শব্দ check; fail হলে থামো, অন্য voice নয়।
+6. **Sync map:** forced alignment/Whisper word timestamps দিয়ে প্রতিটা শব্দের আসল সময় বের করো; sync table বানাও (time | spoken word | visual | SFX)। অনুমান চলবে না।
+7. **Storyboard:** প্রতিটা shot-এর still আগে বানিয়ে human-eye check (fit/overlap/logo/safe zone/clean asset, text-এর উপর দাগ নয়); flaw থাকলে render-এর আগে ঠিক করো।
+8. **Assets:** realistic object/logo/UI (আসল জিনিসের look), personal data blurred/masked, clean asset যাচাই। Logo না পেলে নাম lightly blur।
+9. **Edit/render:** sky-blue+white stage, visual thread, sequential one-by-one animation, pattern interrupt 2-3s, punch zoom, VFX/SFX sync, caption NONE karaoke, speed 1x, YouTube Like/Subscribe button CTA ঠিক বলার মুহূর্তে। Encode: Shorts 1080×1920 60fps / long 1920×1080 60fps, H.264 High CRF 16-18, AAC 192k+।
+10. **Double QC:** contact sheet + full-res stills (hook/SIM/NID/phone/number/CTA/thumbnail ছোট size) দুইবার human-eye check; sync table মিলিয়ে দেখো; loudness/ffprobe (resolution/fps/bitrate) verify; audio re-transcribe করে script মেলাও। Flaw পেলে version delete করে remake, আবার QC। Zero flaw ছাড়া deliver নয়।
+11. **Packaging:** title (curiosity+number, thumbnail-এর সাথে complete), description (hook, chapters long হলে, like/subscribe, hashtags, download link নয়), tags, thumbnail file।
+12. **Upload/schedule:** public, AI disclosure Yes, not made for kids, custom thumbnail (gate আটকালে Studio edit page থেকে), live verify, Done report (সময় Asia/Dhaka, title, link, thumbnail)। Schedule: analysis 07:30, Shorts ~12:30/17:30/19:30/21:00, long ~15:30। Fail হলে সৎ blocker।
+13. **Save:** Drive-এর নিজের subfolder-এ প্রতিটা file আলাদা (long/short আলাদা), topic log update যাতে repeat না হয়।
+**কখনো নয়:** অন্য voice, speed-up, caption box, copy করা style/text, ভুয়া তথ্য, personal data unblurred, QC ছাড়া upload, master standard-এর কমে release।
