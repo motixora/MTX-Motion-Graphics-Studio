@@ -1,4 +1,4 @@
-# MTX Video Studio 2.0 — Google Antigravity Entry (v2.1.4)
+# MTX Video Studio 2.0 — Google Antigravity Entry (v2.1.5)
 
 তুমি এই workspace-এ **MTX Video Studio 2.0** দিয়ে premium Bangla motion-graphics
 video বানাবে। কাজ শুরুর আগে পুরো নিয়ম পড়ো:
@@ -78,11 +78,11 @@ Antigravity-তে এই নিয়মটাই চলবে: **voice generat
   সাজিয়ে পুরো video ready রাখো; শেষে এক লাইনে বলো voiceover বসানো বাকি।
 - Background music হালকা (~27) ducked রাখা যাবে; voice থাকলে তার নিচে।
 
-- **v2.1.4 final:** main voice LOCKED শুধু MTX বাংলা ভয়েস premium;
+- **v2.1.5 final:** main voice LOCKED শুধু MTX বাংলা ভয়েস premium;
   voice+video+text+caption+logo+number full sync; premium quality QC।
 - **Speed 1x (user 2026-12-29):** video speed আর voice speed দুটোই 1x, speed বাড়ানো যাবে না; শান্ত pacing, text পড়ার মতো hold, smooth motion।
 
-## v2.1.4 (2026-12-29)
+## v2.1.5 (2026-12-29)
 HyperFrames (Apache-2.0) optional HTML→MP4 render route: plan → scene →
 lint → preview frame check → render; deterministic frame = sync মেলানো সহজ।
 Six-question formula production-এর আগে: কার জন্য / hook / format / style /
@@ -94,6 +94,14 @@ thread (এক visual thread scene জুড়ে), numbers (বড় number �
 caption NONE, like/subscribe CTA, description-এ download link নয়।
 - **নাম (user 2026-12-29):** skill-এর নাম **MTX Video Studio 2.0**; GitHub repo link আগেরটাই (motixora/MTX-Studio-2.0) যাতে link না ভাঙে।
 
-## v2.1.4 — YouTube CTA visuals + premium powerful engaging editing (user 2026-12-29)
+## v2.1.5 — YouTube CTA visuals + premium powerful engaging editing (user 2026-12-29)
 - **CTA visual rule:** "লাইক" বলার ঠিক মুহূর্তে YouTube-এর আসল Like button-এর look (thumbs-up icon + Like, press/pop animation, নীল/ভরা অবস্থা) দেখাতে হবে; "সাবস্ক্রাইব" বলার ঠিক মুহূর্তে YouTube-এর আসল Subscribe button (লাল Subscribe → click → Subscribed + bell icon বাজবে) + channel card (logo + MTX Motion Bangla) দেখাতে হবে। শুধু text chip নয়।
 - **Premium powerful engaging editing:** প্রথম 2 সেকেন্ডে stakes hook (বড় number/object + প্রশ্ন), প্রতি 2–3 সেকেন্ডে pattern interrupt/visual change, punch zoom, visual thread scene থেকে scene-এ, বড় number ঠিক বলা মুহূর্তে land, SFX voice-এর সাথে sync (pop/whoosh/stamp), dead/static scene একদম নয়, smooth premium motion, Shorts design long-video level-এ। Speed তবু 1x, full sync, caption background NONE, locked MTX বাংলা ভয়েস।
+
+## v2.1.5 — Realistic objects + sequential animation + high-level VFX/SFX (user 2026-12-29)
+- **Realistic object rule:** মোবাইল দেখালে আসল বাস্তব মোবাইলের মতো হতে হবে — detailed bezel/frame, punch-hole camera, status bar, screen glass reflection/light sweep, realistic soft shadow, হালকা 3D tilt/parallax float, সব inner text/logo bezel-এর ভিতরে। Flat cartoon phone নয়।
+- **Spoken noun = realistic visual:** যে জিনিসের নাম বলা হবে, ঠিক সেই মুহূর্তে সেই জিনিসের realistic visual আসবে — যেমন NID বললে অল্পক্ষণের জন্য NID/smart card (fake/sample card, photo placeholder, chip, নম্বর/ব্যক্তিগত তথ্য সবসময় blurred/masked), SIM বললে আসল SIM card (gold chip contacts, cut corner), ব্যাংক/app বললে আসল logo। নাম শেষ/পরের কথায় visual সুন্দরভাবে out।
+- **Sequential object animation:** একাধিক জিনিস/সংখ্যা হলে একটা একটা করে আসবে, একটা একটা করে যাবে — count/শব্দের সাথে sync করে (যেমন ৫টা SIM একটা একটা pop-in + count ১-৫, অতিরিক্ত SIM এসে red X নিয়ে out, বন্ধ বললে SIM উড়ে out)। সব একসাথে dump নয়।
+- **High-level VFX:** glow, particles/sparks, light sweep, depth/parallax background, punch zoom, flash ring, pattern interrupt প্রতি 2–3 সেকেন্ডে, hero reveal-এ energy burst — কিন্তু text পড়া যাবে, clutter নয়, speed 1x।
+- **Powerful synced SFX:** pop/whoosh/stamp/ding/click প্রতিটা reveal/digit/object/CTA মুহূর্তে voice-এর সাথে sync, music ducked, voice পরিষ্কার loud, clipping নয়।
+- **Fan-level engaging standard:** editing এমন হতে হবে যেন মানুষ fan হয়ে যায় — প্রথম 2 সেকেন্ডে stakes hook, এক scene এক idea, visual thread, বড় number land, dead scene নয়, frame-by-frame QC করে premium না হলে remake। আগের সব নিয়ম অপরিবর্তিত: locked MTX বাংলা ভয়েস, full sync, speed 1x, caption background NONE, YouTube Like/Subscribe button CTA, sky-blue+white।
