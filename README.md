@@ -43,7 +43,9 @@ Watch the videos made with this studio, and follow the channel for new Bangla mo
 
 ## 🚀 How To Use
 
-1. Give this repository link to Muse AI (or any capable AI) in a new chat:
+> **শুধু একটা ZIP file-ই যথেষ্ট:** **[`MTX Studio 2.0.zip`](MTX%20Studio%202.0.zip)** — সম্পূর্ণ setup ওই এক ZIP-এর ভেতরে। ZIP file-টা যেকোনো AI-কে দিলেই হবে, আর কিছু লাগবে না।
+
+1. Give this repository link (or just the ZIP file) to Muse AI (or any capable AI) in a new chat:
    `https://github.com/motixora/MTX-Studio-2.0`
 2. Say **"use this setup and make a video"** — no need to explain anything else.
 3. The AI reads **[`SKILL.md`](SKILL.md)**, installs all 10 apps itself, researches a needed topic, writes the script, voices it, animates it, makes the thumbnail, and packages title + description + hashtags + SEO.
@@ -59,6 +61,7 @@ python3 scripts/install_apps.py
 
 ## 📁 Files In This Repository
 
+- **[`MTX Studio 2.0.zip`](MTX%20Studio%202.0.zip)** — সম্পূর্ণ setup একটা মাত্র ZIP-এ; শুধু এই file-টা AI-কে দিলেই হবে
 - **[`SKILL.md`](SKILL.md)** — the full studio system (the brain): apps, style, voice, topic, SEO, QC — এক ফাইলেই পুরো setup
 - **[`instruction.txt`](instruction.txt)** — companion instruction file (so a new chat works automatically)
 - **[`HOW-TO-USE.md`](HOW-TO-USE.md)** — কীভাবে ব্যবহার করবেন, সহজ guide
