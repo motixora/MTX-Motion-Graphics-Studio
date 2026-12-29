@@ -22,9 +22,17 @@ ZIP file চাইলে সেটাও আছে: **[`MTX Motion Graphics Stud
 <a href="https://www.youtube.com/@MTXMotionBangla"><img src="https://img.shields.io/badge/YouTube-MTX%20Motion%20Bangla-red?style=for-the-badge&logo=youtube" alt="YouTube"></a>
 <img src="https://img.shields.io/badge/Language-Bangla%20%2B%20English-skyblue?style=for-the-badge" alt="Language">
 <img src="https://img.shields.io/badge/Format-1080%C3%971920%20Shorts-blue?style=for-the-badge" alt="Format">
+<img src="https://img.shields.io/badge/Version-3.0.1-brightgreen?style=for-the-badge" alt="Version">
+<img src="https://img.shields.io/badge/FPS-60-orange?style=for-the-badge" alt="60 FPS">
 </p>
 
 ---
+
+## 🖼️ Demo Thumbnail
+
+<p align="center"><img src="assets/demo-thumbnail.jpg" alt="MTX demo thumbnail — clean SIM, 1-second click" width="360"></p>
+
+<p align="center"><b>1-second-click thumbnail:</b> one huge clean realistic object + max 3 huge Bangla words + curiosity gap.</p>
 
 ## 📺 YouTube Channel
 
@@ -157,3 +165,9 @@ caption NONE, like/subscribe CTA, description-এ download link নয়।
 15. **Premium channel/homepage:** homepage-এ শুধু For you → Videos → Shorts; playlist শুধু Playlists tab-এ; logo/banner/name/handle বদলানো যাবে না (rename শুধু নির্ধারিত তারিখে); description premium Bangla hook + subscribe reason, download link নয়; contact email user পরে আলাদা খুললে বসবে।
 16. **Files:** প্রতিটা video-র file আলাদা করে Drive-এর নিজের subfolder-এ (long/short আলাদা, thumbnail/title/description/SEO/script নিজ নিজ জায়গায়), Setup folder-এ শুধু একটাই নতুন ZIP।
 17. **Quality/FPS (user 2026-12-29):** Shorts 1080×1920 **60fps**, long 1920×1080 **60fps**; high-quality encode — H.264 High profile, CRF 16–18 / high bitrate, AAC 192k+, কোনো quality drop নয়। Delivery-র আগে ffprobe দিয়ে resolution/fps/bitrate verify করতে হবে।
+
+## v3.0.1 — Clean asset + no shadow + smooth anti-stutter (user 2026-12-29, FINAL)
+- **Clean asset zero stray lines:** SIM/card/object-এ কোনো curved line, gloss streak, arc, scratch বা দাগ নয় — বিশেষ করে text-এর উপর। Asset বানানোর সময় decorative arc/gloss overlay বাদ; text পুরো readable কিনা full-res zoom-এ check।
+- **No shadow taste:** caption-এর পেছনে shadow/background/stroke-halo নয় (caption background NONE, stroke 0); ID/NID card-এর পেছনে drop shadow নয়; card/hero-র পেছনেও ভারী shadow নয় — clean flat premium look।
+- **Smooth anti-stutter motion:** 60fps মানে প্রতি frame-ই নতুন unique frame render করতে হবে — একই frame দুইবার লিখে 30fps unique করা যাবে না (এটাই লাফানো/stutter-এর মূল কারণ)। Smooth easing, ছোট amplitude bob/tilt, high-frequency shake/wobble (sin t*14/40) নয়, abrupt position jump নয় (intentional pattern interrupt ছাড়া)। QC-তে frame-by-frame motion check: duplicate frame, dropped frame, easing jump আছে কিনা।
+- **95-100% every area:** voice sync 1x, realistic mobile/NID/SIM, animation, VFX, thumbnail 1-sec click, hook, skill file — প্রতিটা area আলাদা করে check; double human-eye QC-তে flawless verified না হলে 100% claim নয়, delivery নয়। তাড়াহুড়া নয়, দরকার হলে সময় নিয়ে ঠিক করে আবার render।
