@@ -1,6 +1,6 @@
-# MTX Studio 2.0 — Google Antigravity Entry (v2.1.3)
+# MTX Video Studio 2.0 — Google Antigravity Entry (v2.1.3)
 
-তুমি এই workspace-এ **MTX Studio 2.0** দিয়ে premium Bangla motion-graphics
+তুমি এই workspace-এ **MTX Video Studio 2.0** দিয়ে premium Bangla motion-graphics
 video বানাবে। কাজ শুরুর আগে পুরো নিয়ম পড়ো:
 
 1. **`SKILL.md`** (root) — মূল নিয়ম, সব ধাপ
@@ -68,7 +68,7 @@ Daily/auto mode-এ **কোনো pre-question নয়** — topic, duration,
 ## 🎙️ Voiceover — এই package-এর বাইরে
 
 Voiceover তৈরি এই setup-এর অংশ নয় — কোনো voice app, API বা key লাগবে না।
-Voice বাইরে **"MTX Studio Voice"** দিয়ে আলাদাভাবে তৈরি হবে (user final
+Voice বাইরে **"MTX Video Studio Voice"** দিয়ে আলাদাভাবে তৈরি হবে (user final
 2026-12-29)। Root `SKILL.md`-তে voice নিয়ে যা-ই থাকুক,
 Antigravity-তে এই নিয়মটাই চলবে: **voice generate নয়।**
 
@@ -92,3 +92,4 @@ thread (এক visual thread scene জুড়ে), numbers (বড় number �
 বানানো, preview/QC ছাড়া render, copy/speed-up/caption box/ভুল voice।
 আগের সব MTX নিয়ম অপরিবর্তিত: locked MTX বাংলা ভয়েস, full sync, 1x,
 caption NONE, like/subscribe CTA, description-এ download link নয়।
+- **নাম (user 2026-12-29):** skill-এর নাম **MTX Video Studio 2.0**; GitHub repo link আগেরটাই (motixora/MTX-Studio-2.0) যাতে link না ভাঙে।

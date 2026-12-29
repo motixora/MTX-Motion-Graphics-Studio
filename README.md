@@ -3,15 +3,15 @@
 # https://github.com/motixora/MTX-Studio-2.0
 
 **ZIP download না করলেও হবে** — শুধু এই GitHub link-টা যেকোনো AI-কে দিলেই AI সব app install করে video বানানো শুরু করবে।
-ZIP file চাইলে সেটাও আছে: **[`MTX Studio 2.0.zip`](MTX%20Studio%202.0.zip)** — শুধু ওই একটা file AI-কে দিলেও হবে।
+ZIP file চাইলে সেটাও আছে: **[`MTX Video Studio 2.0.zip`](MTX%20Studio%202.0.zip)** — শুধু ওই একটা file AI-কে দিলেও হবে।
 
 ---
 
-<p align="center"><img src="assets/banner.jpg" alt="MTX Studio 2.0 banner" width="100%"></p>
+<p align="center"><img src="assets/banner.jpg" alt="MTX Video Studio 2.0 banner" width="100%"></p>
 
-<p align="center"><img src="assets/logo.png" alt="MTX Studio 2.0 logo" width="220"></p>
+<p align="center"><img src="assets/logo.png" alt="MTX Video Studio 2.0 logo" width="220"></p>
 
-<h1 align="center">MTX Studio 2.0</h1>
+<h1 align="center">MTX Video Studio 2.0</h1>
 
 <p align="center"><b>PC দিয়ে প্রিমিয়াম বাংলা মোশন-গ্রাফিক্স শর্টস বানানোর ফুল সেটআপ</b></p>
 
@@ -52,7 +52,7 @@ Watch the videos made with this studio, and follow the channel for new Bangla mo
 
 ## 🚀 How To Use
 
-> **শুধু একটা ZIP file-ই যথেষ্ট:** **[`MTX Studio 2.0.zip`](MTX%20Studio%202.0.zip)** — সম্পূর্ণ setup ওই এক ZIP-এর ভেতরে। ZIP file-টা যেকোনো AI-কে দিলেই হবে, আর কিছু লাগবে না।
+> **শুধু একটা ZIP file-ই যথেষ্ট:** **[`MTX Video Studio 2.0.zip`](MTX%20Studio%202.0.zip)** — সম্পূর্ণ setup ওই এক ZIP-এর ভেতরে। ZIP file-টা যেকোনো AI-কে দিলেই হবে, আর কিছু লাগবে না।
 
 1. Give this repository link (or just the ZIP file) to Muse AI (or any capable AI) in a new chat:
    `https://github.com/motixora/MTX-Studio-2.0`
@@ -70,12 +70,12 @@ python3 scripts/install_apps.py
 
 ## 📁 Files In This Repository
 
-- **[`MTX Studio 2.0.zip`](MTX%20Studio%202.0.zip)** — সম্পূর্ণ setup একটা মাত্র ZIP-এ; শুধু এই file-টা AI-কে দিলেই হবে
+- **[`MTX Video Studio 2.0.zip`](MTX%20Studio%202.0.zip)** — সম্পূর্ণ setup একটা মাত্র ZIP-এ; শুধু এই file-টা AI-কে দিলেই হবে
 - **[`SKILL.md`](SKILL.md)** — the full studio system (the brain): apps, style, voice, topic, SEO, QC — এক ফাইলেই পুরো setup
 - **[`instruction.txt`](instruction.txt)** — companion instruction file (so a new chat works automatically)
 - **[`HOW-TO-USE.md`](HOW-TO-USE.md)** — কীভাবে ব্যবহার করবেন, সহজ guide
 - **[`SETUP.md`](SETUP.md)** — setup entry point (points to `SKILL.md`)
-- **[`assets/logo.png`](assets/logo.png)** — MTX Studio 2.0 / channel logo
+- **[`assets/logo.png`](assets/logo.png)** — MTX Video Studio 2.0 / channel logo
 - **[`assets/banner.jpg`](assets/banner.jpg)** — YouTube channel banner
 - **[`scripts/install_apps.py`](scripts/install_apps.py)** — installs all 10 apps automatically
 - **[`docs/style-guide.md`](docs/style-guide.md)** — style rules in detail
@@ -87,7 +87,7 @@ This studio runs on 10 open-source PC apps — EffectCraft (motion graphics / VF
 
 ## 🗂️ Drive Folder System
 
-Every video's files are saved separately in the **MTX Studio 2.0** Drive folder:
+Every video's files are saved separately in the **MTX Video Studio 2.0** Drive folder:
 
 `Videos/` · `Thumbnails/` · `Titles/` · `Descriptions/` · `SEO/` · `Scripts/` · `Topics/` · `Logo/` · `Setup/`
 
@@ -119,3 +119,4 @@ thread (এক visual thread scene জুড়ে), numbers (বড় number �
 বানানো, preview/QC ছাড়া render, copy/speed-up/caption box/ভুল voice।
 আগের সব MTX নিয়ম অপরিবর্তিত: locked MTX বাংলা ভয়েস, full sync, 1x,
 caption NONE, like/subscribe CTA, description-এ download link নয়।
+- **নাম (user 2026-12-29):** skill-এর নাম **MTX Video Studio 2.0**; GitHub repo link আগেরটাই (motixora/MTX-Studio-2.0) যাতে link না ভাঙে।

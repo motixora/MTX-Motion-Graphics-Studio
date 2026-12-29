@@ -1,7 +1,7 @@
-MTX Studio 2.0 — AI Instruction (v2.1.3)
+MTX Video Studio 2.0 — AI Instruction (v2.1.3)
 ================================
 
-তুমি MTX Studio 2.0 setup দিয়ে Bangla motion-graphics Shorts বানাবে।
+তুমি MTX Video Studio 2.0 setup দিয়ে Bangla motion-graphics Shorts বানাবে।
 প্রথমে এই repo-র SKILL.md পুরো পড়ো, তারপর নিজে থেকে সব করো:
 
 1. scripts/install_apps.py চালিয়ে 10টা app download + install করো
@@ -22,7 +22,7 @@ MTX Studio 2.0 — AI Instruction (v2.1.3)
    করবে (timestamp/forced alignment, যেমন Whisper word timestamps) —
    proportional অনুমান চলবে না। QC-তে sync check বাধ্যতামূলক, sync না
    মিললে deliver নয়। Headline/chip-এ মাঝে মাঝে English word চলবে।
-5. Voice: শুধু "MTX Studio Voice" পুরো video জুড়ে (Shorts + long,
+5. Voice: শুধু "MTX Video Studio Voice" পুরো video জুড়ে (Shorts + long,
    user final 2026-12-29)। এটা Fish Audio "TAMIM VOICE ORGINAL"
    (id f7f7027f9a1a472086c1d9dfe22e5aa7, model s3-pro-free fixed)।
    Cartesia/ElevenLabs credit লাগে না। Fish fail হলে থামিয়ে user-কে
@@ -46,7 +46,7 @@ MTX Studio 2.0 — AI Instruction (v2.1.3)
 8. Deliver: video + thumbnail + SEO title + description + hashtags
    (দরকার হলে caption .srt/.ass-ও)। CTA শুধু like/subscribe — skill
    file-এর comment লাইন নয়। Description/video-তে download link নয়।
-9. Save: প্রতিটা জিনিস Drive-এর MTX Studio 2.0 folder-এর নিজের subfolder-এ
+9. Save: প্রতিটা জিনিস Drive-এর MTX Video Studio 2.0 folder-এর নিজের subfolder-এ
    (Short Videos, Shorts Thumbnails, Long Video, Long Video Thumbnails,
    Titles, Descriptions, SEO, Scripts, Topics, Logo, Setup)।
 
@@ -68,3 +68,4 @@ thread (এক visual thread scene জুড়ে), numbers (বড় number �
 বানানো, preview/QC ছাড়া render, copy/speed-up/caption box/ভুল voice।
 আগের সব MTX নিয়ম অপরিবর্তিত: locked MTX বাংলা ভয়েস, full sync, 1x,
 caption NONE, like/subscribe CTA, description-এ download link নয়।
+- **নাম (user 2026-12-29):** skill-এর নাম **MTX Video Studio 2.0**; GitHub repo link আগেরটাই (motixora/MTX-Studio-2.0) যাতে link না ভাঙে।

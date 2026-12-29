@@ -1,4 +1,4 @@
-# MTX Studio 2.0 — Google Antigravity Setup (একদম সহজ)
+# MTX Video Studio 2.0 — Google Antigravity Setup (একদম সহজ)
 
 **এক folder, এক prompt — আর কিছু লাগবে না।**
 Voiceover এই setup-এর অংশ নয়; voice বাইরে আলাদাভাবে তৈরি হবে।
@@ -8,7 +8,7 @@ Voiceover এই setup-এর অংশ নয়; voice বাইরে আল�
 
 GitHub থেকে download করো: **https://github.com/motixora/MTX-Studio-2.0**
 
-- **Code → Download ZIP** চাপো (বা repo-র "MTX Studio 2.0.zip" file-টা নাও)।
+- **Code → Download ZIP** চাপো (বা repo-র "MTX Video Studio 2.0.zip" file-টা নাও)।
 - ZIP extract করো — একটা folder পাবে। ব্যস, এটাই সব।
 
 ## ধাপ ২ — Antigravity-তে folder খোলো
@@ -76,3 +76,4 @@ thread (এক visual thread scene জুড়ে), numbers (বড় number �
 বানানো, preview/QC ছাড়া render, copy/speed-up/caption box/ভুল voice।
 আগের সব MTX নিয়ম অপরিবর্তিত: locked MTX বাংলা ভয়েস, full sync, 1x,
 caption NONE, like/subscribe CTA, description-এ download link নয়।
+- **নাম (user 2026-12-29):** skill-এর নাম **MTX Video Studio 2.0**; GitHub repo link আগেরটাই (motixora/MTX-Studio-2.0) যাতে link না ভাঙে।

@@ -1,4 +1,4 @@
-# MTX Studio 2.0 — Setup
+# MTX Video Studio 2.0 — Setup
 
 পুরো setup এখন এক ফাইলে: **[SKILL.md](SKILL.md)** — ওইটাই এই studio-র brain।
 
@@ -22,3 +22,4 @@ thread (এক visual thread scene জুড়ে), numbers (বড় number �
 বানানো, preview/QC ছাড়া render, copy/speed-up/caption box/ভুল voice।
 আগের সব MTX নিয়ম অপরিবর্তিত: locked MTX বাংলা ভয়েস, full sync, 1x,
 caption NONE, like/subscribe CTA, description-এ download link নয়।
+- **নাম (user 2026-12-29):** skill-এর নাম **MTX Video Studio 2.0**; GitHub repo link আগেরটাই (motixora/MTX-Studio-2.0) যাতে link না ভাঙে।

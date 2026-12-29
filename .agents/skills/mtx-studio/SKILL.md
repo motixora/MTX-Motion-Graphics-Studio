@@ -1,6 +1,6 @@
 ---
 name: mtx-studio
-description: MTX Studio 2.0 — PC motion-graphics full setup. 10 open-source apps + own Bangla Shorts style system. Give this file (or the repo link) to any AI and it installs everything and starts making premium Bangla motion-graphics Shorts.
+description: MTX Video Studio 2.0 — PC motion-graphics full setup. 10 open-source apps + own Bangla Shorts style system. Give this file (or the repo link) to any AI and it installs everything and starts making premium Bangla motion-graphics Shorts.
 version: 2.1.3
 ---
 
@@ -14,12 +14,12 @@ version: 2.1.3
 > script → storyboard → render → QC loop → thumbnail/title/description/
 > hashtags। Daily/auto mode-এ pre-question নয়।
 >
-> **🎙️ Voiceover এই package বানায় না** — voice বাইরে **"MTX Studio Voice"** দিয়ে তৈরি হবে,
+> **🎙️ Voiceover এই package বানায় না** — voice বাইরে **"MTX Video Studio Voice"** দিয়ে তৈরি হবে,
 > কোনো voice API/key লাগবে না। Voiceover file দেওয়া থাকলে তার timing-এর
 > সাথে সব sync করো; না থাকলে script pace অনুযায়ী timing সাজিয়ে video
 > ready রাখো।
 
-# MTX Studio 2.0
+# MTX Video Studio 2.0
 
 **PC দিয়ে প্রিমিয়াম বাংলা মোশন-গ্রাফিক্স শর্টস বানানোর ফুল সেটআপ**
 
@@ -184,7 +184,7 @@ render না করে আগে ঠিক করো — render-এর পর �
 
 ## 7. ধাপ ৬ — Drive folder system
 
-প্রতিটা video-র ফাইল আলাদা করে **MTX Studio 2.0** Drive folder-এ save হবে:
+প্রতিটা video-র ফাইল আলাদা করে **MTX Video Studio 2.0** Drive folder-এ save হবে:
 
 | Folder | কী যাবে |
 |--------|---------|
@@ -248,7 +248,7 @@ render না করে আগে ঠিক করো — render-এর পর �
 
 ### 🔒 Final update v2.1.2 (user, 2026-12-29) — Voice + Sync + Premium quality
 
-- **Main voice LOCKED:** শুধু **MTX বাংলা ভয়েস** (MTX Studio Voice =
+- **Main voice LOCKED:** শুধু **MTX বাংলা ভয়েস** (MTX Video Studio Voice =
   Fish Audio "TAMIM VOICE ORGINAL", id
   `f7f7027f9a1a472086c1d9dfe22e5aa7`, model `s3-pro-free` fixed)।
   Premium sample: `voice-mtx-bangla-premium-sample-2.mp3`। Shorts + long
@@ -321,3 +321,4 @@ Shorts-এর design long video-র level-এ।
 2. Preview/QC ছাড়া render/upload — frame ধরে sync+design check বাধ্যতামূলক।
 3. অন্যের style/layout/asset copy, speed বাড়ানো, caption-এ background
    box, বা ভুল voice — MTX নিয়ম ভাঙা যাবে না।
+- **নাম (user 2026-12-29):** skill-এর নাম **MTX Video Studio 2.0**; GitHub repo link আগেরটাই (motixora/MTX-Studio-2.0) যাতে link না ভাঙে।

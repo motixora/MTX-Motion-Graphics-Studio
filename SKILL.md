@@ -1,10 +1,10 @@
 ---
-name: mtx-studio-2.0
-description: MTX Studio 2.0 — PC motion-graphics full setup. 10 open-source apps + own Bangla Shorts style system. Give this file (or the repo link) to any AI and it installs everything and starts making premium Bangla motion-graphics Shorts.
+name: mtx-video-studio-2.0
+description: MTX Video Studio 2.0 — PC motion-graphics full setup. 10 open-source apps + own Bangla Shorts style system. Give this file (or the repo link) to any AI and it installs everything and starts making premium Bangla motion-graphics Shorts.
 version: 2.1.3
 ---
 
-# MTX Studio 2.0
+# MTX Video Studio 2.0
 
 **PC দিয়ে প্রিমিয়াম বাংলা মোশন-গ্রাফিক্স শর্টস বানানোর ফুল সেটআপ**
 
@@ -122,7 +122,7 @@ text/logo/visual ঠিক সেই মুহূর্তেই screen-এ আ�
 
 ### 🔒 Final update v2.1.2 (user, 2026-12-29) — Voice + Sync + Premium quality
 
-- **Main voice LOCKED:** শুধু **MTX বাংলা ভয়েস** (MTX Studio Voice =
+- **Main voice LOCKED:** শুধু **MTX বাংলা ভয়েস** (MTX Video Studio Voice =
   Fish Audio "TAMIM VOICE ORGINAL", id
   `f7f7027f9a1a472086c1d9dfe22e5aa7`, model `s3-pro-free` fixed)।
   Premium sample: `voice-mtx-bangla-premium-sample-2.mp3`। Shorts + long
@@ -142,9 +142,9 @@ text/logo/visual ঠিক সেই মুহূর্তেই screen-এ আ�
 
 ## 5. ধাপ ৪ — Voice নিয়ম
 
-- **শুধু "MTX Studio Voice" পুরো video জুড়ে** (Shorts + long দুটোতেই,
+- **শুধু "MTX Video Studio Voice" পুরো video জুড়ে** (Shorts + long দুটোতেই,
   user final 2026-12-29), মাঝখানে voice/provider বদলানো যাবে না।
-  - MTX Studio Voice = Fish Audio "TAMIM VOICE ORGINAL"
+  - MTX Video Studio Voice = Fish Audio "TAMIM VOICE ORGINAL"
     (voice id `f7f7027f9a1a472086c1d9dfe22e5aa7`, model `s3-pro-free`
     fixed, paid model নয়; approved sample
     `~/workspace/your_files/voice-mtx-bangla-premium-sample-2.mp3`)।
@@ -172,7 +172,7 @@ text/logo/visual ঠিক সেই মুহূর্তেই screen-এ আ�
 - লম্বা pause/breath কেটে ছোট করো (ইচ্ছাকৃত dramatic pause রাখা যাবে),
   cut-এ ছোট fade দাও যাতে click শব্দ না হয়, loudness সমান করো
   (YouTube-এর জন্য প্রায় **-14 LUFS**)। Timing বদলালে word timing আবার বের করো।
-- Pace check: MTX Studio Voice-এর স্বাভাবিক pace ধরে রাখো; জোর করে
+- Pace check: MTX Video Studio Voice-এর স্বাভাবিক pace ধরে রাখো; জোর করে
   speed বাড়িয়ে voice খারাপ করা যাবে না।
 
 ## 6. ধাপ ৫ — Script, SEO, delivery
@@ -204,7 +204,7 @@ render না করে আগে ঠিক করো — render-এর পর �
 
 ## 7. ধাপ ৬ — Drive folder system
 
-প্রতিটা video-র ফাইল আলাদা করে **MTX Studio 2.0** Drive folder-এ save হবে:
+প্রতিটা video-র ফাইল আলাদা করে **MTX Video Studio 2.0** Drive folder-এ save হবে:
 
 | Folder | কী যাবে |
 |--------|---------|
@@ -248,7 +248,7 @@ render না করে আগে ঠিক করো — render-এর পর �
 ## Changelog
 
 - **Voice final (2026-12-29):** সব Shorts + long video-তে শুধু
-  **"MTX Studio Voice"** (Fish Audio TAMIM VOICE ORGINAL,
+  **"MTX Video Studio Voice"** (Fish Audio TAMIM VOICE ORGINAL,
   s3-pro-free)। Arindam/ElevenLabs/Romel/Narration/BanglaBox বাদ।
 - **v2.1.2 (2026-12-29):** MTX বাংলা ভয়েস premium locked main voice,
   voice+video+text+caption+logo+number full sync (একটা কথা = একটা
@@ -320,3 +320,4 @@ Shorts-এর design long video-র level-এ।
 2. Preview/QC ছাড়া render/upload — frame ধরে sync+design check বাধ্যতামূলক।
 3. অন্যের style/layout/asset copy, speed বাড়ানো, caption-এ background
    box, বা ভুল voice — MTX নিয়ম ভাঙা যাবে না।
+- **নাম (user 2026-12-29):** skill-এর নাম **MTX Video Studio 2.0**; GitHub repo link আগেরটাই (motixora/MTX-Studio-2.0) যাতে link না ভাঙে।

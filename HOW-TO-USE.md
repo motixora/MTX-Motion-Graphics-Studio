@@ -3,13 +3,13 @@
 # https://github.com/motixora/MTX-Studio-2.0
 
 **ZIP download না করলেও হবে** — শুধু এই GitHub link-টা যেকোনো AI-কে দিলেই AI সব app install করে video বানানো শুরু করবে।
-ZIP file চাইলে সেটাও আছে: **`MTX Studio 2.0.zip`** — শুধু ওই একটা file AI-কে দিলেও হবে।
+ZIP file চাইলে সেটাও আছে: **`MTX Video Studio 2.0.zip`** — শুধু ওই একটা file AI-কে দিলেও হবে।
 
 ---
 
-# MTX Studio 2.0 — কীভাবে ব্যবহার করবেন
+# MTX Video Studio 2.0 — কীভাবে ব্যবহার করবেন
 
-**এক লাইনে:** শুধু **`MTX Studio 2.0.zip`** file-টা যেকোনো AI-কে দিন — সম্পূর্ণ setup ওই এক ZIP-এর ভেতরে, বাকি সব AI নিজে করবে। GitHub link দিলেও হবে।
+**এক লাইনে:** শুধু **`MTX Video Studio 2.0.zip`** file-টা যেকোনো AI-কে দিন — সম্পূর্ণ setup ওই এক ZIP-এর ভেতরে, বাকি সব AI নিজে করবে। GitHub link দিলেও হবে।
 
 ## মাত্র ৩ ধাপ
 
@@ -20,7 +20,7 @@ ZIP file চাইলে সেটাও আছে: **`MTX Studio 2.0.zip`** —
 ### ২. AI-কে দিন
 যেকোনো AI chat-এ link-টা দিয়ে এই লেখাটা copy করে পাঠান:
 
-> এই MTX Studio 2.0 setup ব্যবহার করো: https://github.com/motixora/MTX-Studio-2.0
+> এই MTX Video Studio 2.0 setup ব্যবহার করো: https://github.com/motixora/MTX-Studio-2.0
 > প্রথমে SKILL.md পড়ো, তারপর সব app install করে আমার জন্য একটা Bangla motion-graphics Shorts video বানাও।
 
 ### ৩. Video পান
@@ -84,3 +84,4 @@ thread (এক visual thread scene জুড়ে), numbers (বড় number �
 বানানো, preview/QC ছাড়া render, copy/speed-up/caption box/ভুল voice।
 আগের সব MTX নিয়ম অপরিবর্তিত: locked MTX বাংলা ভয়েস, full sync, 1x,
 caption NONE, like/subscribe CTA, description-এ download link নয়।
+- **নাম (user 2026-12-29):** skill-এর নাম **MTX Video Studio 2.0**; GitHub repo link আগেরটাই (motixora/MTX-Studio-2.0) যাতে link না ভাঙে।
