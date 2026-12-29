@@ -1,0 +1,5 @@
+apps/
+downloads/
+artcraft-manifest.json
+__pycache__/
+*.pyc
