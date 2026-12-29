@@ -43,7 +43,7 @@ Watch the videos made with this studio, and follow the channel for new Bangla mo
 | 🎨 **Look** | Sky blue + white + red light gradient stage, varied accent colours by meaning, **no caption background** |
 | 🖥️ **PC Apps** | 10 open-source apps for motion graphics, editing, thumbnail, logo, animation, sound, UI mockups, patterns, posters and photo colour |
 | 🔊 **Sound** | Natural Bangla voice, checked word by word before use — never robotic, never claimed as human |
-| 💬 **Captions** | Big, bold, voice-synced Bangla captions with karaoke highlight, no background box, inside safe areas |
+| 💬 **Captions** | Big, bold Bangla captions, **fully synced** with the voice (text/logo/number appear exactly when spoken, real word timing), karaoke highlight, no background box |
 | 🏷️ **Real logos** | The real logo of any app or company appears at the exact moment it is named |
 | 🖼️ **Thumbnail** | Clickable thumbnail system — first frame designed as the thumbnail, title and thumbnail complete each other |
 | 🔍 **YouTube SEO** | Title, description, hashtags and tags with every video |

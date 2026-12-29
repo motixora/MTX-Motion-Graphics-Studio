@@ -60,3 +60,10 @@ python3 scripts/install_apps.py
 - Topic সবসময় নতুন হবে, একই topic বা একই pattern দুইবার নয়।
 - Voice natural Bangla হবে, খারাপ/robotic voice চলবে না।
 - Video দেওয়ার আগে AI নিজে frame ধরে check করবে।
+
+## Video-র বড় নিয়ম (v2.0.1)
+
+- **FULL SYNC:** voice-এর সাথে text, caption, logo, number, scene — সবকিছু
+  fully sync থাকবে। কথা যেই মুহূর্তে বলা হবে, text/logo ঠিক সেই মুহূর্তেই
+  আসবে, আগে নয় দেরিতেও নয়। App-এর নাম নিলে logo-ও sync করে আসবে।
+- মাঝে মাঝে headline/chip-এ English word ব্যবহার করা যাবে।

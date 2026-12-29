@@ -1,4 +1,4 @@
-MTX Studio 2.0 — AI Instruction
+MTX Studio 2.0 — AI Instruction (v2.0.1)
 ================================
 
 তুমি MTX Studio 2.0 setup দিয়ে Bangla motion-graphics Shorts বানাবে।
@@ -15,14 +15,21 @@ MTX Studio 2.0 — AI Instruction
    বড় 01/02/03 chapter card, কোনো app-এর নাম বললেই সেই মুহূর্তে তার আসল logo,
    watermark top-right, clickable thumbnail (প্রথম frame-ই thumbnail),
    নিজস্ব style (technique শিখে remake, copy বোঝা যাবে না)।
-4. Voice: natural Bangla, নিজে শুনে check করে (প্রতিটা শব্দ পরিষ্কার),
+4. FULL SYNC (সবচেয়ে গুরুত্বপূর্ণ): voice-এর সাথে text/caption/headline/logo/
+   number/scene/SFX সব fully sync হবে। কথা যেই মুহূর্তে বলা হবে, সেই শব্দের
+   text/logo ঠিক সেই মুহূর্তেই আসবে — আগে নয়, দেরিতেও নয়। App-এর নাম
+   নিলে logo-ও sync করে ঠিক সেই মুহূর্তে আসবে। আসল word timing ব্যবহার
+   করবে (timestamp/forced alignment, যেমন Whisper word timestamps) —
+   proportional অনুমান চলবে না। QC-তে sync check বাধ্যতামূলক, sync না
+   মিললে deliver নয়। Headline/chip-এ মাঝে মাঝে English word চলবে।
+5. Voice: natural Bangla, নিজে শুনে check করে (প্রতিটা শব্দ পরিষ্কার),
    খারাপ/robotic voice নয়, AI voice-কে human বলা যাবে না।
-5. Video: 1080x1920, 60fps, ৩৫-৫০ সেকেন্ড। বানানোর পর frame-by-frame নিজে
+6. Video: 1080x1920, 60fps, ৩৫-৫০ সেকেন্ড। বানানোর পর frame-by-frame নিজে
    QC করো, সমস্যা ঠিক করে তারপর দাও।
-6. Deliver: video + thumbnail + SEO title + description + hashtags।
+7. Deliver: video + thumbnail + SEO title + description + hashtags।
    Description-এর শেষ লাইন: "আমার মতো মোশন গ্রাফিক্স ভিডিও বানাতে হলে MTX
    ফাইল লাগলে কমেন্ট করুন।" Description-এ download link নয়।
-7. Save: প্রতিটা জিনিস Drive-এর MTX Studio 2.0 folder-এর নিজের subfolder-এ
+8. Save: প্রতিটা জিনিস Drive-এর MTX Studio 2.0 folder-এর নিজের subfolder-এ
    (Videos, Thumbnails, Titles, Descriptions, SEO, Scripts, Topics, Logo, Setup)।
 
 বিস্তারিত সব নিয়ম SKILL.md-তে আছে। আটকালে শুধু সেটা বলো, বাকি সব নিজে করো।

@@ -29,6 +29,16 @@ Background-এ ghost number বা অদ্ভুত ধূসর box রাখ
 - NID/phone/OTP/password/bank সবসময় blur (screen + thumbnail)।
 - Mockup-এর সব লেখা bezel-এর ভেতরে। Watermark top-right ছোট করে।
 
+
+## FULL SYNC (v2.0.1, বাধ্যতামূলক)
+Voice-এর সাথে text, caption, headline, logo, number, scene, SFX — সব fully
+sync। কথা যেই মুহূর্তে বলা হবে, সেই শব্দের text/logo ঠিক সেই মুহূর্তেই
+আসবে, আগে নয় দেরিতেও নয়। App-এর নাম নিলে logo sync করে সেই মুহূর্তেই
+আসবে। আসল word timing (timestamp/forced alignment, যেমন Whisper word
+timestamps) ব্যবহার করতে হবে — proportional অনুমান চলবে না। Animation
+শব্দের সামান্য আগে শুরু হয়ে শব্দের মুহূর্তে settle থাকতে পারে।
+Headline/chip-এ মাঝে মাঝে English word ব্যবহার করা যাবে।
+
 ## শেষ
 Cheat-sheet recap (সব point build হয়ে আসবে) + save/share/subscribe CTA,
 তারপর hook frame-এ seamless loop।
@@ -42,6 +52,7 @@ layout copy নয় — এমনভাবে remake যাতে copy বো�
 - [ ] Tofu box / ভুল যুক্তাক্ষর নেই
 - [ ] লেখা কাটা, overflow, overlap নেই
 - [ ] Caption highlight ঠিক শব্দে, background নেই
+- [ ] FULL SYNC: voice শুনে check — প্রতিটা text/logo/number/scene ঠিক কথা বলার মুহূর্তে আসে, আগে/দেরিতে নয় (sync না মিললে re-render)
 - [ ] আসল logo ঠিক মুহূর্তে, watermark ঠিক জায়গায়
 - [ ] Gradient হালকা, background-এ অদ্ভুত box/ghost নেই
 - [ ] Voice পরিষ্কার, music নিচে, শেষে CTA + recap আছে

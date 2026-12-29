@@ -1,7 +1,7 @@
 ---
 name: mtx-studio-2.0
 description: MTX Studio 2.0 — PC motion-graphics full setup. 10 open-source apps + own Bangla Shorts style system. Give this file (or the repo link) to any AI and it installs everything and starts making premium Bangla motion-graphics Shorts.
-version: 2.0.0
+version: 2.0.1
 ---
 
 # MTX Studio 2.0
@@ -96,6 +96,30 @@ download করো, checksum মিলিয়ে extract করো। App-এ�
     title আর thumbnail একে অপরকে complete করবে, ছোট size-এও পড়া যাবে,
     fake clickbait নয়, honest payoff থাকবে।
 
+
+### ⚠️ FULL SYNC নিয়ম (সবচেয়ে গুরুত্বপূর্ণ, v2.0.1)
+
+**Voice-এর সাথে সবকিছু fully sync হতে হবে** — video text, caption, headline,
+logo, number, scene change, SFX, সব। কথা যেই মুহূর্তে বলা হবে, সেই শব্দের
+text/logo/visual ঠিক সেই মুহূর্তেই screen-এ আসবে — **আগে নয়, দেরিতেও নয়।**
+
+- App/company-র নাম voice-এ বলার ঠিক সেই মুহূর্তে তার আসল logo আসবে
+  (আগে থেকে screen-এ থাকবে না, নাম বলার পরে দেরি করেও আসবে না)।
+- Number বললে number card/counter ঠিক সেই মুহূর্তে আসবে/land করবে।
+- Caption karaoke highlight প্রতিটা শব্দের আসল timing অনুযায়ী চলবে।
+- **আসল word timing ব্যবহার বাধ্যতামূলক:** voice generate-এর পর timestamp /
+  forced alignment (যেমন Whisper word timestamps) দিয়ে প্রতিটা শব্দের আসল
+  start/end time বের করে সেই অনুযায়ী text/logo/scene বসাও।
+  **Proportional অনুমান (মোট duration ভাগ করে timing আন্দাজ) চলবে না।**
+- Animation শব্দ শুরুর সামান্য আগে শুরু হতে পারে যাতে শব্দ বলার মুহূর্তে
+  element পুরোপুরি settle হয়ে থাকে, কিন্তু দর্শকের চোখে text/logo আসাটা
+  কথার সাথেই মিলতে হবে।
+- QC-তে sync check বাধ্যতামূলক (নিচে ধাপ ৭ দেখো): sync না মিললে video
+  deliver/upload করা যাবে না, timing ঠিক করে আবার render করতে হবে।
+- Headline/chip/label-এ মাঝে মাঝে **English word ব্যবহার করা যাবে**
+  (যেমন Settings, Storage, Free, New) — যেখানে English-এ বেশি পরিষ্কার/
+  আকর্ষণীয় লাগে। মূল ভাষা Bangla-ই থাকবে।
+
 ## 5. ধাপ ৪ — Voice নিয়ম
 
 - **Natural Bangla voice** — বানানোর আগে নিজে শুনে check করো, প্রতিটা শব্দ
@@ -134,6 +158,9 @@ download করো, checksum মিলিয়ে extract করো। App-এ�
 - Frame-by-frame নিজে চোখে check করো: headline overflow, caption overlap,
   tofu box, অদ্ভুত ghost সংখ্যা/box, logo timing, mockup-এর বাইরে লেখা — সব ঠিক করো।
 - Voice শুনে check: প্রতিটা শব্দ পরিষ্কার কিনা।
+- **Sync check বাধ্যতামূলক:** voice চালিয়ে দেখো প্রতিটা text/caption/logo/
+  number/scene ঠিক কথা বলার মুহূর্তে আসছে কিনা — আগে/দেরিতে এলে timing
+  ঠিক করে re-render করো। Sync না মিললে deliver করা যাবে না।
 - Thumbnail ছোট size-এ পড়া যায় কিনা দেখো।
 - সমস্যা থাকলে ঠিক করে আবার check — তারপরই deliver/upload।
 - কাজ শেষ না হলে "হয়ে গেছে" বলা যাবে না; আটকালে সৎভাবে বলো কোথায় আটকেছে।
