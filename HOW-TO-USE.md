@@ -12,7 +12,7 @@
 যেকোনো AI chat-এ link-টা দিয়ে এই লেখাটা copy করে পাঠান:
 
 > এই MTX Studio 2.0 setup ব্যবহার করো: https://github.com/motixora/MTX-Studio-2.0
-> প্রথমে SETUP.md পড়ো, তারপর সব app install করে আমার জন্য একটা Bangla motion-graphics Shorts video বানাও।
+> প্রথমে SKILL.md পড়ো, তারপর সব app install করে আমার জন্য একটা Bangla motion-graphics Shorts video বানাও।
 
 ### ৩. Video পান
 AI নিজে থেকে যা যা করবে:
@@ -37,7 +37,9 @@ python3 scripts/install_apps.py
 
 | File | কাজ |
 |------|-----|
-| `SETUP.md` | পুরো setup এক file-এ — AI এটা পড়েই সব বুঝে কাজ শুরু করে |
+| `SKILL.md` | পুরো setup এক file-এ — AI এটা পড়েই সব বুঝে কাজ শুরু করে |
+| `SETUP.md` | Setup entry point — SKILL.md-র দিকে নির্দেশ করে |
+| `logo.png` | Channel logo |
 | `instruction.txt` | AI-কে দেওয়ার ছোট লেখা, copy করলেই হয় |
 | `HOW-TO-USE.md` | এই guide — মানুষের জন্য সহজ করে লেখা |
 | `scripts/install_apps.py` | ১০টা app auto install |

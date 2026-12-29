@@ -1,24 +1,55 @@
-<p align="center"><img src="assets/banner.jpg" alt="MTX Studio 2.0" width="100%"></p>
-
-<h1 align="center">MTX Studio 2.0</h1>
-
-<p align="center"><b>PC দিয়ে premium Bangla motion-graphics Shorts বানানোর full setup</b><br>
-10টা open-source app + নিজস্ব style system — এক ফাইলেই পুরো setup।</p>
+<p align="center"><img src="assets/banner.jpg" alt="MTX Studio 2.0 banner" width="100%"></p>
 
 <p align="center"><img src="assets/logo.png" alt="MTX Studio 2.0 logo" width="220"></p>
 
-## ব্যবহার কীভাবে — মাত্র ৩ ধাপ
+<h1 align="center">MTX Studio 2.0</h1>
 
-**১.** এই repo-র link copy করুন: `https://github.com/motixora/MTX-Studio-2.0`
+<p align="center"><b>PC দিয়ে প্রিমিয়াম বাংলা মোশন-গ্রাফিক্স শর্টস বানানোর ফুল সেটআপ</b></p>
 
-**২.** যেকোনো AI-কে link-টা দিয়ে বলুন:
+<p align="center">A complete PC studio setup for making premium Bangla motion-graphics Shorts with AI —<br>
+10 open-source apps + its own style system, all in one place.</p>
 
-> এই MTX Studio 2.0 setup ব্যবহার করো। প্রথমে SETUP.md পড়ো, তারপর সব app install করে আমার জন্য একটা Bangla motion-graphics Shorts video বানাও।
+<p align="center">
+<a href="https://www.youtube.com/@MTXMotionBangla"><img src="https://img.shields.io/badge/YouTube-MTX%20Motion%20Bangla-red?style=for-the-badge&logo=youtube" alt="YouTube"></a>
+<img src="https://img.shields.io/badge/Language-Bangla%20%2B%20English-skyblue?style=for-the-badge" alt="Language">
+<img src="https://img.shields.io/badge/Format-1080%C3%971920%20Shorts-blue?style=for-the-badge" alt="Format">
+</p>
 
-**৩.** AI নিজে থেকে সব app install, topic বাছাই, script, voice, editing, thumbnail, title, description, hashtags — সব করে **video + thumbnail + title + description + hashtags** দিয়ে দেবে।
+---
 
-আরো সহজ করে পুরোটা লেখা আছে **[HOW-TO-USE.md](HOW-TO-USE.md)**-তে।
-ছোট instruction দরকার হলে **[instruction.txt](instruction.txt)** copy করে দাও।
+## 📺 YouTube Channel
+
+**[MTX Motion Bangla — @MTXMotionBangla](https://www.youtube.com/@MTXMotionBangla)**
+
+Watch the videos made with this studio, and follow the channel for new Bangla motion-graphics videos.
+
+---
+
+## ✨ What This Studio Does
+
+| Area | What you get |
+| --- | --- |
+| 🎯 **Topic** | Uncommon, genuinely needed Bangla topics people search for but rarely find good videos on — checked first, never repeated, never the same pattern across apps |
+| 🎬 **Hook** | First 2 seconds: motion + voice + big text, viewer's own risk/question + a specific number |
+| 🎨 **Look** | Sky blue + white + red light gradient stage, varied accent colours by meaning, **no caption background** |
+| 🖥️ **PC Apps** | 10 open-source apps for motion graphics, editing, thumbnail, logo, animation, sound, UI mockups, patterns, posters and photo colour |
+| 🔊 **Sound** | Natural Bangla voice, checked word by word before use — never robotic, never claimed as human |
+| 💬 **Captions** | Big, bold, voice-synced Bangla captions with karaoke highlight, no background box, inside safe areas |
+| 🏷️ **Real logos** | The real logo of any app or company appears at the exact moment it is named |
+| 🖼️ **Thumbnail** | Clickable thumbnail system — first frame designed as the thumbnail, title and thumbnail complete each other |
+| 🔍 **YouTube SEO** | Title, description, hashtags and tags with every video |
+| 🗂️ **Saving** | Video, thumbnail, title, description, SEO, script, topic, logo and setup — each in its own Drive folder |
+| ✅ **QC** | Frame-by-frame self-check before delivery — problems fixed before you ever see them |
+
+## 🚀 How To Use
+
+1. Give this repository link to Muse AI (or any capable AI) in a new chat:
+   `https://github.com/motixora/MTX-Studio-2.0`
+2. Say **"use this setup and make a video"** — no need to explain anything else.
+3. The AI reads **[`SKILL.md`](SKILL.md)**, installs all 10 apps itself, researches a needed topic, writes the script, voices it, animates it, makes the thumbnail, and packages title + description + hashtags + SEO.
+
+> মানুষের জন্য সহজ করে পুরোটা লেখা আছে **[HOW-TO-USE.md](HOW-TO-USE.md)**-তে — মাত্র ৩ ধাপ, অল্প পড়লেই বোঝা যাবে।
+> ছোট instruction দরকার হলে **[instruction.txt](instruction.txt)** copy করে AI-কে দাও।
 
 নিজে install করতে চাইলে:
 
@@ -26,32 +57,36 @@
 python3 scripts/install_apps.py
 ```
 
-## Setup-এ যা আছে
+## 📁 Files In This Repository
 
-- 🎬 **10টা app** — motion graphics, video edit, thumbnail, logo, animation,
-  sound, UI mockup, pattern, poster, photo colour (তালিকা SETUP.md-তে)
-- 🎨 **নিজস্ব style** — sky blue + white + red হালকা gradient, caption
-  background ছাড়া, strong hook, clickable thumbnail
-- 🎙️ **Natural Bangla voice** নিয়ম — নিজে check করে, খারাপ voice নয়
-- 📈 **YouTube SEO** — title, description, hashtags-এর নিয়ম
-- ✅ **Frame-by-frame QC** — দেওয়ার আগে নিজে চোখে check
+- **[`SKILL.md`](SKILL.md)** — the full studio system (the brain): apps, style, voice, topic, SEO, QC — এক ফাইলেই পুরো setup
+- **[`instruction.txt`](instruction.txt)** — companion instruction file (so a new chat works automatically)
+- **[`HOW-TO-USE.md`](HOW-TO-USE.md)** — কীভাবে ব্যবহার করবেন, সহজ guide
+- **[`SETUP.md`](SETUP.md)** — setup entry point (points to `SKILL.md`)
+- **[`assets/logo.png`](assets/logo.png)** — MTX Studio 2.0 / channel logo
+- **[`assets/banner.jpg`](assets/banner.jpg)** — YouTube channel banner
+- **[`scripts/install_apps.py`](scripts/install_apps.py)** — installs all 10 apps automatically
+- **[`docs/style-guide.md`](docs/style-guide.md)** — style rules in detail
+- **[`README.md`](README.md)** — this page
 
-## ফাইল
+## 🛠️ Built With
 
-| ফাইল | কাজ |
-|------|-----|
-| [HOW-TO-USE.md](HOW-TO-USE.md) | কীভাবে ব্যবহার করবেন — সহজ guide |
-| [SETUP.md](SETUP.md) | পুরো setup এক ফাইলে (AI এটা পড়েই কাজ শুরু করবে) |
-| [instruction.txt](instruction.txt) | AI-কে দেওয়ার ছোট instruction |
-| [scripts/install_apps.py](scripts/install_apps.py) | 10টা app auto install |
-| [docs/style-guide.md](docs/style-guide.md) | Style rules বিস্তারিত |
-| [assets/](assets/) | YouTube channel logo + banner |
+This studio runs on 10 open-source PC apps — EffectCraft (motion graphics / VFX), FilmCraft (video editing), PhotoCraft (image / thumbnail), VectorCraft (logo / vector), AniCraft (2D animation), SoundCraft (audio), FigCraft (UI mockups), MaterialCraft (patterns), DesignCraft (poster / layout) and LightCraft (photo colour) — plus FFmpeg for finishing and QC. App binaries are not in this repository; the installer fetches them from their official releases and verifies checksums. Full details are inside [`SKILL.md`](SKILL.md).
 
-## Licence
+## 🗂️ Drive Folder System
 
-এই repo-র setup/guide/script MIT licence-এ ([LICENSE](LICENSE))।
-App-গুলো এই repo-তে নেই — সেগুলো তাদের নিজ নিজ licence-এর অধীনে।
+Every video's files are saved separately in the **MTX Studio 2.0** Drive folder:
+
+`Videos/` · `Thumbnails/` · `Titles/` · `Descriptions/` · `SEO/` · `Scripts/` · `Topics/` · `Logo/` · `Setup/`
+
+Videos go to Videos, thumbnails to Thumbnails, titles to Titles, descriptions to Descriptions, SEO to SEO — and the studio setup itself lives in Setup.
+
+## ❤️ Made For Bangla Creators
+
+Made so any Bangla creator can produce premium, human-feeling motion-graphics videos from a PC — needed topics, strong hooks, clean design, natural voice.
+
+**⭐ Star this repository if it helps you • 📺 [Subscribe on YouTube](https://www.youtube.com/@MTXMotionBangla)**
 
 ---
 
-<sub>App source: getartcraft.com · github.com/storytold</sub>
+<sub>Licence: this setup/guide/script is MIT ([LICENSE](LICENSE)); the apps belong to their own licences. App source: getartcraft.com · github.com/storytold</sub>

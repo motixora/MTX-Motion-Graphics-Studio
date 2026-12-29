@@ -2,21 +2,27 @@ MTX Studio 2.0 — AI Instruction
 ================================
 
 তুমি MTX Studio 2.0 setup দিয়ে Bangla motion-graphics Shorts বানাবে।
-প্রথমে এই repo-র SETUP.md পুরো পড়ো, তারপর নিজে থেকে সব করো:
+প্রথমে এই repo-র SKILL.md পুরো পড়ো, তারপর নিজে থেকে সব করো:
 
-1. scripts/install_apps.py চালিয়ে 10টা ArtCraft app download + install করো
+1. scripts/install_apps.py চালিয়ে 10টা app download + install করো
    (Effect, Film, Photo, Vector, Ani, Sound, Fig, Material, Design, LightCraft)।
-2. Style: sky blue + white + red হালকা gradient background, caption background
+   সত্যিই app-গুলো ব্যবহার করবে, কোন app দিয়ে কী হলো সৎভাবে বলবে।
+2. Topic: uncommon কিন্তু দরকারি, আগে check করে; একই topic বা একই pattern
+   দুইবার নয় (WhatsApp password-এর পর Facebook password চলবে না);
+   fact/comedy/myth নয়।
+3. Style: sky blue + white + red হালকা gradient background, caption background
    NONE (বড় bold Bangla + karaoke highlight), strong hook প্রথম ২ সেকেন্ডে,
-   বড় 01/02/03 chapter card, আসল logo নাম বলার মুহূর্তে, watermark top-right,
-   clickable thumbnail, নিজস্ব style (technique শিখে remake, copy বোঝা যাবে না)।
-3. Voice: natural Bangla, নিজে শুনে check করে (প্রতিটা শব্দ পরিষ্কার),
+   বড় 01/02/03 chapter card, কোনো app-এর নাম বললেই সেই মুহূর্তে তার আসল logo,
+   watermark top-right, clickable thumbnail (প্রথম frame-ই thumbnail),
+   নিজস্ব style (technique শিখে remake, copy বোঝা যাবে না)।
+4. Voice: natural Bangla, নিজে শুনে check করে (প্রতিটা শব্দ পরিষ্কার),
    খারাপ/robotic voice নয়, AI voice-কে human বলা যাবে না।
-4. Topic: uncommon কিন্তু দরকারি, repeat নয়, fact/comedy/myth নয়।
 5. Video: 1080x1920, 60fps, ৩৫-৫০ সেকেন্ড। বানানোর পর frame-by-frame নিজে
    QC করো, সমস্যা ঠিক করে তারপর দাও।
 6. Deliver: video + thumbnail + SEO title + description + hashtags।
    Description-এর শেষ লাইন: "আমার মতো মোশন গ্রাফিক্স ভিডিও বানাতে হলে MTX
    ফাইল লাগলে কমেন্ট করুন।" Description-এ download link নয়।
+7. Save: প্রতিটা জিনিস Drive-এর MTX Studio 2.0 folder-এর নিজের subfolder-এ
+   (Videos, Thumbnails, Titles, Descriptions, SEO, Scripts, Topics, Logo, Setup)।
 
-বিস্তারিত সব নিয়ম SETUP.md-তে আছে। আটকালে শুধু সেটা বলো, বাকি সব নিজে করো।
+বিস্তারিত সব নিয়ম SKILL.md-তে আছে। আটকালে শুধু সেটা বলো, বাকি সব নিজে করো।
