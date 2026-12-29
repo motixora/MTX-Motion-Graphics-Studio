@@ -1,0 +1,51 @@
+# MTX Studio 2.0 — কীভাবে ব্যবহার করবেন
+
+**এক লাইনে:** GitHub link-টা যেকোনো AI-কে দিন, বাকি সব AI নিজে করবে।
+
+## মাত্র ৩ ধাপ
+
+### ১. Link copy করুন
+এই repository-র link copy করুন:
+`https://github.com/motixora/MTX-Studio-2.0`
+
+### ২. AI-কে দিন
+যেকোনো AI chat-এ link-টা দিয়ে এই লেখাটা copy করে পাঠান:
+
+> এই MTX Studio 2.0 setup ব্যবহার করো: https://github.com/motixora/MTX-Studio-2.0
+> প্রথমে SETUP.md পড়ো, তারপর সব app install করে আমার জন্য একটা Bangla motion-graphics Shorts video বানাও।
+
+### ৩. Video পান
+AI নিজে থেকে যা যা করবে:
+- ✅ ১০টা app download + install
+- ✅ ভালো নতুন topic বাছাই (আগের topic/pattern repeat নয়)
+- ✅ Script + natural Bangla voice
+- ✅ Motion-graphics editing (নিজস্ব style, caption background ছাড়া)
+- ✅ Clickable thumbnail, title, description, hashtags
+- ✅ Frame ধরে check করে সমস্যা ঠিক করা
+
+শেষে আপনি পাবেন: **video + thumbnail + title + description + hashtags**।
+
+## নিজে install করতে চাইলে
+
+```bash
+python3 scripts/install_apps.py
+```
+
+এই এক command-এই ১০টা app install হয়ে যাবে।
+
+## কোন file-এর কী কাজ
+
+| File | কাজ |
+|------|-----|
+| `SETUP.md` | পুরো setup এক file-এ — AI এটা পড়েই সব বুঝে কাজ শুরু করে |
+| `instruction.txt` | AI-কে দেওয়ার ছোট লেখা, copy করলেই হয় |
+| `HOW-TO-USE.md` | এই guide — মানুষের জন্য সহজ করে লেখা |
+| `scripts/install_apps.py` | ১০টা app auto install |
+| `docs/style-guide.md` | Video style-এর সব নিয়ম |
+| `assets/` | Channel logo + banner |
+
+## মনে রাখুন
+
+- Topic সবসময় নতুন হবে, একই topic বা একই pattern দুইবার নয়।
+- Voice natural Bangla হবে, খারাপ/robotic voice চলবে না।
+- Video দেওয়ার আগে AI নিজে frame ধরে check করবে।

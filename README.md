@@ -7,10 +7,17 @@
 
 <p align="center"><img src="assets/logo.png" alt="MTX Studio 2.0 logo" width="220"></p>
 
-## ব্যবহার কীভাবে
+## ব্যবহার কীভাবে — মাত্র ৩ ধাপ
 
-**যেকোনো AI-কে এই repo-র link দিলেই হবে।** AI প্রথমে **[SETUP.md](SETUP.md)**
-পড়বে, তারপর নিজে থেকে সব app install করে video বানানো শুরু করবে।
+**১.** এই repo-র link copy করুন: `https://github.com/motixora/MTX-Studio-2.0`
+
+**২.** যেকোনো AI-কে link-টা দিয়ে বলুন:
+
+> এই MTX Studio 2.0 setup ব্যবহার করো। প্রথমে SETUP.md পড়ো, তারপর সব app install করে আমার জন্য একটা Bangla motion-graphics Shorts video বানাও।
+
+**৩.** AI নিজে থেকে সব app install, topic বাছাই, script, voice, editing, thumbnail, title, description, hashtags — সব করে **video + thumbnail + title + description + hashtags** দিয়ে দেবে।
+
+আরো সহজ করে পুরোটা লেখা আছে **[HOW-TO-USE.md](HOW-TO-USE.md)**-তে।
 ছোট instruction দরকার হলে **[instruction.txt](instruction.txt)** copy করে দাও।
 
 নিজে install করতে চাইলে:
@@ -33,6 +40,7 @@ python3 scripts/install_apps.py
 
 | ফাইল | কাজ |
 |------|-----|
+| [HOW-TO-USE.md](HOW-TO-USE.md) | কীভাবে ব্যবহার করবেন — সহজ guide |
 | [SETUP.md](SETUP.md) | পুরো setup এক ফাইলে (AI এটা পড়েই কাজ শুরু করবে) |
 | [instruction.txt](instruction.txt) | AI-কে দেওয়ার ছোট instruction |
 | [scripts/install_apps.py](scripts/install_apps.py) | 10টা app auto install |
