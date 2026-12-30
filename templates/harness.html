@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>16:9 60fps Deterministic Motion Graphics Harness</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@300;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: #0A1633;
+    font-family: 'Noto Sans Bengali', 'Hind Siliguri', 'Poppins', 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: geometricPrecision;
+  }
+  #stage {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    perspective: 1400px;
+  }
+  canvas {
+    position: absolute;
+    inset: 0;
+    width: 1920px;
+    height: 1080px;
+    pointer-events: none;
+  }
+  #bgCanvas { z-index: 1; }
+  #vecCanvas { z-index: 15; }
+  #domLayer { position: absolute; inset: 0; z-index: 20; transform-style: preserve-3d; pointer-events: none; }
+  #fxCanvas { z-index: 40; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="bgCanvas" width="1920" height="1080"></canvas>
+  <canvas id="vecCanvas" width="1920" height="1080"></canvas>
+  <div id="domLayer">
+    <!-- Build bespoke, script-specific visual scenes here. Never copy layouts from prior projects. -->
+  </div>
+  <canvas id="fxCanvas" width="1920" height="1080"></canvas>
+</div>
+
+<script>
+// ==================== DETERMINISTIC EASING & MATH UTILITIES ====================
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const norm = (t, t0, t1) => clamp((t - t0) / (t1 - t0), 0, 1);
+const easeOutExpo = (x) => (x >= 1 ? 1 : 1 - Math.pow(2, -10 * x));
+const easeInExpo = (x) => (x <= 0 ? 0 : Math.pow(2, 10 * x - 10));
+const easeOutQuint = (x) => 1 - Math.pow(1 - x, 5);
+const easeInOutCubic = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const easeOutBack = (x) => { const c1 = 1.4, c3 = c1 + 1; return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+
+function mulberry32(seed) {
+  return function() {
+    let t = seed += 0x6D2B79F5;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+// Film grain REMOVED (master rule: grain = blinking black shadow, banned)
+gCtx.putImageData(gImg, 0, 0);
+
+const bgCtx = document.getElementById('bgCanvas').getContext('2d');
+const vCtx = document.getElementById('vecCanvas').getContext('2d');
+const fxCtx = document.getElementById('fxCanvas').getContext('2d');
+
+function drawRadialOrb(ctx, x, y, r, colorStops) {
+  const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+  for (const [stop, col] of colorStops) g.addColorStop(stop, col);
+  ctx.fillStyle = g;
+  ctx.beginPath();
+  ctx.arc(x, y, r, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+function applyDarkFilmGrain(){/* banned: blinking black shadow */}
+
+// Required deterministic entry point called by scripts/render_cdp.mjs for every frame (t in seconds)
+window.renderAt = function(t) {
+  // Hard state reset every frame: no transform/alpha/shadow leak between frames
+  for (const c of [bgCtx, vCtx, fxCtx]) { c.setTransform(1,0,0,1,0,0); c.globalAlpha = 1; c.shadowBlur = 0; }
+  bgCtx.clearRect(0, 0, 1920, 1080);
+  vCtx.clearRect(0, 0, 1920, 1080);
+  fxCtx.clearRect(0, 0, 1920, 1080);
+  // Implement custom script-driven choreography here.
+};
+</script>
+</body>
+</html>
