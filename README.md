@@ -1,4 +1,4 @@
-# MTX Master Motion Graphics Studio
+# MTX Master Motion Graphics Studio — v1.4.0 MASTER
 
 Merged master skill: **Insane Motion Graphics** (bespoke scenes, Style A/B/C,
 pro SFX engine) + **MTX Motion Graphics Studio** (locked Bangla voice, hook/
@@ -7,7 +7,11 @@ thumbnail/topic system, full sync, human-eye QC).
 - 16:9 `1920×1080` + 9:16 `1080×1920`, both **60fps** unique frames
 - Word-by-word voice sync, beat-synced SFX (whoosh/impact/tally/pop)
 - **No film grain, no blinking shadow, no twinkle** — clean stable picture
-- Triple QC before delivery (hero frames + blink/stutter/sync + audio/ffprobe)
+- Triple QC before delivery (measured `qc_video.mjs` + hero frames + sync)
+- Realistic version of anything named (mobile/NID/SIM/photo/logo), voice +
+  caption + logo/visual in sync at the exact naming moment
+- 1-second-click thumbnail: huge realistic object + max 3 words, readable
+  at 270px tiny size
 
 ## Use
 Give `instruction.txt` + `SKILL.md` to any AI and write **"use this skill"**.
@@ -15,9 +19,16 @@ Everything else is automatic. See `MERGE-NOTES.md` for what was taken from
 each skill and what was deliberately left out.
 
 ## Files
-- `SKILL.md` — master rules + workflow
+- `SKILL.md` — master rules + workflow (v1.4.0)
 - `instruction.txt` — auto-mode instruction
-- `references/` — creative direction, style DNA, palettes, MTX rules, QC
-- `scripts/` — env check, voice trim, pro SFX engine, CDP renderer
-- `templates/harness.html` — deterministic scene bootstrap (grain-free)
+- `references/` — creative direction, style DNA, palettes, MTX rules,
+  realistic objects, topic/viral guide, QC checklist, `vfx_guide.md`,
+  `sfx_presets.md`
+- `scripts/` — env check, voice trim, sync table (`--words` word rows),
+  pro SFX engine, `sfx_presets.mjs` (gentle named presets),
+  CDP renderer (PNG lossless, anti-blink encode), auto QC (`qc_video.mjs`)
+- `templates/` — `harness.html` scene bootstrap, `realistic_objects.js`
+  (phone/NID/SIM/bank/taka/photo/Like/Subscribe), `karaoke_captions.js`,
+  `vfx.js` (MTXVFX anti-blink motion library), `thumbnail.html`
+- `examples/` — demo Short script + sync table + how it was made
 - `assets/mtx-logo.png` — MTX logo

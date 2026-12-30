@@ -11,7 +11,7 @@
     width: 1920px;
     height: 1080px;
     overflow: hidden;
-    background: #0A1633;
+    background: #EDF6FE; /* flat solid, anti-blink default; deep navy only if user asks dark */
     font-family: 'Noto Sans Bengali', 'Hind Siliguri', 'Poppins', 'Inter', system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
     text-rendering: geometricPrecision;
@@ -67,7 +67,9 @@ function mulberry32(seed) {
 }
 
 // Film grain REMOVED (master rule: grain = blinking black shadow, banned)
-gCtx.putImageData(gImg, 0, 0);
+// Anti-blink: flat solid background default (Shorts/demo), zero glow/shadow.
+// Realistic objects: include realistic_objects.js + karaoke_captions.js
+// from this templates/ folder when the scene needs them (copy alongside).
 
 const bgCtx = document.getElementById('bgCanvas').getContext('2d');
 const vCtx = document.getElementById('vecCanvas').getContext('2d');

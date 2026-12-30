@@ -7,7 +7,7 @@ description: >-
   B Crisp 2.5D Vector, C Obsidian Kinetic) with anti-template creative direction,
   pro layered SFX, MTX Bangla locked voice, hook/thumbnail/topic system, and
   triple human-eye QC. No film grain, no blinking shadow, ever.
-version: 1.2.0 MASTER
+version: 1.4.0 MASTER
 ---
 
 # MTX Master Motion Graphics Studio
@@ -47,7 +47,11 @@ hook/thumbnail/topic, full-sync আর QC নিয়ম। যেটা video 
    punch-hole camera, status bar, আসল UI), NID বললে বাস্তব NID card-এর
    look (fake/sample, তথ্য masked), SIM বললে বাস্তব SIM (gold chip, cut
    corner, একটা একটা করে count sync), app/company বললে আসল logo + আসল
-   UI। Cartoon/flat substitute একদম নয়। Logo না পেলে নাম হালকা blur।
+   UI, ছবি বললে বাস্তব ছবি (photo frame-এর look)। **সবকিছুর জন্য** —
+   নাম দেওয়া যেকোনো জিনিসের বাস্তব version থাকলে সেটাই হবে।
+   Cartoon/flat substitute একদম নয়। লোগোর নাম নিলে লোগো দেখাতেই হবে,
+   আর voice + caption highlight + logo/visual তিনটাই হুবহু একই মুহূর্তে
+   sync থাকবে। Logo না পেলে নাম হালকা blur।
    Personal data (NID/phone/OTP/password/bank) সবসময় blurred/masked।
    পুরো spec: `references/realistic_objects.md` — production-এর আগে পড়ো।
 8. **Clean asset:** text-এর উপর stray line, gloss streak, arc, দাগ — কখনো নয়।
@@ -119,6 +123,11 @@ standard path + Playwright cache + `CHROME_PATH` খোঁজে)।
   এক scene এক idea, সবচেয়ে শক্ত point আগে, একটা শক্ত point শেষের জন্য।
 - **Six-question plan** (শুরুর আগে নিজে উত্তর দাও): কার জন্য / hook কী /
   format কত / style কেমন / exact text-number-logo কী / শেষে কী।
+- **Thumbnail (clickable হতেই হবে):** huge realistic object/number +
+  সর্বোচ্চ ৩টা huge Bangla শব্দ, title-এর সাথে complete (repeat নয়),
+  curiosity gap, honest payoff। `templates/thumbnail.html` ব্যবহার করো,
+  270px ও 135px tiny size-এ screenshot নিয়ে পড়া যায় কিনা যাচাই করো —
+  না গেলে remake। প্রথম frame = thumbnail level।
 - শেষে payoff + শুধু **like/subscribe CTA**। Skill-file comment CTA নয়,
   description-এ download/GitHub link নয়।
 
@@ -138,9 +147,16 @@ standard path + Playwright cache + `CHROME_PATH` খোঁজে)।
   ```bash
   node ./scripts/trim_vo.mjs "<voiceover>" "<work_dir>"
   ```
-  `vo_trimmed.wav` + 100ms speech-energy timeline পাবে। Phrase/word
-  boundary silence-detect / forced alignment দিয়ে মিলিয়ে sync table বানাও
-  (time | spoken words | visual | SFX)।
+  `vo_trimmed.wav` + 100ms speech-energy timeline পাবে। তারপর sync table:
+  ```bash
+  node ./scripts/sync_table.mjs "<vo_trimmed.wav>" "<script.txt>" --words
+  ```
+  (time | spoken line | visual | SFX — visual/SFX column নিজে পূরণ করো।
+  `--words` দিলে প্রতিটা phrase-এর ভেতরে Bangla-weighted word row-ও পাবে
+  (karaoke/naming-moment sync-এর জন্য; `--json` দিলে JSON-এও)।
+  Voice + caption highlight + logo/visual তিনটাই এই timing-এ একসাথে।
+  Word-level karaoke-তে forced alignment/Whisper দিয়ে refine করো,
+  নাম বলার শব্দগুলো কানে শুনে যাচাই করো।)
 
 ## 5. Style + Palette বাছাই
 
@@ -165,7 +181,18 @@ Render-এর আগে পড়ো:
 - `references/style_dna.md` — surface/light/type/motion grammar +
   master amendments (no grain, no blinking shadow, Bangla font first)।
 - `references/mtx_rules.md` — MTX থেকে নেওয়া নিয়মের সারসংক্ষেপ।
-- `references/realistic_objects.md` — বাস্তব mobile/NID/SIM/logo/UI-এর পুরো spec।
+- `references/realistic_objects.md` — বাস্তব mobile/NID/SIM/ছবি/logo/UI-এর পুরো spec।
+- `references/topic_viral_guide.md` — topic/viral pattern/dead topic নিয়ম।
+- `templates/realistic_objects.js` — ready drawing function (phone/NID/SIM/
+  bank card/taka/ছবি/Like/Subscribe), প্রতিবার নতুন করে আঁকবে না।
+- `templates/karaoke_captions.js` — Shorts karaoke caption (background/
+  shadow ছাড়া), `templates/thumbnail.html` — 1-second-click thumbnail।
+- `templates/vfx.js` — MTXVFX motion library (fade/slide/pop/count/
+  checkmark/redX/confetti/flip/typing…), `references/vfx_guide.md` গাইড।
+- `scripts/sfx_presets.mjs` — named gentle SFX preset (hookPop,
+  whooshSlide, countTick, checkDing, subscribeBell…),
+  `references/sfx_presets.md` গাইড।
+- `examples/` — demo Short-এর script/sync/QC উদাহরণ।
 
 Storyboard-first: প্রতিটা scene-এর still frame আগে বানিয়ে human-eye check
 (fit, overlap, safe zone, clean asset, প্রথম frame clickable কিনা)।
@@ -176,6 +203,26 @@ caption, **background NONE**। Headline auto-fit, frame-এর বাইরে 
 একটা শব্দে highlight চলবে। Sequential animation: counted object একটা
 একটা করে আসবে-যাবে, count-এর সাথে sync। Visual প্রতি 1.5–3 সেকেন্ডে বদল,
 dead/static scene নয়, কিন্তু flicker/twinkle-ও নয়।
+
+## 6.1 VFX + SFX presets (MTXVFX)
+
+Scene motion নিজে inline বানাবে না — `templates/vfx.js`-এর **MTXVFX**
+ব্যবহার করো: `progress/staggerP` timing, `fadeIn/slideIn/popIn/
+wipeReveal/cardFlip` entrance, `countUp+banglaNum`, `progressBar/
+progressDots`, `checkmark/redX/underlineSweep`, `confetti` (seeded,
+flat), `zoomPunchP`, `typing`। সব deterministic (শুধু `t`-এর function),
+flat colour, zero shadow/glow/grain/twinkle — anti-blink baked-in।
+প্রতিটা effect ঠিক তার spoken word-এ শুরু (sync table `--words`),
+counted object একটা একটা করে `staggerP` দিয়ে। পুরো গাইড + timing
+default: `references/vfx_guide.md`।
+
+SFX-এর জন্য `scripts/sfx_presets.mjs`-এর `applyPreset(audio, name, t,
+opts)` — hookPop/whooshSlide/countTick/checkDing/warningSoft/
+subscribeBell/coinMoney/errorSoft/likePop/riserSoft/resolveSoft।
+সব gentle amp, voice-এর নিচে, cinema impact preset-এ নেই। Visual-এর
+সাথে জোড়া মেলাও (checkmark+checkDing, redX+errorSoft, count+countTick,
+slide+whooshSlide, লাইক+likePop, সাবস্ক্রাইব+subscribeBell)।
+গাইড: `references/sfx_presets.md`।
 
 ## 7. SFX + Render
 
@@ -204,6 +251,13 @@ Preview frame প্রতিটা hero scene-এ একটা করে না
 
 ## 8. Triple QC (2–3 বার মানুষের মতো check — বাধ্যতামূলক)
 
+আগে measured QC এক command-এ:
+```bash
+node ./scripts/qc_video.mjs "<output.mp4>"
+```
+(black frame, brightness jump, dark pixel, top-area blink diff, freeze,
+loudness, ffprobe — PASS/FAIL সংখ্যাসহ। FAIL হলে fix + re-render।)
+
 `references/qc_checklist.md` ধরে তিন pass:
 1. **Pass 1 — Hero frames:** প্রতিটা scene-এর full-res still চোখে দেখো:
    overlap, clipping, stray line, text fit, logo timing, thumbnail ছোট
@@ -229,6 +283,20 @@ kids ঠিকমতো। কাজ শেষ না হলে "হয়ে �
 ---
 
 ## Changelog
+- **v1.4.0 (2026-12-30):** Full master update phase 2 — VFX library
+  (`templates/vfx.js` + `references/vfx_guide.md`: slide/fade/pop, count-up,
+  progress, wipe, stagger, flat confetti, checkmark, red X, underline sweep,
+  zoom punch, card flip, typing — সব anti-blink safe), SFX preset pack
+  (`scripts/sfx_presets.mjs` + `references/sfx_presets.md`, engine অপরিবর্তিত),
+  sync `--words` weighted word timing, proof demo Short + clickable thumbnail
+  দিয়ে যাচাই।
+- **v1.3.0 (2026-12-30):** A-to-Z master update — realistic asset library
+  (`templates/realistic_objects.js`: phone/NID/SIM/bank/taka/ছবি/Like/
+  Subscribe), auto QC script (`qc_video.mjs`), sync table helper
+  (`sync_table.mjs`), thumbnail + karaoke caption template, demo example,
+  topic/viral guide, harness bug fix, style/palette anti-blink alignment,
+  ছবি/photo + voice-caption-logo একসাথে sync, thumbnail 1-second-click
+  tiny-size test বাধ্যতামূলক।
 - **v1.2.0 (2026-12-30):** Realistic Object Rule পুরোপুরি imported —
   নাম নিলেই বাস্তব version (mobile/NID/SIM/logo/UI), spec
   `references/realistic_objects.md`, QC-তে realistic check বাধ্যতামূলক।

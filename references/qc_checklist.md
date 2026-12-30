@@ -9,7 +9,11 @@ Any flaw → fix → re-render → run all three passes again.
 - [ ] No stray lines / gloss streaks / ghost boxes over text or objects
 - [ ] Headline fits, 1–3 bold words per beat (16:9) / caption no background (9:16)
 - [ ] Real logo/object appears exactly when named; personal data blurred
-- [ ] Thumbnail readable at 270px small size; first frame clickable
+- [ ] **Thumbnail 1-second-click test:** huge realistic object/number +
+      max 3 huge Bangla words; readable at 270px AND 135px tiny size;
+      title+thumbnail complete each other (no repeat), curiosity gap,
+      honest payoff; first frame = thumbnail level. Tiny size-এ পড়া
+      না গেলে remake — clickable না হলে delivery নয়
 - [ ] No two consecutive scenes share the same layout (anti-template)
 
 ## Pass 2 — Motion / flicker / sync (eyes + measurement)
@@ -30,6 +34,9 @@ Any flaw → fix → re-render → run all three passes again.
 - [ ] Phone inner text/logo fully inside bezel; SIMs one-by-one with count
 - [ ] NID/phone/OTP/password/bank blurred/masked, thumbnail included
 - [ ] Real logo used; if unavailable, the name is lightly blurred instead
+- [ ] Voice + caption highlight + logo/visual all land at the SAME moment
+      (নাম বলা, caption-এ শব্দ highlight, logo/বাস্তব জিনিস আসা — একসাথে)
+- [ ] ছবি/photo named → realistic photo shown, not a flat image icon
 
 ## Pass 2.5 — Anti-blink measurement (mandatory, v1.1.0)
 - [ ] blackdetect: zero black frames in whole video
@@ -38,6 +45,17 @@ Any flaw → fix → re-render → run all three passes again.
 - [ ] No long freeze then jump; continuous gentle motion present
 - [ ] Flat solid background, zero glow/shadow/grain/twinkle in scene code
 - [ ] PNG lossless capture + CRF16/GOP60/tune animation encode verified
+
+## Pass 2.7 — VFX anti-blink check (MTXVFX)
+- [ ] Scene motion uses `templates/vfx.js` (MTXVFX), not inline re-implementations
+- [ ] Zero shadowBlur/glow/grain/twinkle/bokeh in VFX; flat colours only,
+      background identical every frame, no harsh light/dark cut or flash
+- [ ] Every effect starts on its spoken word (sync `--words`); counted
+      objects one-by-one (`staggerP`), entrances soft (0.35–0.8s)
+- [ ] Confetti/checkmark/redX only at verdict/payoff, never over headline;
+      pop/zoom overshoot gentle (≤1.08), no shake/wobble
+- [ ] SFX from `sfx_presets.mjs` presets, one per beat, under voice;
+      no cinema impact by default; count/slide/verdict/CTA sounds paired
 
 ## Pass 3 — Audio + file (ears + ffprobe)
 - [ ] Voice clear front-and-centre; every word understood; SFX never covers voice

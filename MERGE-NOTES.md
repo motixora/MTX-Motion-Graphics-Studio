@@ -45,3 +45,18 @@ From MTX:
 - Triple QC with measured **blink test** (frame-diff) + duplicate-frame test
 - Canvas state reset per frame + negative-radius guard (scene ভাঙা রোধ)
 - Browser auto-detection beyond standard Chrome paths
+
+## v1.3.0 A-to-Z master update (2026-12-30, user: "100/100 না হলে আবার আপডেট করো")
+- Realistic asset library, auto QC script, sync table helper, thumbnail +
+  karaoke templates, demo example, topic/viral guide — সব test করে যোগ
+- Harness-এর leftover grain line bug fix; style/palette লেখা anti-blink
+  নিয়মের সাথে মেলানো (flat solid background, glow/bloom/bokeh বাতিল)
+- ছবি/photo-র বাস্তব version + voice-caption-logo একসাথে sync নিয়ম যোগ
+- Thumbnail: 1-second-click, 270px tiny-size readability test বাধ্যতামূলক
+
+## v1.4.0 full master update phase 2 (2026-12-30)
+VFX library + guide, SFX presets + guide (pro engine unchanged), sync_table
+--words weighted word timing inside exact phrase bounds, QC Pass 2.7 VFX
+anti-blink. Proof: demo Short "নাম নিলেই বাস্তব জিনিস!" (realistic phone/NID/
+SIM one-by-one/ছবি/logo, karaoke captions, VFX+SFX presets) + thumbnail
+readable at 270px/135px, qc_video.mjs PASS required before delivery.

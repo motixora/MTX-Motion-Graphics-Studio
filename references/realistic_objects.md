@@ -15,12 +15,20 @@ substitute চলবে না।
 - SIM বললে → বাস্তব SIM card
 - App/company বললে → তার আসল logo + আসল UI look
 - ব্যাংক/card বললে → বাস্তব bank card-এর look
-- টাকা, গাড়ি, ঘড়ি, চাবি, দরজা, ক্যামেরা — যাই হোক, বাস্তব version-ই
+- **ছবি/photo বললে → বাস্তব ছবি** (photo print-এর look: সাদা border frame,
+  ভেতরে আসল ছবির মতো দৃশ্য/মানুষ/দলিল), flat image icon নয়
+- টাকা, গাড়ি, ঘড়ি, চাবি, দরজা, ক্যামেরা — **সবকিছুর জন্য**: নাম দেওয়া
+  যেকোনো জিনিসের বাস্তব version থাকলে সেটাই হবে, ব্যতিক্রম নেই
 
 **Spoken noun = realistic visual, ঠিক সেই মুহূর্তে:** নামটা voice-এ বলার
 ঠিক সেই মুহূর্তে জিনিসটা screen-এ আসবে — আগে নয়, দেরিতেও নয়। নাম শেষ/
 পরের কথায় visual সুন্দরভাবে out হয়ে যাবে। Sync table-এ প্রতিটা named
 object-এর entry থাকবে (time | spoken word | realistic visual | SFX)।
+
+**Voice + caption + logo/visual — তিনটাই একসাথে sync (user, 2026-12-30):**
+লোগোর নাম নিলে লোগো দেখাতেই হবে; আর সেই মুহূর্তে voice-এ নামটা, caption-এ
+শব্দটা highlight, আর screen-এ লোগো/বাস্তব জিনিসটা — তিনটাই হুবহু একই
+মুহূর্তে। একটা আগে, একটা পরে হলে sync ভাঙা = QC fail।
 
 ## প্রতিটা জিনিস কেমন হবে
 
@@ -60,6 +68,12 @@ object-এর entry থাকবে (time | spoken word | realistic visual | SFX
   Subscribe button (red → Subscribed + bell), ঠিক "লাইক"/"সাবস্ক্রাইব"
   বলার মুহূর্তে
 
+### ছবি / Photo
+- বাস্তব ছবির print look: সাদা border frame, ভেতরে আসল ছবির মতো দৃশ্য
+  (landscape), মানুষের ছবি (portrait placeholder) বা দলিলের ছবি (document)
+- Ready function: `MTXReal.photoFrame()` (`templates/realistic_objects.js`)
+- কারো আসল ব্যক্তিগত ছবি ব্যবহার নয়; sample/placeholder দৃশ্যই হবে
+
 ### Bank card / টাকা / অন্য object
 - Bank card: chip, card number masked (**** **** **** 1234), bank-এর
   আসল logo/রঙ, expiry masked
@@ -87,4 +101,5 @@ object-এর entry থাকবে (time | spoken word | realistic visual | SFX
 - [ ] NID/phone/OTP/password/bank সব blurred/masked কি না (thumbnail-সহ)
 - [ ] SIM/object একটা একটা করে এসেছে কি না, count sync কি না
 - [ ] Logo আসল কি না; না পেলে নাম blur করা হয়েছে কি না
+- [ ] Voice + caption highlight + logo/visual তিনটাই একই মুহূর্তে কি না
 - [ ] Realistic হলেও glow/shadow blink নেই কি না (anti-blink rule)

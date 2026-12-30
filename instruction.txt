@@ -9,20 +9,30 @@ MTX Master Motion Graphics Studio — Instruction (auto mode)
 3. Six-question plan + script (hook প্রথম ২ সেকেন্ডে)
 4. Voice: শুধু MTX বাংলা ভয়েস (Fish TAMIM, s3-pro-free);
    user নিজের voiceover দিলে সেটা। Fail হলে থামো, জানাও, voice বদলাবে না
-5. trim_vo.mjs দিয়ে silence trim + sync table (আসল word timing)
+5. trim_vo.mjs দিয়ে silence trim, sync_table.mjs --words দিয়ে sync table
+   (আসল timing + word row; voice + caption + logo/visual একসাথে sync)
 6. Style A/B/C + palette নিজে সেরাটা বাছো (MTX channel হলে Palette 0 MTX Sky)
-7. Storyboard still check, তারপর scene code (harness.html থেকে, clone নয়)
-8. pro_sfx_engine.mjs দিয়ে beat-synced SFX + final_audio.wav
+7. Storyboard still check, তারপর scene code (harness.html থেকে, clone নয়;
+   বাস্তব জিনিস templates/realistic_objects.js থেকে, motion/VFX
+   templates/vfx.js (MTXVFX, references/vfx_guide.md) থেকে, karaoke caption
+   templates/karaoke_captions.js, thumbnail templates/thumbnail.html —
+   270px ছোট size-এও clickable/readable হতে হবে)
+8. pro_sfx_engine.mjs + sfx_presets.mjs-এর applyPreset দিয়ে
+   beat-synced gentle SFX (voice-এর নিচে) + final_audio.wav;
+   গাইড references/sfx_presets.md
 9. render_cdp.mjs দিয়ে 60fps render (16:9 1920x1080 / 9:16 1080x1920)
-10. Triple QC: hero frames চোখে + blink/stutter/sync মেপে + audio/ffprobe
+10. Triple QC: qc_video.mjs দিয়ে মেপে + hero frames চোখে + sync যাচাই
     Flaw থাকলে fix + re-render + আবার QC। QC ছাড়া delivery নয়
 11. Delivery: video (master + ছোট) + thumbnail + title + description + hashtags
 
 বাস্তব জিনিসের নিয়ম:
 - যার নাম বলবে, তার বাস্তব version-ই দেখাবে ঠিক সেই মুহূর্তে — মোবাইল
   বললে বাস্তব মোবাইল, NID বললে বাস্তব NID card (তথ্য masked), SIM বললে
-  বাস্তব SIM একটা একটা করে, app বললে আসল logo/UI। Cartoon substitute নয়।
-  পুরো spec references/realistic_objects.md-তে।
+  বাস্তব SIM একটা একটা করে, ছবি বললে বাস্তব ছবি, app বললে আসল logo/UI।
+  সবকিছুর জন্য এই নিয়ম। Cartoon substitute নয়।
+  লোগোর নাম নিলে লোগো দেখাতেই হবে; voice + caption + logo/visual
+  তিনটাই একই মুহূর্তে sync। পুরো spec references/realistic_objects.md-তে,
+  ready drawing function templates/realistic_objects.js-এ।
 
 কখনো নয়:
 - Film grain, blinking/pulsing shadow, sparkle twinkle

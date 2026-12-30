@@ -2,7 +2,7 @@
 
 ## Palette 0: MTX Sky *(Default for MTX channel videos — from MTX Motion Graphics Studio)*
 - **Mood:** Clean Bangla tech, sky-blue + white + red light gradient (user's channel identity)
-- **Light BG Wash:** `#FFFFFF` centre → `#D9EEFF` sky edge, soft red glow `#FFE3E0` opposite corner
+- **Light BG (anti-blink):** flat solid `#EDF6FE` (sky-tinted white), প্রতি frame হুবহু একই — gradient wash/glow corner নয় (banding shimmer = blink)
 - **Dark BG Void:** `#0A1633` / `#12234D` (deep navy, never pure black)
 - **Primary Accent:** `#1F52E6` / sky `#26C6FF`
 - **Neon / Optical Glow:** `#7CE4FF`
@@ -12,7 +12,7 @@
 - **Contrast Pop:** red `#EF4444`, gold `#F5C451`
 
 
-Present all 5 palettes to the user in **Step 4**, marking the natural default for their selected style as `(Recommended)`. If the user provides custom brand hex codes or colors, derive all 8 tokens below while preserving strong contrast (WCAG AA+ readability) in both Light Mode and Dark Mode.
+Auto mode: user style/palette না দিলে নিজে সেরাটা বেছে নাও (MTX channel = Palette 0), approval gate-এ আটকে রেখো না; delivery-তে বলে দাও কোনটা ব্যবহার হয়েছে। User custom brand hex দিলে tokens derive করো, contrast (WCAG AA+) দুই mode-এই রাখো। **Anti-blink:** palette যাই হোক, background flat solid, glow token শুধু flat accent colour হিসেবে — animated glow/bloom নয়।
 
 ---
 

@@ -83,4 +83,10 @@ Apply the user's chosen **Brand Color Palette** tokens (`Light BG`, `Dark BG`, `
 3. **No twinkle.** Sparkles/bokeh must not oscillate in alpha; keep them steady or remove them. Background orbs drift very slowly or stay static; camera drift is optional and must be near-imperceptible.
 4. **Dark means deep navy, not pure black** (e.g. `#0A1633` → `#12234D`), so light↔dark polarity cuts do not feel like a black blink.
 5. **Bangla type first:** `Noto Sans Bengali` / `Hind Siliguri` for Bangla headlines; Anton/Poppins only for Latin/numbers. Verify যুক্তাক্ষর shaping in preview frames.
-6. **Default palette for MTX channel work** is Palette 0 — MTX Sky (see brand_palettes.md): sky-blue + white + red light gradient. The 5 curated palettes remain for other brands/styles.
+6. **Default palette for MTX channel work** is Palette 0 — MTX Sky (see brand_palettes.md): sky-blue + white + red. The 5 curated palettes remain for other brands/styles.
+7. **ANTI-BLINK override (v1.1.0+, cancels style text above):** flat solid
+   background default (Shorts/demo) — no gradient wash, no drifting mesh
+   orbs, no bokeh dust, no bloom/halo, no sparkles, no gridlines, no
+   vignette. Zero shadow/glow; flat shapes, flat colour, static shading.
+   No freeze-jump (continuous gentle motion/progress), no light↔dark cut.
+   PNG lossless frame capture + CRF16/GOP60 encode. See SKILL.md §0.1.
