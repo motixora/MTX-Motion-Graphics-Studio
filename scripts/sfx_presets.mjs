@@ -43,6 +43,16 @@ export const PRESETS = [
     description: 'Soft harmonic riser swelling into the reveal; no impact after it.' },
   { name: 'resolveSoft',   moment: 'Payoff / final answer / scene resolves',
     description: 'Sparkle chord resolve, quiet and warm.' },
+  { name: 'pageTurn',      moment: 'দলিল/document page flips, next step page',
+    description: 'Short soft paper whoosh peaking on the flip, low and dry.' },
+  { name: 'cameraShutter', moment: 'ছবি/photo moment, photoFrame lands',
+    description: 'Two short dry shutter clicks (open/close), gentle.' },
+  { name: 'cashRegisterSoft', moment: 'Payment done / টাকা received / balance added',
+    description: 'Soft drawer pop + coin shimmer — a quiet register, no clang.' },
+  { name: 'notificationPing', moment: 'SMS/notification arrives on the phone UI',
+    description: 'Single friendly two-note ping (D6 -> G6), under voice.' },
+  { name: 'swipeSoft',     moment: 'Phone screen swipe / card slides sideways (opts.dir)',
+    description: 'Shorter, softer cousin of whooshSlide for in-phone swipes.' },
 ];
 
 const NAMES = PRESETS.map(p => p.name);
@@ -104,6 +114,32 @@ export function applyPreset(audio, name, t, opts = {}) {
     case 'resolveSoft':
       audio.addSparkleResolve(t, 0.17 * k);
       break;
+    case 'pageTurn':
+      // paper flip: low, short whoosh peaking on t + a faint settle pop
+      audio.addAcousticWhoosh(t, 0.30, 0.18 * k, 900, -0.30, 0.30);
+      audio.addGlassPop(t + 0.05, 523.25, 0.05 * k, 0.14, 0.15);
+      break;
+    case 'cameraShutter':
+      // two dry clicks: short glass pops read as shutter open/close
+      audio.addGlassPop(t, 2093.0, 0.10 * k, 0.07, -0.05);
+      audio.addGlassPop(t + 0.09, 1568.0, 0.12 * k, 0.09, 0.05);
+      break;
+    case 'cashRegisterSoft':
+      audio.addGlassPop(t, 523.25, 0.10 * k, 0.18, -0.08);
+      audio.addCoinShimmer(t + 0.08, 0.14 * k, 0.10);
+      break;
+    case 'notificationPing':
+      audio.addGlassPop(t, 1174.66, 0.12 * k, 0.35, 0.06);
+      audio.addGlassPop(t + 0.11, 1568.0, 0.07 * k, 0.40, -0.06);
+      break;
+    case 'swipeSoft': {
+      const dir = opts.dir || 'left';
+      const [panStart, panEnd] =
+        dir === 'right' ? [0.45, -0.45] :
+        dir === 'top' || dir === 'bottom' ? [-0.12, 0.12] : [-0.45, 0.45];
+      audio.addAcousticWhoosh(t, 0.26, 0.17 * k, 1400, panStart, panEnd);
+      break;
+    }
     default:
       throw new Error(`Unknown SFX preset "${name}". Available: ${NAMES.join(', ')}`);
   }

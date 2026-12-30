@@ -38,6 +38,11 @@ audio.renderToWav('final_audio.wav');
 | `likePop` | "লাইক" word / Like button press | warm pops 740Hz 0.15 + 1109Hz 0.09 | CTA only, once |
 | `riserSoft` | Build-up before a reveal; `opts.end` = reveal (default `t+1.2`) | harmonic riser amp 0.16, 125→520Hz | Ends on the reveal word; nothing after it |
 | `resolveSoft` | Payoff / final answer resolves | sparkle resolve amp 0.17 | End of a scene arc / before CTA |
+| `pageTurn` | দলিল/document page flips, next-step page | paper whoosh 0.30s amp 0.18 (peak on `t`) + settle pop 523Hz 0.05 | With `photoFrame` document / card flip |
+| `cameraShutter` | ছবি/photo moment, photo lands | two dry clicks 2093Hz 0.10 + 1568Hz 0.12, 90ms apart | With `MTXReal.photoFrame`; once per photo |
+| `cashRegisterSoft` | Payment done / টাকা received | drawer pop 523Hz 0.10 + coin shimmer amp 0.14 | Payoff of a money beat; not every টাকা mention (that's `coinMoney`) |
+| `notificationPing` | SMS/notification arrives on phone UI | ping 1175Hz 0.12 + 1568Hz 0.07 | With phone SMS UI / OTP bubble landing |
+| `swipeSoft` | In-phone swipe, card slides sideways; `opts.dir` as `whooshSlide` | whoosh 0.26s amp 0.17, peak on `t` | Softer/shorter than `whooshSlide`; inside phone UI only |
 
 `opts.amp` scales any preset (default 1, capped 1.5). Under voice keep
 it ≤ 1; raise only in a voice-free gap (e.g. a held payoff frame).

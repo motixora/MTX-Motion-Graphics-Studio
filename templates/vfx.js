@@ -308,6 +308,173 @@
     return p;
   }
 
+
+  // ---- phase-3 additions (same anti-blink contract) -----------------------
+  // Flat radial speed lines around a hero object. Lines grow in with p and
+  // fade gently by p=1 (alpha = sin(pi*p), one swell — never a loop/twinkle).
+  // opts: { color, count (default 14), inner (start radius factor, def 1.12) }
+  function speedLines(ctx, cx, cy, r, p, opts) {
+    opts = opts || {};
+    p = clamp01(p);
+    if (p <= 0 || p >= 1) return p;
+    var count = Math.max(6, Math.floor(opts.count || 14));
+    var grow = easeOutCubic(p);
+    ctx.save();
+    ctx.shadowBlur = 0;
+    ctx.globalAlpha = Math.sin(Math.PI * p) * 0.55;
+    ctx.strokeStyle = opts.color || SKY;
+    ctx.lineCap = 'round';
+    for (var i = 0; i < count; i++) {
+      var a = (i / count) * Math.PI * 2 + 0.22;
+      var long = i % 2 === 0; // fixed long/short pattern: deterministic
+      var r0 = r * (opts.inner || 1.12);
+      var r1 = r0 + r * (long ? 0.42 : 0.26) * grow;
+      ctx.lineWidth = Math.max(3, r * (long ? 0.055 : 0.04));
+      ctx.beginPath();
+      ctx.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0);
+      ctx.lineTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1);
+      ctx.stroke();
+    }
+    ctx.restore();
+    return p;
+  }
+  // Static soft spotlight: three flat concentric ellipses of decreasing
+  // alpha (layered flat colour, NOT a gradient/glow). Scales in once with
+  // p, then holds perfectly still — no pulsing, ever.
+  // opts: { color (default soft warm #FFEFC4, reads on light-blue bg),
+  //         alpha (peak, default 0.5) }
+  function spotlightSoft(ctx, cx, cy, rx, ry, p, opts) {
+    opts = opts || {};
+    p = clamp01(p);
+    if (p <= 0) return p;
+    var s = 0.82 + 0.18 * easeOutCubic(p);
+    var peak = opts.alpha != null ? opts.alpha : 0.5;
+    ctx.save();
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = opts.color || '#FFEFC4';
+    [[1, 0.32], [0.72, 0.55], [0.45, 1]].forEach(function (layer) {
+      ctx.globalAlpha = peak * layer[1] * p;
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, Math.max(1, rx * s * layer[0]), Math.max(1, ry * s * layer[0]), 0, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    ctx.restore();
+    return p;
+  }
+  // Rolling number flip: value counts from->to over [start,start+dur];
+  // each integer rolls up into the next inside a clipped slot (soft fade,
+  // no flicker). Draws centred at (cx,cy). opts: { size, color, suffix,
+  // bangla (default true), maxW (auto-fit px) }. Returns the integer currently shown.
+  function numberFlip(ctx, cx, cy, t, start, dur, from, to, opts) {
+    opts = opts || {};
+    var size = opts.size || 120;
+    if (opts.maxW) { // auto-fit the final label inside maxW px
+      ctx.font = '800 ' + size + 'px "Noto Sans Bengali","Hind Siliguri",sans-serif';
+      var probe = (opts.bangla === false ? String(to) : banglaNum(String(to))) + (opts.suffix || '');
+      while (ctx.measureText(probe).width > opts.maxW && size > 12) {
+        size -= 2;
+        ctx.font = '800 ' + size + 'px "Noto Sans Bengali","Hind Siliguri",sans-serif';
+      }
+    }
+    var raw = rawP(t, start, dur);
+    var val = from + (to - from) * easeOutCubic(raw);
+    var cur = raw >= 1 ? to : Math.floor(val);
+    var frac = raw >= 1 ? 0 : val - Math.floor(val);
+    // ease the roll within each step so digits settle, not snap
+    var roll = easeInOutCubic(clamp01(frac * 1.6));
+    var slotH = size * 1.38; // Bangla matra headroom, no clipped tops
+    function label(n) {
+      var str = String(Math.round(n));
+      return (opts.bangla === false ? str : banglaNum(str)) + (opts.suffix || '');
+    }
+    ctx.save();
+    ctx.shadowBlur = 0;
+    ctx.beginPath(); ctx.rect(cx - size * 2.2, cy - slotH / 2, size * 4.4, slotH); ctx.clip();
+    ctx.fillStyle = opts.color || INK;
+    ctx.font = '800 ' + size + 'px "Noto Sans Bengali","Hind Siliguri",sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    if (roll > 0 && cur < to) {
+      ctx.globalAlpha = 1 - roll;
+      ctx.fillText(label(cur), cx, cy - roll * slotH);
+      ctx.globalAlpha = roll;
+      ctx.fillText(label(cur + (to > from ? 1 : -1)), cx, cy + (1 - roll) * slotH);
+    } else {
+      ctx.fillText(label(cur), cx, cy);
+    }
+    ctx.restore();
+    return Math.round(cur);
+  }
+  // Circular progress ring (step / percent / timer). Arc sweeps from the
+  // top with round caps over a flat track; optional centre % label.
+  // opts: { color, track, width, label (true = auto %, or a string),
+  //         bangla (default true) }
+  function progressRing(ctx, cx, cy, r, p, opts) {
+    opts = opts || {};
+    p = clamp01(p);
+    var width = opts.width || Math.max(8, r * 0.16);
+    ctx.save();
+    ctx.shadowBlur = 0;
+    ctx.lineCap = 'round';
+    ctx.strokeStyle = opts.track || TRACK;
+    ctx.lineWidth = width;
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
+    if (p > 0) {
+      ctx.strokeStyle = opts.color || SKY;
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + p * Math.PI * 2);
+      ctx.stroke();
+    }
+    if (opts.label) {
+      var str = opts.label === true
+        ? (opts.bangla === false ? String(Math.round(p * 100)) : banglaNum(Math.round(p * 100))) + '%'
+        : String(opts.label);
+      ctx.fillStyle = opts.color || INK;
+      ctx.font = '800 ' + Math.max(16, r * 0.52) + 'px "Noto Sans Bengali","Hind Siliguri",sans-serif';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(str, cx, cy);
+    }
+    ctx.restore();
+    return p;
+  }
+  // ONE expanding ring that fades out (tap/landing echo). Drive p 0->1
+  // once per beat; at p>=1 nothing is drawn. Never loop it (blink ban).
+  // opts: { color, width }
+  function pulseRingOnce(ctx, cx, cy, r, p, opts) {
+    opts = opts || {};
+    p = clamp01(p);
+    if (p <= 0 || p >= 1) return p;
+    var e = easeOutCubic(p);
+    ctx.save();
+    ctx.shadowBlur = 0;
+    ctx.globalAlpha = (1 - p) * 0.55;
+    ctx.strokeStyle = opts.color || SKY;
+    ctx.lineWidth = (opts.width || Math.max(4, r * 0.07)) * (1 - p * 0.5);
+    ctx.beginPath();
+    ctx.arc(cx, cy, Math.max(1, r * (0.55 + 0.75 * e)), 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
+    return p;
+  }
+  // Very subtle decaying shake wrapper (warning stamp settle only).
+  // Amplitude is hard-capped at 4px and decays to zero — no wobble loop.
+  // opts: { amp (px, default 3, max 4) }. Optional: skip if in doubt.
+  function shakeTiny(ctx, t, start, dur, opts, drawFn) {
+    if (typeof opts === 'function') { drawFn = opts; opts = null; }
+    opts = opts || {};
+    var raw = rawP(t, start, dur);
+    if (typeof drawFn !== 'function') return raw;
+    var amp = Math.min(4, Math.abs(opts.amp != null ? opts.amp : 3));
+    var decay = raw >= 1 ? 0 : (1 - raw) * (1 - raw);
+    var dx = Math.sin(raw * Math.PI * 5) * amp * decay;
+    var dy = Math.cos(raw * Math.PI * 4) * amp * 0.5 * decay;
+    ctx.save();
+    ctx.shadowBlur = 0;
+    ctx.translate(dx, dy);
+    drawFn(ctx, raw);
+    ctx.restore();
+    return raw;
+  }
+
   // ---- confetti (seeded, deterministic, flat — no glow/twinkle) ------------
   function mulberry32(seed) {
     var a = (seed == null ? 717171 : seed) >>> 0;
@@ -381,7 +548,14 @@
     underlineSweep: underlineSweep,
     zoomPunchP: zoomPunchP,
     cardFlip: cardFlip,
-    typing: typing
+    typing: typing,
+    speedLines: speedLines,
+    spotlightSoft: spotlightSoft,
+    numberFlip: numberFlip,
+    countFlip: numberFlip,
+    progressRing: progressRing,
+    pulseRingOnce: pulseRingOnce,
+    shakeTiny: shakeTiny
   };
 
   global.MTXVFX = MTXVFX;

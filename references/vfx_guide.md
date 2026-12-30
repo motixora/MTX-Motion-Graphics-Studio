@@ -53,6 +53,12 @@ save/restore around every draw — no state leaks between helpers/frames).
 | confetti | life 1.7s (default) | payoff/CTA only, once |
 | stagger step | 0.18–0.35s per item | one-by-one lists/SIMs |
 | typing | 14–22 cps | phone SMS/search typing |
+| speedLines | p over 0.4–0.6s | hero object zoom/land accent, once |
+| spotlightSoft | p over 0.4s, then hold | hero object stage light (static) |
+| numberFlip / countFlip | exactly the spoken count span | rolling counter, pair `countTick` |
+| progressRing | scene/step span | percent, timer, step completion |
+| pulseRingOnce | p over 0.5–0.7s, once | tap/landing echo on a button/object |
+| shakeTiny | 0.35–0.5s, amp ≤4px | warning stamp settle only (optional) |
 
 Shorter than 0.3s reads as a pop/cut (blink risk); longer than 0.8s
 feels slow under fast Bangla narration. Hold each settled scene ≥ ~1.2s
@@ -110,6 +116,36 @@ before the next beat; visual change every 1.5–3s, never flicker.
   rects/circles on gravity arcs, fade out, no glow. Payoff/CTA moment
   only, once per video, behind/around (never over) the headline text.
   Same seed = same burst every render.
+
+### Phase-3 additions (same anti-blink contract)
+- `speedLines(ctx, cx, cy, r, p, {color, count, inner})` — flat radial
+  lines around a hero object; grow in and fade by `p=1` in ONE swell
+  (`sin(pi*p)` alpha). Deterministic long/short pattern, no twinkle.
+  Use on the zoom/landing beat only; never as a looping background.
+- `spotlightSoft(ctx, cx, cy, rx, ry, p, {color, alpha})` — static soft
+  stage light: three flat concentric ellipses of decreasing alpha
+  (layered flat colour, **not** a gradient/glow). Scales in once, then
+  holds perfectly still — no pulsing. Draw it *behind* the hero object.
+- `numberFlip(ctx, cx, cy, t, start, dur, from, to, {size, color, suffix,
+  bangla, maxW})` (alias `countFlip`) — rolling counter: each integer
+  rolls up into the next inside a clipped slot, Bangla digits by default,
+  `maxW` auto-fits the final label. Pair with `countTick` SFX over the
+  same span; the flip settles exactly on `to` at `start+dur`.
+- `progressRing(ctx, cx, cy, r, p, {color, track, width, label, bangla})`
+  — circular progress from the top over a flat track; `label:true` shows
+  the Bangla percent in the centre. For percent/timer/step beats; the
+  ring fill is continuous motion, so it also prevents freeze-jump.
+- `pulseRingOnce(ctx, cx, cy, r, p, {color, width})` — ONE expanding ring
+  that fades out (tap/landing echo on Like/Subscribe/object). Drive
+  `p 0→1` once per beat; **never loop it** — a repeating pulse is blink.
+- `shakeTiny(ctx, t, start, dur, {amp}, drawFn)` — very subtle decaying
+  shake, hard-capped at 4px, zero by `start+dur`. Optional, warning
+  stamp settle only; skip it if in doubt. Never on text/captions.
+
+Anti-blink notes for the additions: no helper oscillates alpha, colour
+or position in a loop; every alpha is a one-way function of `p`
+(fade-in, single swell, or fade-out), backgrounds stay flat, and
+`shadowBlur` is forced to 0 inside each helper like the rest of MTXVFX.
 
 ## Examples
 

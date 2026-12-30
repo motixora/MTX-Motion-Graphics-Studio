@@ -5,7 +5,7 @@ MTX Master Motion Graphics Studio — Instruction (auto mode)
 
 তুমি নিজে থেকে করবে, বারবার জিজ্ঞেস করবে না:
 1. node ./scripts/check_env.mjs চালিয়ে environment যাচাই
-2. Topic বাছাই (uncommon + দরকারি, repeat নয়) — user topic দিলে সেটাই
+2. Topic বাছাই (uncommon + দরকারি, repeat নয়) + topic_check.mjs দিয়ে score যাচাই — user topic দিলে সেটাই
 3. Six-question plan + script (hook প্রথম ২ সেকেন্ডে)
 4. Voice: শুধু MTX বাংলা ভয়েস (Fish TAMIM, s3-pro-free);
    user নিজের voiceover দিলে সেটা। Fail হলে থামো, জানাও, voice বদলাবে না
@@ -20,8 +20,9 @@ MTX Master Motion Graphics Studio — Instruction (auto mode)
 8. pro_sfx_engine.mjs + sfx_presets.mjs-এর applyPreset দিয়ে
    beat-synced gentle SFX (voice-এর নিচে) + final_audio.wav;
    গাইড references/sfx_presets.md
-9. render_cdp.mjs দিয়ে 60fps render (16:9 1920x1080 / 9:16 1080x1920)
-10. Triple QC: qc_video.mjs দিয়ে মেপে + hero frames চোখে + sync যাচাই
+9. audio_finish.mjs দিয়ে sound finish (loudnorm, clipping নয়), তারপর
+   make_video.mjs এক command-এ render+QC (বা render_cdp.mjs আলাদা)
+10. Triple QC: qc_video.mjs + sync_qc.mjs + thumbnail_check.mjs দিয়ে মেপে + hero frames চোখে
     Flaw থাকলে fix + re-render + আবার QC। QC ছাড়া delivery নয়
 11. Delivery: video (master + ছোট) + thumbnail + title + description + hashtags
 

@@ -1,10 +1,15 @@
 <!doctype html>
-<!-- MTX Master Motion Graphics Studio v1.3.0 — 1-second-click thumbnail
+<!-- MTX Master Motion Graphics Studio — 1-second-click thumbnail
      Rules: huge realistic object/number + MAX 3 huge Bangla words,
      sky-blue/white/red, readable at 270px, completes the title (no repeat),
      first frame of the video = this thumbnail level. No glow/shadow blink.
      Usage: thumbnail.html#shorts  (1080x1920)  or  thumbnail.html#wide (1280x720)
-     Edit CONFIG below per video; screenshot the canvas at exact size. -->
+     A/B variants (query param, combine with either hash):
+       thumbnail.html?v=a#shorts  object right + 3 words left
+       thumbnail.html?v=b#shorts  number huge + words below
+       thumbnail.html?v=c#shorts  object left + curiosity words right
+     No ?v= keeps the original centred layout. Edit CONFIG below per video;
+     screenshot the canvas at exact size. See references/thumbnail_clickable.md -->
 <html lang="bn"><head><meta charset="utf-8">
 <style>html,body{margin:0;background:#EDF6FE}canvas{display:block}</style>
 </head><body>
@@ -15,10 +20,11 @@ var CONFIG = {
   words: ['SIM', 'বন্ধ', 'হবে?'],   // max 3 huge words
   highlight: 2,                      // index of red word (-1 = none)
   object: 'sim',                     // 'sim' | 'phone' | 'nid' | 'number'
-  number: '৫',                       // used when object = 'number'
+  number: '৫',                       // used when object = 'number' / variant b
   badge: 'MTX'
 };
 var wide = location.hash.indexOf('wide') >= 0;
+var variant = (location.search.match(/[?&]v=([abc])/) || [])[1] || '';
 var W = wide ? 1280 : 1080, H = wide ? 720 : 1920;
 var c = document.getElementById('c'); c.width = W; c.height = H;
 var ctx = c.getContext('2d');
@@ -26,39 +32,112 @@ var INK = '#1B4F9C', SKY = '#2FA8E0', RED = '#E63946';
 ctx.fillStyle = '#EDF6FE'; ctx.fillRect(0, 0, W, H);          // flat, anti-blink
 ctx.fillStyle = SKY; ctx.fillRect(0, H - H * 0.035, W, H * 0.035);
 
-// badge
-ctx.fillStyle = '#fff'; MTXReal.rr(ctx, W * 0.06, H * 0.035, W * 0.17, Math.max(H * 0.032, 44), 999); ctx.fill();
-MTXReal.txt(ctx, CONFIG.badge, W * 0.145, H * 0.035 + Math.max(H * 0.032, 44) / 2, Math.max(H * 0.02, 26), INK, 800, 'center');
+// badge (top-left; variant c puts its curiosity pill top-right instead)
+var badgeH = Math.max(H * 0.032, 44);
+ctx.fillStyle = '#fff'; MTXReal.rr(ctx, W * 0.06, H * 0.035, W * 0.17, badgeH, 999); ctx.fill();
+MTXReal.txt(ctx, CONFIG.badge, W * 0.145, H * 0.035 + badgeH / 2, Math.max(H * 0.02, 26), INK, 800, 'center');
 
-// huge realistic object / number
-if (CONFIG.object === 'sim') {
-  MTXReal.simCard(ctx, wide ? W * 0.38 : W * 0.22, H * (wide ? 0.08 : 0.09), W * (wide ? 0.24 : 0.56), { operator: 'gp' });
-} else if (CONFIG.object === 'phone') {
-  MTXReal.phone(ctx, W * 0.33, H * 0.10, W * 0.34, H * (wide ? 0.62 : 0.40), { ui: 'dialer' });
-} else if (CONFIG.object === 'nid') {
-  MTXReal.nidCard(ctx, W * 0.10, H * (wide ? 0.12 : 0.16), W * 0.80);
-} else {
-  MTXReal.txt(ctx, CONFIG.number, W / 2, H * (wide ? 0.36 : 0.30), H * (wide ? 0.5 : 0.34), RED, 800, 'center');
+// Draw the CONFIG object centred at (cx, cy) with the given width.
+// Returns the drawn height. Phone keeps a tall modern ratio.
+function drawObject(cx, cy, w) {
+  if (CONFIG.object === 'phone') {
+    var ph = Math.min(w * 2.0, H * (wide ? 0.78 : 0.52));
+    MTXReal.phone(ctx, cx - w / 2, cy - ph / 2, w, ph, { ui: 'dialer' });
+    return ph;
+  }
+  if (CONFIG.object === 'nid') {
+    MTXReal.nidCard(ctx, cx - w / 2, cy - w * 0.315, w);
+    return w * 0.63;
+  }
+  if (CONFIG.object === 'number') {
+    MTXReal.txt(ctx, CONFIG.number, cx, cy, w * 0.95, RED, 800, 'center');
+    return w;
+  }
+  MTXReal.simCard(ctx, cx - w / 2, cy - w * 0.625, w, { operator: 'gp' }); // sim
+  return w * 1.25;
 }
 
-// max 3 huge words, auto-fit, one red highlight + sky underline
-var words = CONFIG.words.slice(0, 3);
-var baseY = H * (wide ? 0.82 : 0.64);
-words.forEach(function (word, i) {
-  var size = wide ? 110 : 185;
-  ctx.font = '800 ' + size + 'px "Noto Sans Bengali","Hind Siliguri",sans-serif';
-  while (ctx.measureText(word).width > W * 0.9 && size > 40) {
-    size -= 8;
+// Max 3 huge words, auto-fit to maxW, one red highlight + sky underline.
+// align: 'center' | 'left' | 'right' (x is the anchor for that alignment).
+function drawWords(x, y, align, maxW, size, lineGap) {
+  var words = CONFIG.words.slice(0, 3);
+  words.forEach(function (word, i) {
+    var s = size;
+    ctx.font = '800 ' + s + 'px "Noto Sans Bengali","Hind Siliguri",sans-serif';
+    while (ctx.measureText(word).width > maxW && s > 40) {
+      s -= 8;
+      ctx.font = '800 ' + s + 'px "Noto Sans Bengali","Hind Siliguri",sans-serif';
+    }
+    var wy = y + i * lineGap;
+    MTXReal.txt(ctx, word, x, wy, s, i === CONFIG.highlight ? RED : INK, 800, align);
+    if (i === CONFIG.highlight) {
+      var wpx = ctx.measureText(word).width;
+      var ux = align === 'left' ? x : align === 'right' ? x - wpx : x - wpx / 2;
+      ctx.fillStyle = SKY;
+      MTXReal.rr(ctx, ux, wy + s * 0.62, wpx, s * 0.09, 999); ctx.fill();
+    }
+  });
+}
+
+if (variant === 'a') {
+  // A: object right, 3 words stacked left (reads object -> question)
+  drawObject(W * 0.75, H * (wide ? 0.47 : 0.40), W * (wide ? 0.34 : 0.44));
+  drawWords(W * 0.07, H * (wide ? 0.30 : 0.27), 'left', W * (wide ? 0.52 : 0.42),
+    wide ? 105 : 150, (wide ? 105 : 150) * 1.25);
+} else if (variant === 'b') {
+  // B: number huge (the hero), words below; small object only if not number
+  var numSize = H * (wide ? 0.52 : 0.36);
+  ctx.font = '800 ' + numSize + 'px "Noto Sans Bengali","Hind Siliguri",sans-serif';
+  while (ctx.measureText(CONFIG.number).width > W * 0.58 && numSize > 60) {
+    numSize -= 12;
+    ctx.font = '800 ' + numSize + 'px "Noto Sans Bengali","Hind Siliguri",sans-serif';
+  }
+  MTXReal.txt(ctx, CONFIG.number, W * (CONFIG.object === 'number' ? 0.5 : 0.38),
+    H * (wide ? 0.34 : 0.29), numSize, RED, 800, 'center');
+  if (CONFIG.object !== 'number') {
+    drawObject(W * 0.84, H * (wide ? 0.32 : 0.27), W * (wide ? 0.20 : 0.25));
+  }
+  drawWords(W / 2, H * (wide ? 0.74 : 0.58), 'center', W * 0.9,
+    wide ? 100 : 175, (wide ? 100 : 175) * 1.2);
+} else if (variant === 'c') {
+  // C: object left, curiosity words right + "জানেন কি?" pill
+  drawObject(W * 0.25, H * (wide ? 0.47 : 0.40), W * (wide ? 0.34 : 0.44));
+  var pillW = W * (wide ? 0.30 : 0.42), pillH = Math.max(H * 0.042, 56);
+  ctx.fillStyle = RED;
+  MTXReal.rr(ctx, W * 0.93 - pillW, H * (wide ? 0.10 : 0.205), pillW, pillH, 999); ctx.fill();
+  MTXReal.txt(ctx, 'জানেন কি?', W * 0.93 - pillW / 2,
+    H * (wide ? 0.10 : 0.205) + pillH / 2, pillH * 0.52, '#fff', 800, 'center');
+  drawWords(W * 0.93, H * (wide ? 0.34 : 0.335), 'right', W * (wide ? 0.52 : 0.42),
+    wide ? 105 : 150, (wide ? 105 : 150) * 1.25);
+} else {
+  // Default (no ?v=): original centred layout, unchanged behaviour
+  if (CONFIG.object === 'sim') {
+    MTXReal.simCard(ctx, wide ? W * 0.38 : W * 0.22, H * (wide ? 0.08 : 0.09), W * (wide ? 0.24 : 0.56), { operator: 'gp' });
+  } else if (CONFIG.object === 'phone') {
+    MTXReal.phone(ctx, W * 0.33, H * 0.10, W * 0.34, H * (wide ? 0.62 : 0.40), { ui: 'dialer' });
+  } else if (CONFIG.object === 'nid') {
+    MTXReal.nidCard(ctx, W * 0.10, H * (wide ? 0.12 : 0.16), W * 0.80);
+  } else {
+    MTXReal.txt(ctx, CONFIG.number, W / 2, H * (wide ? 0.36 : 0.30), H * (wide ? 0.5 : 0.34), RED, 800, 'center');
+  }
+  var words = CONFIG.words.slice(0, 3);
+  var baseY = H * (wide ? 0.82 : 0.64);
+  words.forEach(function (word, i) {
+    var size = wide ? 110 : 185;
     ctx.font = '800 ' + size + 'px "Noto Sans Bengali","Hind Siliguri",sans-serif';
-  }
-  var y = wide ? baseY : baseY + i * size * 1.18;
-  var x = wide ? W * (0.22 + i * 0.28) : W / 2;
-  MTXReal.txt(ctx, word, x, y, size, i === CONFIG.highlight ? RED : INK, 800, 'center');
-  if (i === CONFIG.highlight) {
-    var wpx = ctx.measureText(word).width;
-    ctx.fillStyle = SKY;
-    MTXReal.rr(ctx, x - wpx / 2, y + size * 0.62, wpx, size * 0.09, 999); ctx.fill();
-  }
-});
+    while (ctx.measureText(word).width > W * 0.9 && size > 40) {
+      size -= 8;
+      ctx.font = '800 ' + size + 'px "Noto Sans Bengali","Hind Siliguri",sans-serif';
+    }
+    var y = wide ? baseY : baseY + i * size * 1.18;
+    var x = wide ? W * (0.22 + i * 0.28) : W / 2;
+    MTXReal.txt(ctx, word, x, y, size, i === CONFIG.highlight ? RED : INK, 800, 'center');
+    if (i === CONFIG.highlight) {
+      var wpx = ctx.measureText(word).width;
+      ctx.fillStyle = SKY;
+      MTXReal.rr(ctx, x - wpx / 2, y + size * 0.62, wpx, size * 0.09, 999); ctx.fill();
+    }
+  });
+}
 window.__thumbReady = true;
 </script></body></html>

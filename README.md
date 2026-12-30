@@ -1,4 +1,4 @@
-# MTX Master Motion Graphics Studio — v1.4.0 MASTER
+# MTX Master Motion Graphics Studio — v1.5.0 MASTER
 
 Merged master skill: **Insane Motion Graphics** (bespoke scenes, Style A/B/C,
 pro SFX engine) + **MTX Motion Graphics Studio** (locked Bangla voice, hook/
@@ -19,13 +19,14 @@ Everything else is automatic. See `MERGE-NOTES.md` for what was taken from
 each skill and what was deliberately left out.
 
 ## Files
-- `SKILL.md` — master rules + workflow (v1.4.0)
+- `SKILL.md` — master rules + workflow (v1.5.0)
 - `instruction.txt` — auto-mode instruction
 - `references/` — creative direction, style DNA, palettes, MTX rules,
-  realistic objects, topic/viral guide, QC checklist, `vfx_guide.md`,
-  `sfx_presets.md`
-- `scripts/` — env check, voice trim, sync table (`--words` word rows),
-  pro SFX engine, `sfx_presets.mjs` (gentle named presets),
+  realistic objects, topic/viral guide + scarcity check, sync timing,
+  thumbnail clickable, QC checklist, `vfx_guide.md`, `sfx_presets.md`
+- `scripts/` — one-command pipeline (`make_video.mjs`), env check, voice
+  trim, sync table (`--words`) + sync QC, pro SFX engine + presets,
+  sound finish (loudnorm/ducking), topic score, thumbnail check,
   CDP renderer (PNG lossless, anti-blink encode), auto QC (`qc_video.mjs`)
 - `templates/` — `harness.html` scene bootstrap, `realistic_objects.js`
   (phone/NID/SIM/bank/taka/photo/Like/Subscribe), `karaoke_captions.js`,

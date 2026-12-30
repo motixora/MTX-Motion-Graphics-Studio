@@ -7,7 +7,7 @@ description: >-
   B Crisp 2.5D Vector, C Obsidian Kinetic) with anti-template creative direction,
   pro layered SFX, MTX Bangla locked voice, hook/thumbnail/topic system, and
   triple human-eye QC. No film grain, no blinking shadow, ever.
-version: 1.4.0 MASTER
+version: 1.5.0 MASTER
 ---
 
 # MTX Master Motion Graphics Studio
@@ -123,10 +123,14 @@ standard path + Playwright cache + `CHROME_PATH` খোঁজে)।
   এক scene এক idea, সবচেয়ে শক্ত point আগে, একটা শক্ত point শেষের জন্য।
 - **Six-question plan** (শুরুর আগে নিজে উত্তর দাও): কার জন্য / hook কী /
   format কত / style কেমন / exact text-number-logo কী / শেষে কী।
+- **Topic score যাচাই:** `scripts/topic_check.mjs` দিয়ে viral-pattern score
+  (টাকা হারানোর ভয়/সংখ্যা-তারিখ/৩০ সেকেন্ড self-check/scarcity/hook) মাপো;
+  YouTube scarcity query চালিয়ে আসল count বসাও, অনুমান নয়।
+  গাইড: `references/topic_scarcity_check.md`। Score কম/dead pattern হলে বাদ।
 - **Thumbnail (clickable হতেই হবে):** huge realistic object/number +
   সর্বোচ্চ ৩টা huge Bangla শব্দ, title-এর সাথে complete (repeat নয়),
   curiosity gap, honest payoff। `templates/thumbnail.html` ব্যবহার করো,
-  270px ও 135px tiny size-এ screenshot নিয়ে পড়া যায় কিনা যাচাই করো —
+  270px ও 135px tiny size-এ screenshot + `scripts/thumbnail_check.mjs` দিয়ে যাচাই করো, A/B variant (`?v=a|b|c`) থেকে সেরাটা নাও —
   না গেলে remake। প্রথম frame = thumbnail level।
 - শেষে payoff + শুধু **like/subscribe CTA**। Skill-file comment CTA নয়,
   description-এ download/GitHub link নয়।
@@ -192,6 +196,9 @@ Render-এর আগে পড়ো:
 - `scripts/sfx_presets.mjs` — named gentle SFX preset (hookPop,
   whooshSlide, countTick, checkDing, subscribeBell…),
   `references/sfx_presets.md` গাইড।
+- `references/topic_scarcity_check.md` + `scripts/topic_check.mjs` — topic score।
+- `references/sync_timing.md` + `scripts/sync_qc.mjs` — timing/sync যাচাই।
+- `references/thumbnail_clickable.md` + `scripts/thumbnail_check.mjs` — thumbnail।
 - `examples/` — demo Short-এর script/sync/QC উদাহরণ।
 
 Storyboard-first: প্রতিটা scene-এর still frame আগে বানিয়ে human-eye check
@@ -218,7 +225,8 @@ default: `references/vfx_guide.md`।
 
 SFX-এর জন্য `scripts/sfx_presets.mjs`-এর `applyPreset(audio, name, t,
 opts)` — hookPop/whooshSlide/countTick/checkDing/warningSoft/
-subscribeBell/coinMoney/errorSoft/likePop/riserSoft/resolveSoft।
+subscribeBell/coinMoney/errorSoft/likePop/riserSoft/resolveSoft/
+pageTurn/cameraShutter/cashRegisterSoft/notificationPing/swipeSoft।
 সব gentle amp, voice-এর নিচে, cinema impact preset-এ নেই। Visual-এর
 সাথে জোড়া মেলাও (checkmark+checkDing, redX+errorSoft, count+countTick,
 slide+whooshSlide, লাইক+likePop, সাবস্ক্রাইব+subscribeBell)।
@@ -243,7 +251,20 @@ negative নয় (`Math.max(1, r)` — negative radius exception পুরো 
 ভেঙে দেয়)। Bangla font: Noto Sans Bengali / Hind Siliguri, যুক্তাক্ষর
 preview-তে যাচাই।
 
-**Render:**
+**Sound finish:** final audio-তে `scripts/audio_finish.mjs` চালাও
+(highpass + light compression + loudnorm প্রায় -14 LUFS, peak ≤ -1.5dB,
+clipping নয়; `--music bed --duck` দিলে music voice-এর নিচে ducked)।
+আগে/পরে loudness সংখ্যা দেখে নাও।
+
+**Render — এক command pipeline (সেরা পথ):**
+```bash
+node ./scripts/make_video.mjs --scene "<scene.html>" --audio "<final_audio.wav>" \
+  --out "<output.mp4>" --duration <sec> --size 1080x1920 \
+  --voice "<vo.mp3>" --script "<script.txt>"
+```
+(check_env → trim → sync table --words → render → qc_video, stage log সহ;
+fail হলে থামবে, voice কখনো বদলাবে না।)
+আলাদা render লাগলে:
 ```bash
 node ./scripts/render_cdp.mjs "<scene.html>" "<final_audio.wav>" "<output.mp4>" <duration_sec> "<preview_frames_csv>"
 ```
@@ -257,6 +278,8 @@ node ./scripts/qc_video.mjs "<output.mp4>"
 ```
 (black frame, brightness jump, dark pixel, top-area blink diff, freeze,
 loudness, ffprobe — PASS/FAIL সংখ্যাসহ। FAIL হলে fix + re-render।)
+সাথে `scripts/sync_qc.mjs` দিয়ে naming-moment sync আর
+`scripts/thumbnail_check.mjs` দিয়ে thumbnail যাচাই — দুটোই PASS লাগবে।
 
 `references/qc_checklist.md` ধরে তিন pass:
 1. **Pass 1 — Hero frames:** প্রতিটা scene-এর full-res still চোখে দেখো:
@@ -283,6 +306,14 @@ kids ঠিকমতো। কাজ শেষ না হলে "হয়ে �
 ---
 
 ## Changelog
+- **v1.5.0 (2026-12-30):** Full master update phase 3 — one-command pipeline
+  (`make_video.mjs`), sound finish (`audio_finish.mjs` loudnorm/ducking),
+  sync QC + timing guide (`sync_qc.mjs`, `sync_timing.md`), topic score
+  (`topic_check.mjs`, `topic_scarcity_check.md`), thumbnail A/B variant +
+  auto-check (`thumbnail_check.mjs`, `thumbnail_clickable.md`), realistic
+  asset detail rebuild, VFX +6 helper (speedLines/spotlightSoft/numberFlip/
+  progressRing/pulseRingOnce/shakeTiny), SFX +5 preset (pageTurn/
+  cameraShutter/cashRegisterSoft/notificationPing/swipeSoft) — সব test করে।
 - **v1.4.0 (2026-12-30):** Full master update phase 2 — VFX library
   (`templates/vfx.js` + `references/vfx_guide.md`: slide/fade/pop, count-up,
   progress, wipe, stagger, flat confetti, checkmark, red X, underline sweep,
