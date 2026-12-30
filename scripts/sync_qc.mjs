@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// MTX Master Motion Graphics Studio — sync QC (measured, honest)
+// Insane Motion Graphics — sync QC (measured, honest)
 // Usage:
 //   node scripts/sync_qc.mjs <sync.json|words.js> [--duration 24.9]
 //        [--naming "মোবাইল@3.35,এনআইডি@6.47,সিম@9.62"]

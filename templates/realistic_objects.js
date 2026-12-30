@@ -1,4 +1,4 @@
-// MTX Master Motion Graphics Studio — Realistic Object Library
+// Insane Motion Graphics — Realistic Object Library
 // Ready canvas drawing functions for the Realistic Object Rule:
 // নাম নিলেই বাস্তব version (mobile / NID / SIM / bank card / taka / YouTube buttons).
 // Anti-blink safe: flat static shading only — no shadowBlur, no glow, no grain,

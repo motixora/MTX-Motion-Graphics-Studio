@@ -1,4 +1,4 @@
-// MTX Master Motion Graphics Studio — VFX Library (MTXVFX)
+// Insane Motion Graphics — VFX Library (MTXVFX)
 // Deterministic, anti-blink-safe premium motion helpers.
 // Every helper is a pure function of time t (seconds) / progress p (0..1):
 // same t in -> same frame out, at any fps, in any render order.

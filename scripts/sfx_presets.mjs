@@ -1,4 +1,4 @@
-// MTX Master Motion Graphics Studio — SFX Presets
+// Insane Motion Graphics — SFX Presets
 // Named, gentle, voice-safe presets on top of scripts/pro_sfx_engine.mjs.
 // The engine itself is unchanged (user-praised); presets only call its
 // existing methods with soft amplitudes so SFX always sit UNDER the voice.

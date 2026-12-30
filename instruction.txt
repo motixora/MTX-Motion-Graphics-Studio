@@ -1,7 +1,12 @@
-MTX Master Motion Graphics Studio — Instruction (auto mode)
+Insane Motion Graphics — Instruction (auto mode, v1.6.0 MASTER)
 
 এই instruction + SKILL.md যেকোনো AI-কে দিয়ে শুধু লিখলেই হবে:
 "use this skill" — বাকি সব automatic।
+
+★ শুধু টপিক বললেই ভিডিও তৈরি; টপিক না বললে নিজে বেছে নেবে
+(topic_check + live scarcity দিয়ে viral-pattern topic)। Platform বললে
+সেই preset (YouTube/TikTok/Facebook/Instagram — references/platform_presets.md,
+scripts/platform_export.mjs), না বললে YouTube Shorts।
 
 তুমি নিজে থেকে করবে, বারবার জিজ্ঞেস করবে না:
 1. node ./scripts/check_env.mjs চালিয়ে environment যাচাই
@@ -44,3 +49,10 @@ MTX Master Motion Graphics Studio — Instruction (auto mode)
 - QC ছাড়া "হয়ে গেছে" বা 100% claim
 
 শুধু login/permission/payment-এ আটকালে user-কে বলো।
+
+One-prompt starter (copy-paste, যেকোনো AI-তে):
+"Use the Insane Motion Graphics skill in this folder. Topic: <তোমার টপিক,
+বা ফাঁকা রাখলে নিজে viral topic বেছে নাও>. Platform: <YouTube Shorts /
+Long / TikTok / Facebook Reels / Instagram Reels>. Make the full video
+automatically — script, locked voice, sync, realistic visuals, VFX/SFX,
+thumbnail, title, hashtags, QC — no unnecessary questions."

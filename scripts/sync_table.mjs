@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// MTX Master Motion Graphics Studio — Sync Table Helper
+// Insane Motion Graphics — Sync Table Helper
 // Usage: node scripts/sync_table.mjs <vo_trimmed.wav> <script.txt> [--json] [--words]
 // Detects speech phrases with ffmpeg silencedetect and maps them, in order,
 // to the non-empty lines of script.txt. Prints a sync table:

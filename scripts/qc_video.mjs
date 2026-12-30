@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// MTX Master Motion Graphics Studio v1.3.0 — Auto QC (measured, one command)
+// Insane Motion Graphics v1.3.0 — Auto QC (measured, one command)
 // Usage: node scripts/qc_video.mjs <video.mp4> [--json]
 // Checks: resolution/fps/duration/codec, blackdetect (must be zero),
 // per-frame brightness min/max/max-jump, dark-pixel %, top-area frame diff,
@@ -44,6 +44,19 @@ check('audio aac 48kHz', a.codec_name === 'aac' && String(a.sample_rate) === '48
   `${a.codec_name || 'none'} ${a.sample_rate || '-'}Hz ${a.channels || '-'}ch`);
 check('duration', duration > 3, `${duration.toFixed(2)}s`);
 check('file size', sizeMB > 0.1 && sizeMB < 200, `${sizeMB.toFixed(2)} MB`);
+
+// --- keyframe interval: GOP60 anti-pumping (max gap <= 1.1s) ---
+try {
+  const kf = execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'v:0',
+    '-show_entries', 'frame=key_frame,pts_time', '-of', 'csv=p=0', file],
+    { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+  const times = kf.split('\n').filter(l => l.startsWith('1,'))
+    .map(l => parseFloat(l.split(',')[1])).filter(isFinite);
+  let maxGap = 0;
+  for (let i = 1; i < times.length; i++) maxGap = Math.max(maxGap, times[i] - times[i - 1]);
+  check('keyframe interval <= 1.1s (GOP60)', times.length > 1 && maxGap <= 1.1,
+    `${times.length} keyframes, max gap ${maxGap.toFixed(2)}s`);
+} catch (e) { check('keyframe interval <= 1.1s (GOP60)', false, String(e).slice(0, 100)); }
 
 // --- blackdetect: zero black frames ---
 const black = run('ffmpeg', ['-i', file, '-vf', 'blackdetect=d=0.01:pix_th=0.10', '-an', '-f', 'null', '-']);

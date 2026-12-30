@@ -1,16 +1,16 @@
 ---
-name: mtx-master-motion-graphics-studio
+name: insane-motion-graphics
 description: >-
-  MTX Master Motion Graphics Studio — merged master skill. Bespoke, studio-grade
+  Insane Motion Graphics — merged master skill. Bespoke, studio-grade
   motion graphics videos (16:9 1920x1080 and 9:16 1080x1920, both 60fps) synced
   word-by-word to voiceover, in three rendering styles (A Luminous Glassmorphism,
   B Crisp 2.5D Vector, C Obsidian Kinetic) with anti-template creative direction,
   pro layered SFX, MTX Bangla locked voice, hook/thumbnail/topic system, and
   triple human-eye QC. No film grain, no blinking shadow, ever.
-version: 1.5.0 MASTER
+version: 1.6.0 MASTER
 ---
 
-# MTX Master Motion Graphics Studio
+# Insane Motion Graphics
 
 **দুই স্কিলের সেরাটা একসাথে:** Insane Motion Graphics-এর bespoke scene direction,
 style system আর pro SFX engine + MTX Motion Graphics Studio-র Bangla voice,
@@ -22,6 +22,23 @@ hook/thumbnail/topic, full-sync আর QC নিয়ম। যেটা video 
 > User "যেকোনো টপিকে বানাও / use this skill" বললে প্রশ্ন করে আটকে রেখো না;
 > নিজে সেরা style/palette/topic বেছে বানিয়ে দাও। শুধু login/permission/
 > payment-এ আটকালে বলো।
+
+---
+
+## ★ Primary workflow — Topic-only mode (user, 2026-12-30)
+
+**শুধু টপিক বললেই ভিডিও তৈরি; টপিক না বললে নিজে বেছে নেবে।**
+- User শুধু topic বললে: script, voice, sync, realistic visuals, VFX/SFX,
+  thumbnail, title/hashtags, QC — সব automatic, কোনো অপ্রয়োজনীয় প্রশ্ন নয়,
+  flow-তে কোনো blocker রাখা যাবে না।
+- User topic না বললে: `scripts/topic_check.mjs` + live scarcity check
+  (`references/topic_live_check_log.md`-এ log) দিয়ে নিজে viral-pattern
+  topic বেছে নাও (টাকা/অ্যাকাউন্ট হারানোর ভয় + নির্দিষ্ট সংখ্যা/তারিখ +
+  ৩০ সেকেন্ডে self-check; repeat/dead topic নয়)।
+- Platform বললে সেই preset (`references/platform_presets.md`,
+  `scripts/platform_export.mjs`): YouTube Shorts/Long, TikTok, Facebook
+  Reels, Instagram Reels। না বললে default YouTube Shorts 9:16।
+- শুধু login/permission/payment-এ আটকালে user-কে বলো; বাকি সব নিজে।
 
 ---
 
@@ -306,7 +323,7 @@ kids ঠিকমতো। কাজ শেষ না হলে "হয়ে �
 ---
 
 ## Changelog
-- **v1.5.0 (2026-12-30):** Full master update phase 3 — one-command pipeline
+- **v1.6.0 (2026-12-30):** Full master update phase 3 — one-command pipeline
   (`make_video.mjs`), sound finish (`audio_finish.mjs` loudnorm/ducking),
   sync QC + timing guide (`sync_qc.mjs`, `sync_timing.md`), topic score
   (`topic_check.mjs`, `topic_scarcity_check.md`), thumbnail A/B variant +

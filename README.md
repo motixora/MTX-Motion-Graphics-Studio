@@ -1,5 +1,6 @@
-# MTX Master Motion Graphics Studio — v1.5.0 MASTER
+# Insane Motion Graphics — v1.6.0 MASTER
 
+Formerly MTX Master Motion Graphics Studio.
 Merged master skill: **Insane Motion Graphics** (bespoke scenes, Style A/B/C,
 pro SFX engine) + **MTX Motion Graphics Studio** (locked Bangla voice, hook/
 thumbnail/topic system, full sync, human-eye QC).
@@ -19,7 +20,7 @@ Everything else is automatic. See `MERGE-NOTES.md` for what was taken from
 each skill and what was deliberately left out.
 
 ## Files
-- `SKILL.md` — master rules + workflow (v1.5.0)
+- `SKILL.md` — master rules + workflow (v1.6.0)
 - `instruction.txt` — auto-mode instruction
 - `references/` — creative direction, style DNA, palettes, MTX rules,
   realistic objects, topic/viral guide + scarcity check, sync timing,
@@ -32,4 +33,6 @@ each skill and what was deliberately left out.
   (phone/NID/SIM/bank/taka/photo/Like/Subscribe), `karaoke_captions.js`,
   `vfx.js` (MTXVFX anti-blink motion library), `thumbnail.html`
 - `examples/` — demo Short script + sync table + how it was made
-- `assets/mtx-logo.png` — MTX logo
+- `assets/mtx-logo.png` — MTX logo; `assets/real/` — realistic image assets
+- `GEMINI.md` / `AGENTS.md` / `CLAUDE.md` / `.agents/skills/insane-motion-graphics/SKILL.md`
+  — pointers so any AI tool finds this skill automatically

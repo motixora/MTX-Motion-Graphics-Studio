@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// MTX Master Motion Graphics Studio — one-command pipeline
+// Insane Motion Graphics — one-command pipeline
 // Usage:
 //   node scripts/make_video.mjs --scene scene.html --audio final.wav \
 //     --out out.mp4 --duration 24.9 --size 1080x1920 \

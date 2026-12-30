@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// MTX Master Motion Graphics Studio — thumbnail auto-check (proxy metrics)
+// Insane Motion Graphics — thumbnail auto-check (proxy metrics)
 // Usage: node scripts/thumbnail_check.mjs <thumbnail.jpg|png> [--title "..."]
 // Downscales with ffmpeg to 270px and 135px wide (feed sizes) and measures:
 // dimensions/aspect, mean brightness, luma contrast (stddev), edge density

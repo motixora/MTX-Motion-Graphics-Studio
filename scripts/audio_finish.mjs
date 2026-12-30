@@ -1,8 +1,9 @@
 #!/usr/bin/env node
-// MTX Master Motion Graphics Studio — audio finish (loud, clear, no clipping)
+// Insane Motion Graphics — audio finish (loud, clear, no clipping)
 // Usage:
 //   node scripts/audio_finish.mjs <in.wav|mp3> <out.wav>
 //   node scripts/audio_finish.mjs <voice.wav> <out.wav> --music bed.mp3 --duck
+//   --preset shorts (-14 LUFS, default) | --preset long (-16 LUFS)
 //
 // Chain: highpass f=70 -> light acompressor -> loudnorm I=-14 TP=-1.5
 // LRA=11 (two-pass measured, linear when possible) -> alimiter (<= -1.5dB)
@@ -33,7 +34,7 @@ function ff(args) {
 }
 function measure(file) {
   const vol = ff(['-i', file, '-af', 'volumedetect', '-vn', '-f', 'null', '-']).log;
-  const ln = ff(['-i', file, '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json',
+  const ln = ff(['-i', file, '-af', `loudnorm=I=${targetI}:TP=-1.5:LRA=11:print_format=json`,
     '-vn', '-f', 'null', '-']).log;
   let lufs = NaN, tp = NaN;
   const m = ln.match(/\{[\s\S]*?"input_i"[\s\S]*?\}/);
@@ -45,6 +46,7 @@ function measure(file) {
   };
 }
 
+const targetI = opt.preset === 'long' ? -16 : -14; // shorts -14 LUFS, long -16 LUFS
 const before = measure(input);
 const voiceChain = 'highpass=f=70,acompressor=threshold=-18dB:ratio=2.5:attack=10:release=180:makeup=1.5';
 let r;
@@ -52,7 +54,7 @@ if (opt.music) {
   const duck = opt.duck
     ? '[m][sc]sidechaincompress=threshold=0.02:ratio=8:attack=20:release=300[ducked];[v][ducked]'
     : '[v][m]';
-  const fc = `[0:a]${voiceChain},loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000,asplit=2[v][sc];` +
+  const fc = `[0:a]${voiceChain},loudnorm=I=${targetI}:TP=-1.5:LRA=11,aresample=48000,asplit=2[v][sc];` +
     `[1:a]aresample=48000,volume=0.35[m];${duck}amix=inputs=2:duration=first:normalize=0,` +
     `alimiter=limit=0.84:level=false[out]`;
   r = ff(['-y', '-v', 'error', '-i', input, '-i', opt.music, '-filter_complex', fc,
@@ -60,8 +62,8 @@ if (opt.music) {
 } else {
   // Pass 1: measure the hp+comp signal so loudnorm can run linear two-pass.
   const m1 = ff(['-i', input, '-af',
-    `${voiceChain},loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json`, '-vn', '-f', 'null', '-']).log;
-  let ln = 'loudnorm=I=-14:TP=-1.5:LRA=11';
+    `${voiceChain},loudnorm=I=${targetI}:TP=-1.5:LRA=11:print_format=json`, '-vn', '-f', 'null', '-']).log;
+  let ln = `loudnorm=I=${targetI}:TP=-1.5:LRA=11`;
   const mm = m1.match(/\{[\s\S]*?"input_i"[\s\S]*?\}/);
   if (mm) {
     const j = JSON.parse(mm[0]);
@@ -81,4 +83,4 @@ const row = (k, u) => console.log(
 console.log(`audio_finish: ${input} -> ${output}${opt.music ? ` (+music ${opt.music}${opt.duck ? ', ducked' : ''})` : ''}`);
 row('mean', 'dB '); row('peak', 'dB '); row('lufs', 'LUFS'); row('truePeak', 'dBTP');
 if (!(after.peak <= -1)) { console.error(`FAIL peak ${after.peak} dB > -1 dB — clipping risk, do not ship`); process.exit(1); }
-console.log(`PASS peak ${after.peak} dB <= -1 dB, integrated ${after.lufs} LUFS (target -14)`);
+console.log(`PASS peak ${after.peak} dB <= -1 dB, integrated ${after.lufs} LUFS (target ${targetI})`);

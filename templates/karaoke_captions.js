@@ -1,4 +1,4 @@
-// MTX Master Motion Graphics Studio v1.3.0 — Karaoke Captions (9:16 Shorts)
+// Insane Motion Graphics v1.3.0 — Karaoke Captions (9:16 Shorts)
 // Word-by-word highlight from REAL word timings. Hard rules:
 //   NO background box, NO shadow/halo, Bangla font first, text inside frame.
 // Usage:

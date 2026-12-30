@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// MTX Master Motion Graphics Studio — topic scarcity / viral-pattern check
+// Insane Motion Graphics — topic scarcity / viral-pattern check
 // Usage:
 //   node scripts/topic_check.mjs --topic "ভাতার টাকা ৩১ ডিসেম্বরের আগে না তুললে বন্ধ?" \
 //     [--yt-exact 2] [--yt-results 40] [--fear 5] [--number 5]

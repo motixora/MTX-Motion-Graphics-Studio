@@ -1,7 +1,7 @@
 # Realistic Object Rule — বাস্তব জিনিসই দেখাতে হবে
 
 Source: MTX Motion Graphics Studio v3.0.0/v3.0.1 (user's own skill,
-2026-12-29), imported into MTX Master Motion Graphics Studio at the user's
+2026-12-29), imported into Insane Motion Graphics at the user's
 order on 2026-12-30. This is a hard rule for every video.
 
 ## মূল নিয়ম (General rule)
